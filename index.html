@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BreathFocus™ | Powered by BSeq — 跨領域非負自適應聚焦與無柵瓣架構</title>
+<meta name="description" content="BreathFocus™ (Powered by BSeq): Zero-ringing, anti-grating adaptive focus architecture spanning Massive MIMO, 128K LLM, 2D Gigapixel Imagery, 1D High-Speed Telemetry & 3D Volumetric Engines. 4 Patent Families, 60 Claims Pending.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-page: #F7F6F2;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFECE5;
+  --bg-ink: #111827;
+  --ink-primary: #141A24;
+  --ink-secondary: #475467;
+  --ink-muted: #667085;
+  --accent-cobalt: #1D4ED8;
+  --accent-cobalt-soft: #EFF6FF;
+  --accent-emerald: #047857;
+  --accent-emerald-soft: #ECFDF5;
+  --accent-amber: #B45309;
+  --accent-amber-soft: #FFFBEB;
+  --hairline: rgba(20, 26, 36, 0.10);
+  --hairline-strong: rgba(20, 26, 36, 0.18);
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04), 0 4px 12px rgba(17, 24, 39, 0.03);
+  --shadow-md: 0 2px 6px rgba(17, 24, 39, 0.05), 0 14px 32px rgba(17, 24, 39, 0.06);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --max-w: 1180px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Navigation */
+header.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(247, 246, 242, 0.90);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink-primary);
+}
+
+.brand-mark {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.brand-mark sup {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--accent-cobalt);
+  margin-left: 1px;
+}
+
+.brand-sub {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: color 0.18s ease;
+}
+
+.nav-links a:hover {
+  color: var(--ink-primary);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  background: var(--bg-subtle);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.lang-btn.active {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.08);
+}
+
+/* Hero */
+.hero {
+  padding: 84px 0 64px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.overline {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent-cobalt);
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  color: var(--ink-primary);
+  max-width: 920px;
+  margin-bottom: 22px;
+}
+
+.hero-lead {
+  font-size: 1.12rem;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+  max-width: 780px;
+  margin-bottom: 34px;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 52px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-ink);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 13px 24px;
+  border-radius: var(--radius-sm);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.btn-primary:hover {
+  background: #1F2937;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--hairline-strong);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.btn-secondary:hover {
+  background: #FFFFFF;
+  border-color: var(--ink-primary);
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.metric-cell {
+  background: var(--bg-surface);
+  padding: 24px 22px;
+}
+
+.metric-val {
+  font-size: 1.72rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+  margin-bottom: 6px;
+}
+
+.metric-val.cobalt { color: var(--accent-cobalt); }
+.metric-val.emerald { color: var(--accent-emerald); }
+
+.metric-lbl {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  line-height: 1.48;
+}
+
+/* Section Framework */
+section.band {
+  padding: 76px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+section.band.alt {
+  background: var(--bg-surface);
+}
+
+.section-head {
+  max-width: 780px;
+  margin-bottom: 42px;
+}
+
+.section-head h2 {
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  margin-bottom: 12px;
+}
+
+.section-head p {
+  font-size: 1.0rem;
+  color: var(--ink-secondary);
+}
+
+/* Architecture Pillars */
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.pillar-card {
+  background: var(--bg-page);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 28px 26px;
+}
+
+.pillar-num {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-cobalt);
+  margin-bottom: 12px;
+}
+
+.pillar-card h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.pillar-card p {
+  font-size: 0.91rem;
+  color: var(--ink-secondary);
+  line-height: 1.68;
+}
+
+/* Interactive 5-Engine Product Suite */
+.engine-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.engine-tab {
+  appearance: none;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: left;
+}
+
+.engine-tab:hover {
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+}
+
+.engine-tab.active {
+  background: var(--bg-ink);
+  border-color: var(--bg-ink);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+}
+
+.engine-tab .tab-fam {
+  display: block;
+  font-size: 0.70rem;
+  opacity: 0.72;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.engine-stage {
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.engine-top {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  padding: 36px 36px 28px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.engine-meta {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-cobalt);
+  margin-bottom: 10px;
+}
+
+.engine-title {
+  font-size: 1.72rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.engine-summary {
+  font-size: 0.98rem;
+  color: var(--ink-secondary);
+  margin-bottom: 22px;
+}
+
+.engine-bullets {
+  list-style: none;
+  display: grid;
+  gap: 11px;
+}
+
+.engine-bullets li {
+  font-size: 0.91rem;
+  color: var(--ink-primary);
+  padding-left: 18px;
+  position: relative;
+}
+
+.engine-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-cobalt);
+}
+
+.engine-kpi-stack {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.ekpi {
+  background: var(--bg-page);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+}
+
+.ekpi-val {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: -0.02em;
+}
+
+.ekpi-lbl {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  margin-top: 3px;
+}
+
+.engine-scope {
+  margin-top: 14px;
+  background: var(--accent-amber-soft);
+  border-left: 3px solid var(--accent-amber);
+  padding: 13px 16px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.84rem;
+  color: #78350F;
+}
+
+.engine-visual-bar {
+  padding: 26px 36px 34px;
+  background: #FAFAF8;
+}
+
+.visual-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.visual-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.vbtn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vbtn {
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.80rem;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.vbtn.active {
+  background: var(--accent-cobalt);
+  border-color: var(--accent-cobalt);
+  color: #FFFFFF;
+}
+
+.proof-frame {
+  background: #0F172A;
+  border-radius: var(--radius-md);
+  padding: 12px;
+  border: 1px solid var(--hairline);
+}
+
+.proof-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.proof-caption {
+  margin-top: 12px;
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+}
+
+/* Comparison Table & Fourier Positioning */
+.comp-wrap {
+  overflow-x: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 28px;
+}
+
+table.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+}
+
+table.comp-table th {
+  text-align: left;
+  padding: 15px 18px;
+  background: var(--bg-page);
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+table.comp-table td {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: top;
+}
+
+table.comp-table tr:last-child td { border-bottom: none; }
+
+table.comp-table tr.ours td {
+  background: var(--accent-cobalt-soft);
+  font-weight: 600;
+}
+
+.tag-good {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-emerald);
+  background: var(--accent-emerald-soft);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.tag-warn {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-amber);
+  background: var(--accent-amber-soft);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* Patent Portfolio & Engagement */
+.patent-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 42px;
+}
+
+.patent-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 24px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.patent-fam {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-cobalt);
+  margin-bottom: 8px;
+}
+
+.patent-claims {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.patent-card h3 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.patent-card p {
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  line-height: 1.58;
+}
+
+.step-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.step-card {
+  background: var(--bg-page);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 26px 24px;
+}
+
+.step-badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent-emerald);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.step-card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.step-card p {
+  font-size: 0.90rem;
+  color: var(--ink-secondary);
+}
+
+/* Footer */
+footer.site-footer {
+  background: var(--bg-ink);
+  color: #D1D5DB;
+  padding: 46px 0 54px;
+  font-size: 0.85rem;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 22px;
+}
+
+.footer-brand {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.footer-legal {
+  color: #9CA3AF;
+  line-height: 1.72;
+  max-width: 960px;
+}
+
+@media (max-width: 960px) {
+  .nav-links { display: none; }
+  .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+  .pillar-grid, .step-grid { grid-template-columns: 1fr; }
+  .patent-grid { grid-template-columns: repeat(2, 1fr); }
+  .engine-top { grid-template-columns: 1fr; padding: 26px 22px; }
+  .engine-visual-bar { padding: 20px 22px 26px; }
+}
+
+@media (max-width: 600px) {
+  .container { padding: 0 18px; }
+  .hero { padding: 56px 0 46px; }
+  .hero-metrics, .patent-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" id="brand-home">
+      <span class="brand-mark">BreathFocus<sup>™</sup></span>
+      <span class="brand-sub mono">Powered by BSeq</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#architecture" data-i18n="nav_arch">核心架構</a>
+      <a href="#engines" data-i18n="nav_engines">五大專精引擎</a>
+      <a href="#positioning" data-i18n="nav_pos">與傅立葉對照</a>
+      <a href="#patents" data-i18n="nav_ip">專利布局與合作</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-toggle" role="group" aria-label="Language Switch">
+        <button id="btn-zh" class="lang-btn active" type="button" onclick="setLang('zh')">繁體中文</button>
+        <button id="btn-en" class="lang-btn" type="button" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="overline mono" data-i18n="hero_over">BREATHFOCUS™ · POWERED BY BSEQ · ZERO-FORMULA EXECUTIVE OVERVIEW</div>
+      <h1 data-i18n="hero_h1">從同一套呼吸聚焦原語，演化出橫跨通訊、AI、影像、時序與三維體積的五大無振鈴引擎</h1>
+      <p class="hero-lead" data-i18n="hero_lead">
+        BreathFocus™ 建構於原創非週期呼吸對數凹架構（BSeq）。它能在 8 倍至 100 倍極限縮放與稀疏採樣下，物理性達成 0.0000‰ 零負旁瓣假環，同時自動鎖定極微小目標與消除週期混疊——純 CPU 即可即時運算，無須 GPU 訓練。
+      </p>
+      <div class="hero-cta-row">
+        <a href="#engines" class="btn-primary" id="cta-explore" data-i18n="cta_explore">探索五大專精引擎</a>
+        <a href="#patents" class="btn-secondary" id="cta-poc" data-i18n="cta_poc">60 秒黑盒實測與授權洽談</a>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric-cell">
+          <div class="metric-val cobalt mono">0.0000‰</div>
+          <div class="metric-lbl" data-i18n="m1_lbl">物理性零負旁瓣振鈴與 0.00% 非法負機率密度（全面消除 Gibbs 假黑環）</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val emerald mono">89.7%</div>
+          <div class="metric-lbl" data-i18n="m2_lbl">大規模 MIMO 平面相控陣列射頻通道硬體精簡（289 取代 2,809，無柵瓣）</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val cobalt mono">306×–330×</div>
+          <div class="metric-lbl" data-i18n="m3_lbl">一維雲端 TSDB 與量化稽核壓制週期干擾較 Grafana LTTB 潔淨度倍數</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val mono">4 / 60</div>
+          <div class="metric-lbl" data-i18n="m4_lbl">四大獨立專利家族・合計 60 項請求項申請中（台灣 TIPO ＆ 美國 USPTO）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE PILLARS -->
+  <section class="band alt" id="architecture">
+    <div class="container">
+      <div class="section-head">
+        <div class="overline mono" data-i18n="arch_over">WHY BREATHFOCUS™ / BSEQ</div>
+        <h2 data-i18n="arch_h2">為什麼百年傳統濾波器與等距採樣，在極限尺度下會集體失靈？</h2>
+        <p data-i18n="arch_p">面對極端降採樣或稀疏陣列佈局，業界長期被鎖死在「過度模糊（高斯／平均）」與「負旁瓣假環與週期柵瓣（Lanczos／Sinc／等距網格）」的兩難之中。BreathFocus™ 以三項系統級特性打破這道物理高牆。</p>
+      </div>
+      <div class="pillar-grid">
+        <div class="pillar-card">
+          <div class="pillar-num mono">01 · STRICT NON-NEGATIVITY</div>
+          <h3 data-i18n="p1_h">物理性零振鈴與零負值保證</h3>
+          <p data-i18n="p1_p">嚴格非負單峰響應基底從數學根源杜絕負權重旁瓣，徹底消除亮星、晶圓金屬邊緣與醫療組織介面的吉布斯（Gibbs）假黑環，並保證統計核密度估計（KDE）與地理熱力圖嚴格不出現負機率或負密度。</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num mono">02 · ADAPTIVE BREATHING FOCUS</div>
+          <h3 data-i18n="p2_h">逐點自適應「呼吸對焦」分流</h3>
+          <p data-i18n="p2_p">無須神經網路推論即可於微秒級辨識「孤立微小關鍵目標」與「連續週期干擾」：遇平坦背景、紅磚摩爾紋、60 Hz 市電或排程爆衝自動展開平滑抑制；遇微星、裂縫、異常尖峰或微結節瞬間收斂鎖定。</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num mono">03 · APERIODIC & HARDWARE-NATIVE</div>
+          <h3 data-i18n="p3_h">非週期抗共振＋極輕量邊緣硬體友善</h3>
+          <p data-i18n="p3_p">原生運行於標準整數格點與超低記憶體常駐快取，搭配 AVX2／ARM NEON／FPGA 皆可即時全速執行，並將非週期步長延伸至 128K 長文本注意力與大規模 MIMO 相控陣列，根除週期諧波與寬角柵瓣。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIVE SPECIALIZED DOMAIN ENGINES -->
+  <section class="band" id="engines">
+    <div class="container">
+      <div class="section-head">
+        <div class="overline mono" data-i18n="eng_over">PRODUCT SUITE · 5 DOMAIN-SPECIALIZED ENGINES</div>
+        <h2 data-i18n="eng_h2">BreathFocus™ 五大領域專精引擎（BSeq 技術家族）</h2>
+        <p data-i18n="eng_p">點擊下方任一引擎，切換檢視各產業的實際痛點突破、公開數據集實測圖表，以及我們誠實標註的工程適用邊界（全頁零核心公式揭露）。</p>
+      </div>
+
+      <div class="engine-tabs" role="tablist" aria-label="BreathFocus BSeq Engines">
+        <button class="engine-tab active" type="button" role="tab" aria-selected="true" id="tab-array" onclick="selectEngine('array')">
+          <span class="tab-fam mono">FAMILY A · ELECTROMAGNETICS</span>
+          <span data-i18n="tab_array">BSeq-Array · MIMO 相控陣列</span>
+        </button>
+        <button class="engine-tab" type="button" role="tab" aria-selected="false" id="tab-net" onclick="selectEngine('net')">
+          <span class="tab-fam mono">FAMILY A · AI &amp; 128K LLM</span>
+          <span data-i18n="tab_net">BSeq-Net · AI 視覺與長文本</span>
+        </button>
+        <button class="engine-tab" type="button" role="tab" aria-selected="false" id="tab-pyramid" onclick="selectEngine('pyramid')">
+          <span class="tab-fam mono">FAMILY B · 2D GIGAPIXEL</span>
+          <span data-i18n="tab_pyramid">BSeq-Pyramid · 二維巨量影像</span>
+        </button>
+        <button class="engine-tab" type="button" role="tab" aria-selected="false" id="tab-stream" onclick="selectEngine('stream')">
+          <span class="tab-fam mono">FAMILY C · 1D TELEMETRY &amp; RF</span>
+          <span data-i18n="tab_stream">BSeq-Stream · 一維高速串流</span>
+        </button>
+        <button class="engine-tab" type="button" role="tab" aria-selected="false" id="tab-vol" onclick="selectEngine('vol')">
+          <span class="tab-fam mono">FAMILY D · 3D VOLUMETRIC &amp; 2D+T</span>
+          <span data-i18n="tab_vol">BSeq-Vol · 三維體積與視訊</span>
+        </button>
+      </div>
+
+      <div class="engine-stage" id="engine-stage" aria-live="polite">
+        <div class="engine-top">
+          <div>
+            <div class="engine-meta mono" id="e-meta"></div>
+            <h3 class="engine-title" id="e-title"></h3>
+            <p class="engine-summary" id="e-summary"></p>
+            <ul class="engine-bullets" id="e-bullets"></ul>
+            <div class="engine-scope" id="e-scope"></div>
+          </div>
+          <div class="engine-kpi-stack" id="e-kpis"></div>
+        </div>
+        <div class="engine-visual-bar">
+          <div class="visual-switcher">
+            <span class="visual-label mono" data-i18n="vis_label">VERIFIED EMPIRICAL BENCHMARK (ZERO FORMULA DISCLOSURE)</span>
+            <div class="vbtn-group" id="e-vbtns"></div>
+          </div>
+          <div class="proof-frame">
+            <img id="e-img" src="" alt="Empirical Benchmark Visualization">
+          </div>
+          <p class="proof-caption" id="e-caption"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOURIER & 7 INDUSTRY TRANSFORMS POSITIONING -->
+  <section class="band alt" id="positioning">
+    <div class="container">
+      <div class="section-head">
+        <div class="overline mono" data-i18n="pos_over">HONEST TECHNICAL POSITIONING</div>
+        <h2 data-i18n="pos_h2">與傅立葉（FFT）及業界七大轉換的誠實分工：不是取代，而是精準互補</h2>
+        <p data-i18n="pos_p">我們絕不誇大宣稱取代傅立葉進行頻譜解調或編解碼。BreathFocus™（BSeq）與 FFT、DCT、NUFFT 形成完美上下游分工，專攻傳統轉換「負旁瓣振鈴、空間無差別模糊、週期稀疏柵瓣」三大百年盲區。</p>
+      </div>
+
+      <div class="comp-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_method">方法 ／ 產業標準</th>
+              <th data-i18n="th_role">核心功用與主戰場</th>
+              <th data-i18n="th_neg">空間負旁瓣比例</th>
+              <th data-i18n="th_spike">孤立單點尖峰保留</th>
+              <th data-i18n="th_rel">與 BreathFocus™ (BSeq) 之關係</th>
+            </tr>
+          </thead>
+          <tbody id="comp-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="proof-frame">
+        <img id="fourier-img" src="" alt="BreathFocus BSeq vs Fourier Variants Benchmark">
+      </div>
+      <p class="proof-caption" data-i18n="fourier_cap">同場實機對照：標準 FFT Sinc 含 21.3% 負旁瓣、JPEG2000 CDF 9/7 含 13.8%、Lanczos-3 含 10.7%；BreathFocus™（BSeq）達成嚴格 0.0% 負旁瓣、混合訊號 95.0% 尖峰鎖定，並於 17 點稀疏陣列徹底消除 0 dB 週期柵瓣。</p>
+    </div>
+  </section>
+
+  <!-- PATENT PORTFOLIO & ENGAGEMENT -->
+  <section class="band" id="patents">
+    <div class="container">
+      <div class="section-head">
+        <div class="overline mono" data-i18n="ip_over">PATENT PORTFOLIO &amp; COMMERCIAL ENGAGEMENT</div>
+        <h2 data-i18n="ip_h2">四大獨立專利家族（共 60 項請求項）與零風險導入流程</h2>
+        <p data-i18n="ip_p">所有專利說明書皆完整涵蓋台灣智慧財產局（TIPO）與美國專利商標局（USPTO）雙語佈局，可依產業夥伴需求進行分領域授權、客製整合（NRE）或簽署雙向保密協議（MNDA）後執行實機盲測。</p>
+      </div>
+
+      <div class="patent-grid" id="patent-grid"></div>
+
+      <div class="step-grid" id="step-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">BreathFocus™ <span class="mono" style="font-weight:500;font-size:0.82rem;color:#93C5FD;">| Powered by BSeq</span></div>
+        <div style="margin-top:6px;color:#9CA3AF;" data-i18n="foot_sub">跨領域非負自適應聚焦與無柵瓣空間排程技術組合（四大專利家族・合計 60 項請求項）</div>
+      </div>
+      <div class="mono" style="font-size:0.80rem;color:#9CA3AF;">
+        NON-CONFIDENTIAL PUBLIC EDITION · ZERO FORMULA DISCLOSURE
+      </div>
+    </div>
+    <p class="footer-legal" data-i18n="foot_legal">
+      版權與智財聲明：Copyright © 2026 chuichuan. All Rights Reserved. BreathFocus™ 與 BSeq 相關核心架構均處於中華民國（TIPO）及美國（USPTO）多國發明專利申請中（Patent Pending，共 4 大專利家族、60 項請求項）。本網站所展示之所有圖表、數據與說明皆屬對外公開之非機密技術概覽，未揭露任何核心數學遞迴公式、臨界常數或原始碼；所有內容僅供技術評估與商業合作洽談使用，未經書面授權嚴禁任何商業使用、重製、改作或逆向工程。
+    </p>
+  </div>
+</footer>
+
+<script>
+const IMG_SRCS = {"array_mimo": "assets/array_mimo.webp", "net_128k": "assets/net_128k.webp", "pyr_hubble": "assets/pyr_hubble.webp", "pyr_sat": "assets/pyr_sat.webp", "pyr_sem": "assets/pyr_sem.webp", "stream_tsdb": "assets/stream_tsdb.webp", "stream_rf": "assets/stream_rf.webp", "stream_ecg": "assets/stream_ecg.webp", "vol_3d": "assets/vol_3d.webp", "vol_cells": "assets/vol_cells.webp", "fourier_zh": "assets/fourier_zh.webp", "fourier_en": "assets/fourier_en.webp"};
+
+let currentLang = 'zh';
+let currentEngine = 'array';
+let currentVisualIdx = 0;
+
+const UI_TEXT = {
+  zh: {
+    nav_arch: '核心架構',
+    nav_engines: '五大專精引擎',
+    nav_pos: '與傅立葉對照',
+    nav_ip: '專利布局與合作',
+    hero_over: 'BREATHFOCUS™ · POWERED BY BSEQ · 對外非機密技術概覽',
+    hero_h1: '以一套原創呼吸聚焦架構，賦能通訊、AI、影像、時序與三維體積五大專精引擎',
+    hero_lead: 'BreathFocus™ 建構於原創非週期呼吸數列架構（BSeq）。面對 8 倍至 100 倍極限縮放與稀疏採樣，物理性達成 0.0000‰ 零負旁瓣振鈴，同時自動鎖定極微小關鍵目標並消除週期混疊與天線柵瓣——純 CPU 即可即時運算，無須 GPU 訓練。',
+    cta_explore: '探索五大專精引擎',
+    cta_poc: '60 秒黑盒實測與授權合作',
+    m1_lbl: '物理性零負旁瓣振鈴與 0.00% 非法負機率密度（全面消除吉布斯假黑環）',
+    m2_lbl: '大規模 MIMO 二維平面相控陣列射頻通道硬體精簡（289 取代 2,809，無柵瓣）',
+    m3_lbl: '一維雲端 TSDB 與量化稽核壓制週期干擾較 Grafana LTTB 之潔淨度倍數',
+    m4_lbl: '四大獨立專利家族・合計 60 項請求項申請中（台灣 TIPO ＆ 美國 USPTO）',
+    arch_over: 'WHY BREATHFOCUS™ / BSEQ',
+    arch_h2: '為什麼百年傳統濾波器與等距採樣，在極限尺度下會集體失靈？',
+    arch_p: '在極端縮放與稀疏佈點場景中，傳統工程長期被困在「無差別模糊（高斯／均值）」與「負旁瓣假環與週期柵瓣（Lanczos／Sinc／等距網格）」的兩難。BreathFocus™ 以三項系統級特性正面突破。',
+    p1_h: '物理性零振鈴與零負值保證',
+    p1_p: '嚴格非負單峰基底從數學根源杜絕負權重旁瓣，徹底消除微弱星點、半導體晶圓金屬邊緣與醫療組織介面的吉布斯（Gibbs）假黑環，並保證統計核密度估計（KDE）與地理商業熱力圖嚴格不出現負值。',
+    p2_h: '逐點自適應「呼吸對焦」分流',
+    p2_p: '無須深度學習模型推論即可於微秒級自動區分「孤立微目標」與「連續週期干擾」：遇平坦背景、紅磚摩爾紋、60 Hz 市電或排程爆衝自動平滑抑制；遇微星、裂縫、異常尖峰或微結節瞬間鎖定。',
+    p3_h: '非週期抗共振＋極輕量邊緣部署',
+    p3_p: '原生運行於標準整數格點與超低快取常駐記憶體，純 CPU（AVX2／ARM NEON）與衛星 FPGA 皆可即時運行，並延伸至 128K 長文本注意力與大規模 MIMO 相控陣列，徹底消除週期諧波與寬角柵瓣。',
+    eng_over: 'PRODUCT SUITE · FIVE DOMAIN-SPECIALIZED ENGINES',
+    eng_h2: 'BreathFocus™ 五大領域專精引擎（BSeq 技術家族）',
+    eng_p: '點擊切換五大引擎，直接檢視各產業痛點、公開資料集實測圖表，以及誠實標註的工程邊界（全頁零核心公式與零機密常數揭露）。',
+    tab_array: 'BSeq-Array · MIMO 相控陣列',
+    tab_net: 'BSeq-Net · AI 視覺與長文本',
+    tab_pyramid: 'BSeq-Pyramid · 二維巨量影像',
+    tab_stream: 'BSeq-Stream · 一維高速串流',
+    tab_vol: 'BSeq-Vol · 三維體積與視訊',
+    vis_label: '實測佐證圖表（零公式揭露・公開資料集驗證）',
+    pos_over: 'HONEST TECHNICAL POSITIONING',
+    pos_h2: '與傅立葉（FFT）及業界七大轉換的誠實分工：不是取代，而是精準互補',
+    pos_p: 'BreathFocus™（BSeq）不取代 FFT 進行頻譜解調，也不取代 DCT 執行無損編解碼，而是補齊傳統轉換「負旁瓣假環、全圖模糊、等距週期柵瓣」三大盲區，與現有標準形成最佳上下游搭檔。',
+    th_method: '方法 ／ 產業標準',
+    th_role: '核心功用與主戰場',
+    th_neg: '空間負旁瓣',
+    th_spike: '孤立單點保留',
+    th_rel: '與 BreathFocus™ (BSeq) 關係',
+    fourier_cap: '實機同場對照：標準 FFT Sinc 含 21.3% 負旁瓣、JPEG2000 CDF 9/7 含 13.8%、Lanczos-3 含 10.7%；BreathFocus™（BSeq）維持嚴格 0.0% 負旁瓣、混合訊號 95.0% 尖峰鎖定，並在 17 點稀疏陣列徹底消除 0 dB 週期柵瓣。',
+    ip_over: 'PATENT PORTFOLIO & COMMERCIAL ENGAGEMENT',
+    ip_h2: '四大專利家族（共 60 項請求項）與零風險商業合作路徑',
+    ip_p: '全系列完成台灣智慧財產局（TIPO）與美國專利商標局（USPTO）完整撰寫與佐證驗證，支援分領域技術授權、黑盒 SDK 授權或客製化專案導入。',
+    foot_sub: '跨領域非負自適應聚焦與無柵瓣空間排程技術組合（四大專利家族・合計 60 項請求項）',
+    foot_legal: '版權與智財聲明：Copyright © 2026 chuichuan. All Rights Reserved. BreathFocus™ 與 BSeq 相關核心架構均處於中華民國（TIPO）及美國（USPTO）多國發明專利申請中（Patent Pending，共 4 大專利家族、60 項請求項）。本網站僅展示對外公開之非機密技術概覽與驗證指標，未揭露任何核心數學遞迴公式、臨界常數或原始碼；所有內容僅供技術評估與商業合作洽談使用，未經書面授權嚴禁任何商業使用、重製、改作或逆向工程。'
+  },
+  en: {
+    nav_arch: 'Architecture',
+    nav_engines: '5 Domain Engines',
+    nav_pos: 'Fourier Positioning',
+    nav_ip: 'IP & Licensing',
+    hero_over: 'BREATHFOCUS™ · POWERED BY BSEQ · NON-CONFIDENTIAL EXECUTIVE OVERVIEW',
+    hero_h1: 'One Bio-Inspired Breathing Focus Primitive. Five Specialized Zero-Ringing Engines.',
+    hero_lead: 'Built on the patent-pending aperiodic Breathing Sequence architecture (BSeq), BreathFocus™ delivers physically exact 0.0000‰ negative ringing under 8×–100× extreme scaling and sparse sampling—autonomously locking micro-targets while suppressing periodic clutter and antenna grating lobes on pure CPU.',
+    cta_explore: 'Explore the 5 Engines',
+    cta_poc: '60-Sec Black-Box Trial & Licensing',
+    m1_lbl: 'Physically zero negative sidelobe ringing & 0.00% illegal negative probability density (zero Gibbs halos)',
+    m2_lbl: '2D Massive MIMO & LEO phased-array RF-chain hardware reduction (289 replaces 2,809 with zero grating lobes)',
+    m3_lbl: 'Cleaner periodic clutter suppression vs. Grafana LTTB in 1D Cloud TSDB & Quant/Audit 100× rollups',
+    m4_lbl: 'Independent Patent Families · 60 Claims Pending across Taiwan TIPO & US USPTO',
+    arch_over: 'WHY BREATHFOCUS™ / BSEQ',
+    arch_h2: 'Breaking the Century-Old Trade-Off Between Over-Blurring and Ringing Artifacts',
+    arch_p: 'Under extreme decimation or sparse array thinning, legacy linear filters force an impossible choice: wash out tiny targets with Gaussian/Box averaging, or inject dark Gibbs halos and grating lobes via Sinc, Lanczos, or uniform grids.',
+    p1_h: 'Strict Non-Negativity & Zero Ringing',
+    p1_p: 'A strictly non-negative unimodal response eliminates negative filter lobes from first principles—banishing dark ringing halos around faint stars, metallic die edges, and tissue boundaries while guaranteeing p(x) ≥ 0 in statistical KDE and Geo-BI heatmaps.',
+    p2_h: 'Per-Point Adaptive Breathing Focus',
+    p2_p: 'Separates rare isolated anomalies from continuous periodic clutter in microseconds with zero neural inference: expands smoothly over flat backgrounds, brick moiré, 60 Hz EMI, or cron bursts while tightening immediately onto micro-targets.',
+    p3_h: 'Aperiodic Anti-Resonance & Edge-Native Speed',
+    p3_p: 'Operates natively on standard integer grids with ultra-compact cache footprint—running real-time on pure CPU (AVX2 / ARM NEON) and satellite FPGAs, while extending cleanly to 128K LLM sparse attention and Massive MIMO antenna layouts.',
+    eng_over: 'PRODUCT SUITE · FIVE DOMAIN-SPECIALIZED ENGINES',
+    eng_h2: 'The BreathFocus™ Specialized Engine Portfolio (BSeq Family)',
+    eng_p: 'Select any engine below to inspect verified public-dataset benchmarks, quantitative gains, and honest engineering scope boundaries (zero formula disclosure).',
+    tab_array: 'BSeq-Array · Massive MIMO',
+    tab_net: 'BSeq-Net · AI Vision & 128K LLM',
+    tab_pyramid: 'BSeq-Pyramid · 2D Gigapixel',
+    tab_stream: 'BSeq-Stream · 1D Telemetry & RF',
+    tab_vol: 'BSeq-Vol · 3D Volumetric & 2D+T',
+    vis_label: 'VERIFIED EMPIRICAL BENCHMARK (ZERO FORMULA DISCLOSURE)',
+    pos_over: 'HONEST TECHNICAL POSITIONING',
+    pos_h2: 'Complementary to Fourier (FFT) & 6 Industry Transforms—Solving Their Scaling Blind Spots',
+    pos_p: 'BreathFocus™ (BSeq) never claims to replace FFT for OFDM spectral demodulation or DCT for bitstream compression. Instead, it complements them directly by eliminating negative-lobe ringing, indiscriminate blur, and uniform-grid grating aliases.',
+    th_method: 'Method / Standard',
+    th_role: 'Primary Role & Domain',
+    th_neg: 'Negative Lobes',
+    th_spike: '1-pt Spike Lock',
+    th_rel: 'Relation to BreathFocus™ (BSeq)',
+    fourier_cap: 'Live 4-panel proof: Ideal FFT Sinc carries 21.3% negative lobes, JPEG2000 CDF 9/7 carries 13.8%, and Lanczos-3 carries 10.7%. BreathFocus™ (BSeq) achieves exact 0.0% negative ringing, 95.0% spike lock under periodic hum, and eliminates 0 dB grating lobes on 17-element sparse arrays.',
+    ip_over: 'PATENT PORTFOLIO & COMMERCIAL ENGAGEMENT',
+    ip_h2: 'Four Independent Patent Families (60 Claims Pending) & Zero-Risk Adoption',
+    ip_p: 'Complete Taiwan TIPO and US USPTO filing specifications verified across real public benchmarks—available for vertical-specific patent licensing, encrypted SDK licensing, or MNDA-protected blind POCs.',
+    foot_sub: 'Cross-Domain Non-Negative Adaptive Focus & Anti-Grating Spatial Scheduling (4 Patent Families · 60 Claims)',
+    foot_legal: 'IP & Copyright Notice: Copyright © 2026 chuichuan. All Rights Reserved. BreathFocus™ and BSeq architectures are Patent Pending (Taiwan TIPO & US USPTO; 4 Patent Families, 60 Claims). This public website presents non-confidential architectural overviews and verified benchmarks only—no closed-loop equations, critical constants, or source code are disclosed. Provided strictly for technical evaluation and commercial partnership discussions; unauthorized commercial use, reproduction, or reverse engineering is prohibited.'
+  }
+};
+
+const ENGINES = {
+  array: {
+    zh: {
+      meta: 'PATENT FAMILY A（17 項請求項）· 適用 5G / 5G-A / 6G 與衛星通訊',
+      title: 'BSeq-Array — 大規模 MIMO 稀疏相控陣列與車用毫米波雷達',
+      summary: '將非週期抗諧波步長直接映射為天線實體座標，大幅精簡昂貴且高耗電的射頻鏈路（RF Chains），同時在 35°～40° 寬角掃描下徹底根除週期性柵瓣（Grating Lobes）。',
+      bullets: [
+        '一維稀疏陣列 40° 寬角掃描：峰值旁瓣電平（PSL）奪冠（-9.07 dB / -8.82 dB），全面勝出互質陣列、巢狀陣列與 200 次最佳隨機稀疏陣列。',
+        '多用戶大規模 MIMO 下行通訊：最差 10% 用戶訊號干擾雜訊比（P10 SINR）由 1.06 dB 大幅推升至 8.65 dB。',
+        '低軌衛星二維平面陣列（35° 掃描）：以 17×17（289 單元）取代 53×53（2,809 單元），省下 89.7% 射頻硬體，二維積分旁瓣電平（ISL）再降 4.87 dB（干擾減逾 3 倍）。',
+        '車用 77 GHz 毫米波雷達虛擬陣列（Tx*Rx）：虛擬孔徑零空洞且旁瓣壓制達 -36.12 dB（較傳統設計潔淨 +9.8 至 +17.1 dB）。'
+      ],
+      scope: '工程適用邊界：精準電磁陣列因子驗證涵蓋 5G / 5G-A / 6G 基地台、低軌衛星終端與車用雷達天線佈局；實體封裝量產前建議結合客戶天線單元輻射場型執行互耦全波模擬（HFSS / CST）。',
+      kpis: [
+        ['89.7%', '低軌衛星平面陣列射頻通道硬體精簡（289 取代 2,809）'],
+        ['-4.87 dB', '二維積分旁瓣電平（ISL）再壓低（空間雜散干擾減逾 3 倍）'],
+        ['-36.12 dB', '車用毫米波雷達零空洞虛擬陣列旁瓣抑制（勝基準 +9.8 dB 起）']
+      ],
+      visuals: [
+        { key: 'array_mimo', label: 'MIMO 與低軌衛星／車用雷達電磁實測', cap: '精確電磁陣列因子實測：一維 40° 寬角掃描、多用戶 MIMO SINR、二維 289 單元平面陣列與車用虛擬陣列四項全勝。' }
+      ]
+    },
+    en: {
+      meta: 'PATENT FAMILY A (17 CLAIMS PENDING) · 5G / 5G-A / 6G, LEO & RADAR',
+      title: 'BSeq-Array — Massive MIMO Sparse Phased Arrays & Automotive mmWave Radar',
+      summary: 'Maps aperiodic anti-resonance integer schedules directly to physical antenna coordinates—slashing expensive RF-chain count by nearly 90% while eliminating wide-angle grating lobes up to 40° scan.',
+      bullets: [
+        '1D Sparse Array @ 40° Wide-Angle Scan: Achieves #1 Peak Sidelobe Level (-9.07 dB / -8.82 dB), beating Coprime, Nested, and Best-of-200 Random Thinned baselines.',
+        'Multi-User Massive MIMO Downlink: Elevates worst-10% user SINR (P10) from 1.06 dB to 8.65 dB across 5G / 5G-A / 6G base stations.',
+        '2D LEO Flat Panel (35° Scan): 17×17 (289 elements) replaces 53×53 (2,809 dense elements)—89.7% RF-chain reduction with 4.87 dB lower 2D Integrated Sidelobe Level (ISL).',
+        'Automotive 77 GHz MIMO Radar Virtual Coarray: Zero spatial holes and -36.12 dB virtual sidelobe suppression (+9.8 to +17.1 dB cleaner).'
+      ],
+      scope: 'Honest Engineering Scope: Validated via exact electromagnetic array-factor physics; full-wave mutual-coupling verification (HFSS / CST) with customer patch elements is performed during MNDA POC.',
+      kpis: [
+        ['89.7%', '2D LEO Phased-Array RF-Chain Reduction (289 vs. 2,809)'],
+        ['-4.87 dB', 'Lower 2D Integrated Sidelobe Level (>3× less spatial clutter)'],
+        ['-36.12 dB', 'Hole-Free Automotive MIMO Virtual Coarray Sidelobe Floor']
+      ],
+      visuals: [
+        { key: 'array_mimo', label: 'Exact EM Array Factor & Virtual Coarray', cap: 'Exact electromagnetic verification across 1D 40° scan, Multi-User Massive MIMO downlink SINR, 2D 289-element LEO panel, and automotive MIMO virtual coarray.' }
+      ]
+    }
+  },
+  net: {
+    zh: {
+      meta: 'PATENT FAMILY A（17 項請求項）· AI 電腦視覺 ＆ 長文本語言模型',
+      title: 'BSeq-Net — 零風險可插拔 AI 視覺空洞卷積與 128K 零盲區稀疏注意力',
+      summary: '針對深度學習空洞卷積的棋盤格混疊與長文本 Transformer 的記憶體瓶頸，提供零參數爆增、零初始化安全門控與無縫全域可達之空間排程模組。',
+      bullets: [
+        '128K 超長上下文（131,072 詞元）：每層僅關注 K=64 個歷史 KV 槽位，直接節省 99.95% KV-Cache 記憶體頻寬，多層複合可達性達成 0.00% 盲區（對比指數稀疏 13.05% 與滑動視窗 >99% 盲區）。',
+        '一維頻譜混疊指標降至 0.6751（較指數空洞低 30%），於三層因果 Transformer 大海撈針（Needle-in-a-Haystack）測試奪得長距檢索最高召回率。',
+        '真實工業裂縫語意分割（DeepCrack 237 張＋跨網域零樣本 CrackForest 118 張）：參數減少 1.1%～5.1%，於 F1、IoU 與中心線拓撲連貫性（clDice）奪得三冠王。',
+        '零初始化殘差門控設計：直接插入既有預訓練骨幹（如 DeepLabV3+ / MobileNetV3），訓練起點絕不破壞既有模型精度。'
+      ],
+      scope: '工程適用邊界：主打標準整數網格之低算力部署與零盲區稀疏排程，可無縫搭配現有 FlashAttention 與量化推論框架共同加速。',
+      kpis: [
+        ['0.00%', '128K 長文本多層複合視窗盲區率（指數空洞為 13.05%）'],
+        ['99.95%', '128K 上下文單層 KV-Cache 頻寬節省（每層僅 K=64 槽位）'],
+        ['三冠王', 'DeepCrack 實測較少參數奪 F1 / IoU / clDice 全面領先']
+      ],
+      visuals: [
+        { key: 'net_128k', label: '128K 長文本零盲區與頻譜混疊實測', cap: '128K 長文本稀疏注意力對照：BSeq-Net 在省下 99.95% KV 頻寬同時維持 0.00% 盲區與最低頻譜混疊。' }
+      ]
+    },
+    en: {
+      meta: 'PATENT FAMILY A (17 CLAIMS PENDING) · AI VISION & 128K LLM',
+      title: 'BSeq-Net — Drop-In Anti-Gridding Vision Convolutions & 128K Zero-Blind-Spot Attention',
+      summary: 'Eliminates dilated-CNN checkerboard gridding and 128K LLM memory-bandwidth bottlenecks via coprime anti-resonance schedules and zero-initialized residual gating.',
+      bullets: [
+        '128K Long-Context LLM (131,072 tokens): Attends to only K=64 historical KV slots per layer—cutting KV-Cache memory bandwidth by 99.95% while maintaining exact 0.00% multi-layer reachability blind spots.',
+        'Reduces 1D spectral aliasing to 0.6751 (30% below exponential dilated attention) and achieves #1 long-range recall on 3-layer causal Transformer needle-in-a-haystack benchmarks.',
+        'Real Industrial Crack Segmentation (DeepCrack 237 + zero-shot CrackForest 118): With 1.1%–5.1% fewer parameters, sweeps F1, IoU, and centerline topological continuity (clDice).',
+        'Zero-Initialized Residual Gating: Plugs directly into frozen pretrained backbones (e.g., DeepLabV3+ / MobileNetV3) without perturbing initial weights.'
+      ],
+      scope: 'Honest Engineering Scope: Designed for standard integer-grid hardware execution and pairs directly alongside FlashAttention and quantized inference stacks.',
+      kpis: [
+        ['0.00%', '128K Multi-Layer Reachability Blind Spots (vs. 13.05% Exponential)'],
+        ['99.95%', 'KV-Cache Bandwidth Savings at 128K Context (K=64 slots/layer)'],
+        ['Triple Crown', 'Fewer Parameters, #1 F1 / IoU / clDice on Real DeepCrack']
+      ],
+      visuals: [
+        { key: 'net_128k', label: '128K Long-Context Reachability & Aliasing', cap: '128K-token causal sparse attention benchmark: exact 0.00% multi-layer blind spots with 99.95% KV-Cache savings and lowest spectral aliasing.' }
+      ]
+    }
+  },
+  pyramid: {
+    zh: {
+      meta: 'PATENT FAMILY B（15 項請求項）· 二維巨量影像、半導體檢測與地理商業智慧',
+      title: 'BSeq-Pyramid — 二維無振鈴結構保留多尺度金字塔引擎',
+      summary: '解決十億像素級影像縮圖 8 倍至 16 倍時「微小關鍵目標蒸發」與「Lanczos 假黑環過殺」的世紀難題。純 CPU AVX2 即可即時運算，支援「異常鎖定」與「測光守恆線性」雙模式一鍵切換。',
+      bullets: [
+        'NASA 哈伯深空星場（8× 縮圖＝面積縮 64 倍）：微弱星點存活率 90.7%（Lanczos-3 僅 45.5%，提升 2 倍），物理零假黑環 0.0000‰，暗空防作弊誤報僅 0.037%。',
+        '真實 180 nm 矽晶粒電子顯微鏡 SEM（973 顆微米異物）：8× 保留率 99.49%（勝 Lanczos-3 +29%）、16× 達 94.04%（+35%）；DeepPCB 光學檢測抗 0.5 像素機台微震動過殺砍半、針孔召回提升 +30%。',
+        '衛星光學與雷達（Sentinel-2 / TerraSAR-X / 麻州道路）：16× 道路骨架連貫率 58.7% 奪冠（勝高斯 +21.3%）、海面船隻 16× 存活 99.21%、星載 SAR 8× 召回 97.28%。',
+        '商業地理熱力圖（Geo-BI 8× 縮圖）：偏鄉孤立高價值熱點存活率 68.0%（高斯與 Lanczos 皆 0.0% 歸零），且嚴格 0.00% 非法負密度像素。'
+      ],
+      scope: '工程適用邊界：不定位取代二值化高對比晶粒對資料庫（Die-to-Database）開短路比對，專精灰階多尺度金字塔、微粒異物／針孔保留、機台微震抗過殺與零假環星圖／衛星／熱力圖縮放。',
+      kpis: [
+        ['90.7% vs 45.5%', 'NASA 哈伯深空 8× 微星存活率（2 倍領先、0.0000‰ 假黑環）'],
+        ['+29% ～ +35%', '真實 180 nm 晶粒 SEM 與 DeepPCB 光學異物保留率淨增益'],
+        ['68.0% vs 0.0%', '二維 Geo-BI 商業熱力圖 8× 偏鄉孤立高價值熱點保留（0% 負密度）']
+      ],
+      visuals: [
+        { key: 'pyr_hubble', label: 'NASA 哈伯深空 8× 實測', cap: 'NASA 哈伯深空公開影像 8× 縮圖：BSeq-Pyramid 保留 90.7% 微弱星點（2× Lanczos-3）且零振鈴假黑環。' },
+        { key: 'pyr_sem', label: '真實 180nm SEM 與 DeepPCB 檢測', cap: '真實 180 nm 矽晶粒電子顯微鏡（SEM）與 DeepPCB 500 組光學檢測實測：異物與針孔保留提升 +29%～+35%，0.5 px 機台震動過殺砍半。' },
+        { key: 'pyr_sat', label: '麻州衛星道路 16× 實測', cap: '麻州公開衛星道路 20 景 16× 縮圖（面積縮 256 倍）：BSeq-Pyramid 在 4×、8×、16× 三尺度全面奪冠。' }
+      ]
+    },
+    en: {
+      meta: 'PATENT FAMILY B (15 CLAIMS PENDING) · 2D GIGAPIXEL, SEM/PCB AOI & GEO-BI',
+      title: 'BSeq-Pyramid — 2D Zero-Ringing Structure-Preserving Multi-Scale Pyramid Engine',
+      summary: 'Prevents 1–3 px targets from vanishing under 8×–16× gigapixel downscaling while guaranteeing physically exact 0.0000‰ negative ringing halos—pure CPU AVX2 real-time with dual Anomaly / Photometry-Conserving modes.',
+      bullets: [
+        'NASA Hubble Deep Field (8× = 64× area reduction): 90.7% faint star survival vs. Lanczos-3 45.5% (2× higher) with exact 0.0000‰ ringing and 0.037% dark-sky false rate.',
+        'Real 180 nm Silicon Die E-Beam SEM (973 particles) & DeepPCB Optical AOI: +29% to +35% micro-particle retention at 8×–16×; halves 0.5 px stage-jitter overkill in Linear mode.',
+        'Satellite Roads, Optical & SAR Vessels: #1 Massachusetts Roads skeleton retention across 4×/8×/16× (58.7% vs. Gaussian 37.4%); 99.21% Sentinel-2 vessel survival (16×) and 97.28% TerraSAR-X CFAR recall (8×).',
+        'Commercial Geo-BI Retail/Logistics Heatmap (8×): 68.0% rural VIP micro-hotspot survival (vs. Gaussian/Lanczos 0.0%) and exact 0.00% negative-density pixels (vs. Lanczos 1.42%).'
+      ],
+      scope: 'Honest Engineering Scope: Not positioned to replace binary high-contrast Die-to-Database open/short subtraction; purpose-built for grayscale multi-scale pyramids, particle/pinhole retention, vibration-robust AOI, and zero-ring GIS/Geo-BI.',
+      kpis: [
+        ['90.7% vs 45.5%', 'NASA Hubble Deep Field 8× Faint Star Survival (0.0000‰ Ring)'],
+        ['+29% to +35%', 'Real 180 nm Silicon Die SEM & DeepPCB Optical AOI Gain'],
+        ['68.0% vs 0.0%', '2D Geo-BI Rural VIP Hotspot Survival (0.00% Neg Density)']
+      ],
+      visuals: [
+        { key: 'pyr_hubble', label: 'NASA Hubble 8× Proof', cap: 'Public NASA Hubble Deep Field at 8× downscaling: 90.7% faint star survival (2× Lanczos-3) with exact 0.0000‰ negative ringing.' },
+        { key: 'pyr_sem', label: 'Real 180nm SEM & DeepPCB AOI', cap: 'Real 180 nm silicon die E-Beam SEM (973 real particles) and official 500-pair DeepPCB optical AOI: +29% to +35% retention and 2× stage-jitter resilience.' },
+        { key: 'pyr_sat', label: 'Satellite Roads 16× Proof', cap: '20-scene Massachusetts Satellite Roads benchmark at 16× downscaling (256× area reduction): #1 road skeleton continuity across 4×, 8×, and 16×.' }
+      ]
+    }
+  },
+  stream: {
+    zh: {
+      meta: 'PATENT FAMILY C（14 項請求項）· 一維高速時序、醫療心電、射頻頻譜與統計 KDE',
+      title: 'BSeq-Stream — 一維異常鎖峰、週期抗干擾與嚴格非負核密度引擎',
+      summary: '在 100 倍極限降採樣下，獨家以 O(N) 免傅立葉峰值門控分流機制，同時 100% 保留孤立雙極性尖峰並把 60 Hz 市電、雲端排程或金融結算震盪徹底抹平——速度較 Grafana LTTB 快近 8 倍。',
+      bullets: [
+        '雲端時序資料庫（TSDB 100× 彙總）：100.0% 保留極短微宕機尖峰（Grafana LTTB 僅 45%、SQL AVG 0%），排程週期殘留誤差僅 0.11 ms（較 LTTB 乾淨 306 倍），耗時 5.37 ms（快 7.9 倍）。',
+        '量化金融／風控稽核（100×）：100.0% 留存正負雙極閃崩與異常轉帳，結算震盪較 LTTB 乾淨 330 倍；純統計核密度估計（KDE）保留 93.0% 稀有 VIP 微群且嚴格 0.00% 非法負機率。',
+        '寬頻射頻頻譜（100,000 點 100×）：非法窄頻干擾源偵測率達 96.0%（為 Lanczos-3 48.0% 之 2 倍），雜訊底線偏移僅 -0.73 dB（較頻譜儀 Max-Hold 乾淨 16 倍）。',
+        '真實 PhysioNet MIT-BIH 臨床心電圖（Record 208 100×）：保留 100% 極端心律不整幅值，60 Hz 市電干擾與平靜基線誤差較 LTTB 乾淨 29 倍，純 CPU AVX2 吞吐量逾 4.5M 點/秒。'
+      ],
+      scope: '工程適用邊界：金融與會計領域定位為「巨量稽核異常初篩與高保真視覺化（絕不改動精確總帳）」；通訊領域定位於寬頻頻譜監測與遙測壓縮，不取代符合奈奎斯特過零條件之根升餘弦（RRC）基頻成型濾波器。',
+      kpis: [
+        ['306× / 330×', '雲端 TSDB 與量化閃崩 100× 壓制週期干擾勝 Grafana LTTB'],
+        ['96% vs 48%', '寬頻射頻頻譜 100× 非法窄頻干擾偵測率（2 倍領先，零底噪抬升）'],
+        ['0.00% 負機率', '自適應統計 KDE 保留 93.0% 稀有 VIP 峰且嚴格符合機率公理']
+      ],
+      visuals: [
+        { key: 'stream_tsdb', label: '商業 TSDB／量化／非負 KDE／Geo-BI', cap: '實驗 22 四大商業場景實測：TSDB 306× 潔淨、量化閃崩 330× 潔淨、統計 KDE 0.00% 負機率、二維 Geo-BI 68% vs 0%。' },
+        { key: 'stream_rf', label: '寬頻射頻與低軌衛星瀑布圖', cap: '寬頻射頻頻譜（100×）與真實低軌衛星下行瀑布圖（Aalto-1 / AO-40 / AISat）：96% 干擾源偵測率與零底噪膨脹。' },
+        { key: 'stream_ecg', label: '真實 MIT-BIH 臨床心電圖 100×', cap: 'PhysioNet MIT-BIH 208 號真實病患心電圖 100× 縮放：100% 極端幅值保留、基線潔淨度勝 Grafana LTTB 29 倍、速度快 7.7 倍。' }
+      ]
+    },
+    en: {
+      meta: 'PATENT FAMILY C (14 CLAIMS PENDING) · 1D TSDB, QUANT AUDIT, ECG, RF & KDE',
+      title: 'BSeq-Stream — 1D High-Speed Anomaly Locking, Periodic Rejection & Non-Negative KDE',
+      summary: 'Under 100× decimation, an O(N) FFT-free peak-gated router simultaneously locks 100% of rare bipolar spikes and suppresses 60 Hz EMI, cloud cron bursts, or settlement oscillations—nearly 8× faster than Grafana LTTB.',
+      bullets: [
+        'Cloud TSDB 100× Rollup: 100.0% outage survival (vs. Grafana LTTB 45%, SQL AVG 0%), 0.11 ms cron RMSE (306× cleaner than LTTB 33.65 ms), and 7.9× faster execution (5.37 ms).',
+        'Quant/Audit & Adaptive KDE: 100.0% bipolar flash-crash survival (330× cleaner settlement suppression vs. LTTB); retains 93.0% rare VIP/fraud KDE peaks with exact 0.00% negative probability bins.',
+        'Wideband RF Spectrum (100K bins @ 100×): 96.0% rogue narrowband jammer detection (2× Lanczos-3 48.0%) with -0.73 dB noise-floor shift (16× cleaner than Max-Hold +11.88 dB).',
+        'Real PhysioNet MIT-BIH Clinical ECG (100×): 100% extreme arrhythmia fidelity, 29× cleaner calm baseline RMSE than LTTB, pure-CPU AVX2 throughput up to 4.51M samples/s.'
+      ],
+      scope: 'Honest Engineering Scope: Serves as anomaly pre-screening & lossless-feel visualization in financial audits (never alters exact accounting ledgers); does not replace zero-crossing Root-Raised-Cosine (RRC) baseband pulse-shaping filters.',
+      kpis: [
+        ['306× / 330×', 'Cleaner Periodic Clutter Rejection vs. Grafana LTTB (TSDB & Quant)'],
+        ['96% vs 48%', 'Wideband RF 100× Rogue Jammer Recall (2× Lanczos, Zero Floor Blowup)'],
+        ['0.00% Neg Prob', 'Adaptive KDE Retains 93.0% Rare VIP Peaks Strictly ≥ 0']
+      ],
+      visuals: [
+        { key: 'stream_tsdb', label: 'TSDB, Quant Audit, KDE & Geo-BI', cap: 'Commercial benchmark suite: 306× cleaner TSDB rollup, 330× cleaner Quant flash-crash audit, 0.00% negative KDE probability, and 68% Geo-BI rural hotspot retention.' },
+        { key: 'stream_rf', label: 'Wideband RF & LEO Waterfalls', cap: '100K-bin wideband RF spectrum (100×) and real LEO satellite waterfalls (Aalto-1 / AO-40 / AISat): 2× rogue jammer recall with zero noise-floor inflation.' },
+        { key: 'stream_ecg', label: 'Real PhysioNet MIT-BIH ECG (100×)', cap: 'Real PhysioNet MIT-BIH Record 208 clinical ECG at 100× decimation: 29× cleaner calm baseline and 7.7× faster runtime than Grafana LTTB.' }
+      ]
+    }
+  },
+  vol: {
+    zh: {
+      meta: 'PATENT FAMILY D（14 項請求項）· 三維醫療影像、半導體先進封裝 CoWoS 與時空三維視訊',
+      title: 'BSeq-Vol — 三維立體體積金字塔與時空三維抗閃爍視訊引擎',
+      summary: '僅以 68 位元組共享一維非負核沿 X、Y、Z 三軸可分離展開（運算量從 O(K³) 降至 O(3K)），於 64 倍立方級體素壓縮下達成 100% 微結節存活與 0.0000‰ 零振鈴，並延伸至時空三維抗閃爍監控。',
+      bullets: [
+        '128³ 標準肺部微結節與微血管仿體（4×4×4＝64 倍體素壓縮）：微結節與 1 體素微血管存活率雙雙達 100.0%（醫院預設三維 Trilinear 僅 11.1%、三維 Lanczos 歸零 0.0%），物理零假環。',
+        '美國艾倫研究所真實三維共軛焦顯微鏡活細胞膜（64×）：細胞膜對比度保留率達 80.61% 奪冠（勝三維 Trilinear 62.30% 與三維 Lanczos 56.43%）。',
+        '半導體先進封裝（CoWoS / HBM / TSV）：無須 GPU 即可部署於三維 X 光微斷層（AXI / Micro-CT）與掃描式超音波顯微鏡（SAM），雙極性同步守護亮態金屬橋接與暗態微空洞／脫層。',
+        '時空三維（2D+T）監控與無人機追蹤：對移動微弱遠距目標降低 10 倍跨幀亮度閃爍（變異係數 CV 1.65% vs. 傳統縮放 16.5%），對比強度提升 4.6 倍。'
+      ],
+      scope: '工程適用邊界：128³ 肺部微結節為標準醫療物理仿體驗證、共軛焦細胞膜為真實公開生醫資料；導入醫院臨床 PACS 或半導體產線量測前，可於 MNDA 下使用客戶實體 DICOM／AXI／SAM 體積資料進行 2 週盲測。',
+      kpis: [
+        ['100% vs 0%', '64 倍體素壓縮下 128³ 微結節與微血管雙重存活率'],
+        ['80.6% vs 56.4%', '真實艾倫研究所三維共軛焦活細胞膜對比度保留率'],
+        ['10× 降閃爍', '時空三維（2D+T）移動微目標跨幀亮度閃爍 CV 降至 1.65%']
+      ],
+      visuals: [
+        { key: 'vol_3d', label: '128³ 微結節 64× 與時空三維抗閃爍', cap: '三維 64 倍體素壓縮下 100% 微結節存活率，與時空三維（2D+T）移動微目標跨幀閃爍降低 10 倍之實機驗證。' },
+        { key: 'vol_cells', label: '真實艾倫三維共軛焦顯微鏡細胞膜', cap: '真實 Allen Institute 三維共軛焦顯微鏡細胞（64× 壓縮）：BSeq-Vol 達成 80.61% 膜對比度保留與 0.0000‰ 零振鈴。' }
+      ]
+    },
+    en: {
+      meta: 'PATENT FAMILY D (14 CLAIMS PENDING) · 3D MEDICAL, COWOS PACKAGING & 2D+T VIDEO',
+      title: 'BSeq-Vol — 3D Volumetric Pyramid & 2D+T Anti-Flicker Video Engine',
+      summary: 'Applies a shared 68-byte strictly non-negative 1D basis separably across X, Y, and Z (cutting compute from O(K³) to O(3K))—preserving 100% of 1–2 voxel micro-targets at 64× cubic voxel reduction with zero ringing.',
+      bullets: [
+        '128³ Standard Micro-Nodule & Micro-Vessel Phantom (4×4×4 = 64× voxel reduction): 100.0% survival on both nodules and 1-voxel vessels (vs. 3D Trilinear 11.1%, 3D Lanczos 0.0%) with 0.0000‰ ringing.',
+        'Real Allen Institute 3D Confocal Live Cells (64×): #1 membrane contrast retention at 80.61% (vs. 3D Trilinear 62.30% and 3D Lanczos 56.43%).',
+        'Semiconductor Advanced Packaging (CoWoS / HBM / TSV): Pure-CPU deployment on 3D AXI / Micro-CT and Scanning Acoustic Microscopy (SAM) with bipolar locking for both bright solder bridges and dark micro-voids.',
+        '2D+T Spatiotemporal Anti-Flicker Video: Cuts cross-frame luminance flicker on moving distant micro-targets by 10× (CV 1.65% vs. 16.5%) while boosting contrast 4.6×.'
+      ],
+      scope: 'Honest Engineering Scope: 128³ nodule scores use standard medical-physics phantoms alongside real Allen Institute 3D confocal data; clinical PACS or fab AXI/SAM validation runs via 2-week MNDA customer-data POC.',
+      kpis: [
+        ['100% vs 0%', '128³ Micro-Nodule & Vessel Survival at 64× Voxel Reduction'],
+        ['80.6% vs 56.4%', 'Real Allen Institute 3D Confocal Membrane Contrast Retention'],
+        ['10× Less Flicker', '2D+T Moving Micro-Target Flicker CV Cut to 1.65%']
+      ],
+      visuals: [
+        { key: 'vol_3d', label: '128³ Phantom (64×) & 2D+T Anti-Flicker', cap: '64× volumetric reduction micro-nodule survival (100% vs. 0% Lanczos) and 2D+T moving target cross-frame flicker suppression (10× cleaner).' },
+        { key: 'vol_cells', label: 'Real Allen 3D Confocal Cells (64×)', cap: 'Real Allen Institute 3D confocal fluorescence microscopy cells at 64× reduction: #1 membrane contrast (80.61%) with 0.0000‰ negative ringing.' }
+      ]
+    }
+  }
+};
+
+const COMP_ROWS = {
+  zh: [
+    ['DFT / FFT（1822 / 1965）', '5G/Wi-Fi OFDM 通訊調變、MRI 頻譜重建、頻譜分析', '<span class="tag-warn">21.3% 負旁瓣</span>', '50.6%（伴隨強假環）', '完全互補：頻譜解析用 FFT，無假環縮放與稀疏佈點用 BSeq'],
+    ['STFT 短時距傅立葉（1946）', '語音辨識時頻譜、雷達都卜勒、馬達震動分析', '<span class="tag-warn">受測不準綁死</span>', '受固定窗寬稀釋', '互補：STFT 畫時頻圖，BSeq-Stream 負責百倍極速異常鎖峰'],
+    ['DCT 離散餘弦（1974）', 'JPEG / H.264 / H.265 (HEVC) / AV1 區塊壓縮標準', '<span class="tag-warn">13.4% 負旁瓣</span>', '79.1%（含區塊蚊噪）', '上下游搭檔：BSeq 當編碼前端預處理保護極微小目標'],
+    ['DWT 離散小波（CDF 9/7）', 'JPEG2000 影像壓縮、指紋存檔、多尺度生醫去噪', '<span class="tag-warn">13.8% 負旁瓣</span>', '低通仍伴隨振鈴', '同源進化：BSeq 奇數步長兼得 Nyquist 歸零與嚴格 0% 負旁瓣'],
+    ['Lanczos-3（OpenCV 預設）', 'GIS 地圖、影像金字塔、多媒體縮圖主流標準', '<span class="tag-warn">10.7% 負旁瓣</span>', '哈伯微星僅留 45.5%', '正面取代：BSeq-Pyramid 星點存活 2× 且零假黑環、零負密度'],
+    ['Gaussian 高斯金字塔', '傳統電腦視覺特徵尺度空間、即時渲染 Mipmap', '<span class="tag-good">0.0% 負旁瓣</span>', '無差別糊至 28.5%', '核心升級：BSeq＝具備逐點自動鎖峰與零盲區的高階演化版'],
+    ['NUFFT 非均勻傅立葉', '徑向 MRI、ALMA/EHT 射電天文不規則採樣重建', '僅做重建（不佈點）', '依賴採樣網格品質', '黃金組合：BSeq-Array 計算零柵瓣佈點＋NUFFT 高速重建'],
+    ['BreathFocus™ / BSeq（本技術）', '跨一維/二維/三維零振鈴鎖峰縮放、128K LLM、MIMO 陣列', '<span class="tag-good">0.0000‰ 嚴格零負</span>', '<span class="tag-good">95.0% 鎖定（0% 假環）</span>', '純 CPU 即時、68 Bytes 核心常駐、4 大專利家族 60 項請求項']
+  ],
+  en: [
+    ['DFT / FFT (1822 / 1965)', '5G/Wi-Fi OFDM demodulation, MRI spectra, spectrum analyzers', '<span class="tag-warn">21.3% Neg Lobes</span>', '50.6% (+ strong ringing)', 'Complementary: Use FFT for spectra, BSeq for zero-ring scaling & sparse layouts'],
+    ['STFT (1946)', 'Audio spectrograms, Doppler radar, motor vibration analysis', '<span class="tag-warn">Fixed-Window Trade-off</span>', 'Diluted by fixed window', 'Complementary: STFT draws spectrograms; BSeq-Stream locks 100× anomalies'],
+    ['DCT (1974)', 'JPEG / H.264 / H.265 (HEVC) / AV1 block compression', '<span class="tag-warn">13.4% Neg Lobes</span>', '79.1% (+ block artifacts)', 'Upstream Partner: BSeq protects tiny targets ahead of DCT codecs'],
+    ['DWT Wavelets (CDF 9/7)', 'JPEG2000 compression, fingerprint archiving, denoising', '<span class="tag-warn">13.8% Neg Lobes</span>', 'Ringing on sharp steps', 'Evolution: BSeq odd-step mode achieves exact Nyquist null with 0% negative lobes'],
+    ['Lanczos-3 (OpenCV / GIS)', 'Default resampler in OpenCV, FFmpeg, GIS & browsers', '<span class="tag-warn">10.7% Neg Lobes</span>', '45.5% Hubble stars left', 'Direct Replacement: BSeq-Pyramid delivers 2× survival & 0.0000‰ ringing'],
+    ['Gaussian Pyramid', 'Classical vision scale-space & real-time Mipmaps', '<span class="tag-good">0.0% Neg Lobes</span>', 'Blurs down to 28.5%', 'Next-Gen Upgrade: Adaptive focus locking without indiscriminate blur'],
+    ['NUFFT (1990s)', 'Radial MRI & ALMA/EHT radio astronomy reconstruction', 'Reconstructs only', 'Depends on layout', 'Golden Pair: BSeq-Array generates grating-free layouts + NUFFT reconstructs'],
+    ['BreathFocus™ / BSeq (Ours)', '1D/2D/3D zero-ring scaling, 128K LLM & Massive MIMO arrays', '<span class="tag-good">0.0000‰ Exact Zero</span>', '<span class="tag-good">95.0% Lock (0% Ring)</span>', 'Pure-CPU real-time, 68-byte core, 4 Patent Families (60 Claims Pending)']
+  ]
+};
+
+const PATENTS = {
+  zh: [
+    ['FAMILY A', '17 項請求項', 'BSeq-Array ＆ BSeq-Net', '涵蓋 AI 視覺空洞卷積、128K 長文本零盲區注意力，以及 5G/6G 大規模 MIMO、低軌衛星與車用毫米波雷達稀疏相控陣列。'],
+    ['FAMILY B', '15 項請求項', 'BSeq-Pyramid（二維）', '涵蓋深空星圖、衛星光學／SAR、半導體 180 nm SEM／DeepPCB 光學檢測抗震動金字塔與二維 Geo-BI 零負密度熱力圖。'],
+    ['FAMILY C', '14 項請求項', 'BSeq-Stream（一維）', '涵蓋雲端 TSDB、量化金融稽核、臨床心電圖抗 60 Hz 干擾、寬頻射頻頻譜偵測與嚴格非負統計核密度估計（KDE）。'],
+    ['FAMILY D', '14 項請求項', 'BSeq-Vol（三維／時空三維）', '涵蓋醫療三維 CT／MRI／共軛焦細胞、半導體 CoWoS／HBM／TSV 三維檢測與時空三維抗閃爍動態視訊追蹤。']
+  ],
+  en: [
+    ['FAMILY A', '17 Claims', 'BSeq-Array & BSeq-Net', 'AI vision dilated convolutions, 128K zero-blind-spot sparse LLM attention, and 5G/6G Massive MIMO, LEO & automotive radar arrays.'],
+    ['FAMILY B', '15 Claims', 'BSeq-Pyramid (2D)', 'Deep-space starfields, satellite optical/SAR imagery, semiconductor SEM & PCB AOI anti-jitter pyramids, and zero-negative Geo-BI maps.'],
+    ['FAMILY C', '14 Claims', 'BSeq-Stream (1D)', 'Cloud TSDB rollups, quant/audit flash-crash locking, clinical ECG 60 Hz rejection, wideband RF jammers, and strictly non-negative KDE.'],
+    ['FAMILY D', '14 Claims', 'BSeq-Vol (3D / 2D+T)', '3D medical CT/MRI/confocal volumes, semiconductor CoWoS/HBM/TSV 3D inspection, and 2D+T spatiotemporal anti-flicker video.']
+  ]
+};
+
+const STEPS = {
+  zh: [
+    ['STEP 01 · 免費黑盒實測', '60 秒本機親自驗證', '免揭露任何數學公式，直接於您的 Windows 或 Linux 工作站雙擊執行黑盒測試包 v3，60 秒內重現哈伯深空、衛星道路、心電圖與三維微結節實測成績單。'],
+    ['STEP 02 · 簽署 MNDA 盲測', '2 週真實產線資料 POC', '簽署雙向保密協議（MNDA）後，直接針對貴司的半導體 SEM／CoWoS 影像、天線陣列孔徑、TSDB 指標或射頻波形進行實機盲測與完整量化報告。'],
+    ['STEP 03 · 彈性商業授權', 'SDK 授權 ／ NRE ／ 專利授權', '提供輕量加密 C++17（AVX2／ARM NEON／FPGA）黑盒函式庫授權、客製化系統整合（NRE），或單一垂直領域專屬／非專屬發明專利授權。']
+  ],
+  en: [
+    ['STEP 01 · FREE BLACK-BOX TRIAL', '60-Second Local Self-Verification', 'Run our zero-formula Windows / Linux Black-Box Test Kit v3 directly on your own workstation to reproduce NASA Hubble, satellite, ECG, and 3D metrics live in 60 seconds.'],
+    ['STEP 02 · MNDA BLIND POC', '2-Week Production Data Benchmark', 'Under Mutual NDA (MNDA), benchmark directly on your real SEM/CoWoS scans, antenna aperture geometry, TSDB telemetry, or RF sweeps with a complete quantitative report.'],
+    ['STEP 03 · COMMERCIAL LICENSING', 'Encrypted SDK / NRE / Patent License', 'Flexible deployment via lightweight C++17 (AVX2 / ARM NEON / FPGA) black-box SDK licensing, Non-Recurring Engineering (NRE), or field-specific patent licensing.']
+  ]
+};
+
+function renderAll() {
+  const t = UI_TEXT[currentLang];
+  document.documentElement.lang = currentLang === 'zh' ? 'zh-Hant' : 'en';
+  document.getElementById('btn-zh').classList.toggle('active', currentLang === 'zh');
+  document.getElementById('btn-en').classList.toggle('active', currentLang === 'en');
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (t[k]) el.textContent = t[k];
+  });
+
+  // Comparison table
+  const tbody = document.getElementById('comp-tbody');
+  tbody.innerHTML = COMP_ROWS[currentLang].map((row, idx) => {
+    const cls = idx === COMP_ROWS[currentLang].length - 1 ? ' class="ours"' : '';
+    return `<tr${cls}>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`;
+  }).join('');
+
+  // Fourier comparison chart (ZH vs EN)
+  document.getElementById('fourier-img').src = IMG_SRCS[currentLang === 'zh' ? 'fourier_zh' : 'fourier_en'];
+
+  // Patent grid
+  document.getElementById('patent-grid').innerHTML = PATENTS[currentLang].map(([fam, cl, name, desc]) => `
+    <div class="patent-card">
+      <div class="patent-fam mono">${fam}</div>
+      <div class="patent-claims">${cl}</div>
+      <h3>${name}</h3>
+      <p>${desc}</p>
+    </div>
+  `).join('');
+
+  // Step grid
+  document.getElementById('step-grid').innerHTML = STEPS[currentLang].map(([badge, h, p]) => `
+    <div class="step-card">
+      <div class="step-badge mono">${badge}</div>
+      <h3>${h}</h3>
+      <p>${p}</p>
+    </div>
+  `).join('');
+
+  renderEngine();
+}
+
+function renderEngine() {
+  const data = ENGINES[currentEngine][currentLang];
+  if (currentVisualIdx >= data.visuals.length) currentVisualIdx = 0;
+
+  document.querySelectorAll('.engine-tab').forEach(btn => {
+    const isAct = btn.id === 'tab-' + currentEngine;
+    btn.classList.toggle('active', isAct);
+    btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+  });
+
+  document.getElementById('e-meta').textContent = data.meta;
+  document.getElementById('e-title').textContent = data.title;
+  document.getElementById('e-summary').textContent = data.summary;
+  document.getElementById('e-bullets').innerHTML = data.bullets.map(b => `<li>${b}</li>`).join('');
+  document.getElementById('e-scope').textContent = data.scope;
+
+  document.getElementById('e-kpis').innerHTML = data.kpis.map(([val, lbl]) => `
+    <div class="ekpi">
+      <div class="ekpi-val mono">${val}</div>
+      <div class="ekpi-lbl">${lbl}</div>
+    </div>
+  `).join('');
+
+  const vbtns = document.getElementById('e-vbtns');
+  vbtns.innerHTML = data.visuals.map((v, i) => `
+    <button type="button" class="vbtn ${i === currentVisualIdx ? 'active' : ''}" onclick="selectVisual(${i})">${v.label}</button>
+  `).join('');
+
+  const curV = data.visuals[currentVisualIdx];
+  document.getElementById('e-img').src = IMG_SRCS[curV.key];
+  document.getElementById('e-caption').textContent = curV.cap;
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  renderAll();
+}
+
+function selectEngine(eng) {
+  currentEngine = eng;
+  currentVisualIdx = 0;
+  renderEngine();
+}
+
+function selectVisual(idx) {
+  currentVisualIdx = idx;
+  renderEngine();
+}
+
+renderAll();
+</script>
+</body>
+</html>
