@@ -13,5 +13,5 @@ Official non-confidential product showcase website for **BreathFocus™** (Power
 ---
 
 ### IP & Non-Confidential Notice
-Copyright © 2026 chuichuan. All Rights Reserved. **Patent Pending** (Taiwan TIPO & US USPTO · 4 Patent Families, 60 Claims).  
+Copyright © 2026 chuichuan. All Rights Reserved. **Patent Pending** (Taiwan TIPO & US USPTO · 4 Patent Families, 64 Claims).  
 This repository hosts static, non-confidential marketing pages and public benchmark plots only. No core mathematical formulas, critical constants, or engine source code are included. Unauthorized commercial use, reproduction, or reverse engineering is prohibited.
