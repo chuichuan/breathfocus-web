@@ -961,6 +961,7 @@ footer.site-footer {
   gap: 20px;
   align-items: start;
 }
+.api-grid > * { min-width: 0; }
 @media (max-width: 960px) {
   .api-grid { grid-template-columns: 1fr; }
 }
@@ -971,11 +972,13 @@ footer.site-footer {
   padding: 14px 16px;
   position: relative;
   overflow-x: auto;
+  max-width: 100%;
+  box-sizing: border-box;
   font-size: 0.78rem;
   line-height: 1.55;
   border: 1px solid rgba(255,255,255,0.12);
 }
-.code-box pre { margin: 0; white-space: pre; }
+.code-box pre { margin: 0; white-space: pre; max-width: 100%; overflow-x: auto; }
 .copy-btn {
   position: absolute;
   top: 10px;
@@ -1053,6 +1056,7 @@ footer.site-footer {
 }
 
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2545'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2338BDF8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%2334D399'/%3E%3C/svg%3E">
 </head>
 <body>
 
@@ -2475,7 +2479,9 @@ async function checkLiveHealth() {
   const dot = document.getElementById('api-dot');
   try {
     const r = await fetch(apiBase() + '/health');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
     const j = await r.json();
+    if (!j || !j.active_backend) throw new Error('Invalid response');
     dot.className = 'live-dot';
     txt.textContent = `台灣雲端 API 線上運行中 · ${j.active_backend} · 授權剩餘 ${j.license_days_remaining} 天`;
   } catch (e) {
@@ -2651,7 +2657,7 @@ Invoke-RestMethod "https://breathfocus-api-dm54qs7uxa-de.a.run.app/health"
 # 2. 上傳本機圖片縮放 8 倍（levels=3）並直接下載成 out_8x.png
 curl.exe -X POST "https://breathfocus-api-dm54qs7uxa-de.a.run.app/v1/pyramid/downscale?levels=3&mode=1" ^
   -H "X-API-Key: <YOUR_TRIAL_API_KEY>" ^
-  -F "file=@C:\Users\YourName\Desktop\test.png" ^
+  -F "file=@C:\\Users\\YourName\\Desktop\\test.png" ^
   --output out_8x.png`,
 
   py: `import requests
@@ -2675,13 +2681,13 @@ print("1D Output len:", res["output_len"], "| ms:", res["compute_ms"])`,
 curl -s https://breathfocus-api-dm54qs7uxa-de.a.run.app/health
 
 # 2. 2D 圖片 8x 縮放並直接下載結果 PNG
-curl -X POST "https://breathfocus-api-dm54qs7uxa-de.a.run.app/v1/pyramid/downscale?levels=3&mode=1" \
-  -H "X-API-Key: <YOUR_TRIAL_API_KEY>" \
+curl -X POST "https://breathfocus-api-dm54qs7uxa-de.a.run.app/v1/pyramid/downscale?levels=3&mode=1" \\
+  -H "X-API-Key: <YOUR_TRIAL_API_KEY>" \\
   -F "file=@sample.png" -o output_8x.png
 
 # 3. 1D 時序 50x 濃縮（回傳 JSON）
-curl -X POST "https://breathfocus-api-dm54qs7uxa-de.a.run.app/v1/stream/decimate" \
-  -H "Content-Type: application/json" -H "X-API-Key: <YOUR_TRIAL_API_KEY>" \
+curl -X POST "https://breathfocus-api-dm54qs7uxa-de.a.run.app/v1/stream/decimate" \\
+  -H "Content-Type: application/json" -H "X-API-Key: <YOUR_TRIAL_API_KEY>" \\
   -d '{"samples":[0.1,0.1,5.0,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1],"factor":4}'`,
 
   sdk: `# 斷網晶圓廠／工控機專用：離線原生 C++17 SDK（Win64 .dll / Linux .so）
