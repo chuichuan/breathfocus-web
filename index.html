@@ -2535,9 +2535,19 @@ async function callLive2D() {
   const f = document.getElementById('live-file-2d').files[0];
   if (!key) { st.className = 'api-status err'; st.textContent = '請先貼上試用 X-API-Key（可點右上方免費申請，當日核發）。'; return; }
   if (!f) { st.className = 'api-status err'; st.textContent = '請先選擇一張本機 PNG / JPG 圖片。'; return; }
+  const mb = (f.size / (1024 * 1024)).toFixed(2);
+  const inImg = document.getElementById('live-2d-in-img');
+  const w = inImg && inImg.naturalWidth ? inImg.naturalWidth : 0;
+  const h = inImg && inImg.naturalHeight ? inImg.naturalHeight : 0;
+  const dimTxt = (w && h) ? `${w}×${h} (${mb} MB)` : `${mb} MB`;
+  if (f.size > 31 * 1024 * 1024) {
+    st.className = 'api-status err';
+    st.textContent = `檔案過大（${dimTxt}）：Google Cloud Run 單次 HTTP 上傳上限為 32 MB，請改用 ≤ 30 MB 圖檔或使用離線 Windows GUI 黑盒版處理超大影像。`;
+    return;
+  }
   const levels = document.getElementById('live-2d-levels').value;
   const mode = document.getElementById('live-2d-mode').value;
-  st.className = 'api-status'; st.textContent = '正在上傳至 Google Cloud Run 台灣機房運算...';
+  st.className = 'api-status'; st.textContent = `正在上傳 ${dimTxt} 至 Google Cloud Run 台灣機房運算...`;
   const fd = new FormData(); fd.append('file', f);
   try {
     const r = await fetch(`${apiBase()}/v1/pyramid/downscale?levels=${levels}&mode=${mode}`, {
@@ -2554,8 +2564,16 @@ async function callLive2D() {
     const dl = document.getElementById('live-2d-dl');
     dl.href = url; dl.style.display = 'inline-flex';
     st.className = 'api-status ok';
-    st.textContent = `✓ 台灣雲端真實運算完成！輸出尺寸 ${shape}，純 C++ 伺服器運算耗時 ${ms} ms（可點擊下載 PNG）。`;
-  } catch (e) { st.className = 'api-status err'; st.textContent = '連線失敗：' + e.message; }
+    st.textContent = `✓ 台灣雲端真實運算完成！原圖 ${dimTxt} → 輸出 ${shape}，純 C++ 伺服器運算耗時 ${ms} ms（可點擊下載 PNG）。`;
+  } catch (e) {
+    st.className = 'api-status err';
+    const mp = (w && h) ? (w * h / 1e6) : 0;
+    if (mp > 16 || f.size > 10 * 1024 * 1024) {
+      st.textContent = `連線中斷（${e.message}）：原圖達 ${dimTxt}（${mp.toFixed(1)} MP），float32 展開記憶體可能超出目前 Cloud Run 伺服器配額（觸發 OOM 503）。請先改測 ≤ 4096×4096 圖檔，或將 Cloud Run 記憶體調升至 4 GiB／改用離線 Windows GUI 黑盒版。`;
+    } else {
+      st.textContent = '連線失敗：' + e.message + '（請先點右上方「重新測活 /health」確認伺服器狀態）';
+    }
+  }
 }
 
 async function callLive1D() {
