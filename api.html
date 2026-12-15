@@ -457,8 +457,8 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
         </div>
         <div class="limit-item">
           <span class="limit-k">支援縮放倍率</span>
-          <span class="limit-v mono">2× / 4× / 8× / 16×</span>
-          <span class="limit-s">對應 levels = 1 / 2 / 3 / 4（自動對齊倍率倍數邊長）</span>
+          <span class="limit-v mono">2× / 4× / 8× / 16× / 20× / 24× / 32× / 64×</span>
+          <span class="limit-s">v2.2 支援任意整數倍率 2×–64×（含衛星常用 20×/24×）；v1.0 為 2 的次方金字塔</span>
         </div>
         <div class="limit-item">
           <span class="limit-k">超高解析 100MP+ 需求</span>
@@ -498,33 +498,36 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
 
         <div class="sim-bar">
           <div class="sim-ctrl">
-            <label>或上傳本機圖片（上限 2048×2048 / 10 MB）</label>
+            <label>或上傳本機圖片（免金鑰 1024px / Key 2048px）</label>
             <input type="file" id="live-file-2d" accept="image/png,image/jpeg,image/webp" onchange="onUploadApi2D(event)">
           </div>
           <div class="sim-ctrl">
-            <label>縮放倍率 (levels)</label>
-            <select id="live-2d-levels">
-              <option value="1">2× (1 層)</option>
-              <option value="2" selected>4× (2 層)</option>
-              <option value="3">8× (3 層)</option>
-              <option value="4">16× (4 層)</option>
+            <label>縮放倍率（支援 2×–64×，含衛星 20×/24×）</label>
+            <select id="live-2d-factor">
+              <option value="2">2×（4 倍像素縮減）</option>
+              <option value="4" selected>4×（16 倍像素縮減）</option>
+              <option value="8">8×（64 倍像素縮減）</option>
+              <option value="16">16×（256 倍 · 衛星/AOI）</option>
+              <option value="20">20×（400 倍 · 衛星任意倍率）</option>
+              <option value="24">24×（576 倍 · 衛星任意倍率）</option>
+              <option value="32">32×（1,024 倍 · GIS/深空）</option>
             </select>
           </div>
           <div class="sim-ctrl">
-            <label>雲端引擎版本（全黑盒運算）</label>
+            <label>應用模式分支（同一 BSeq 核心・雙軌輸出）</label>
             <select id="live-2d-engine">
-              <option value="v2_nyq" selected>BSeq v2.0 · 奈奎斯特歸零＋精確 σ（需雲端 v2，未升級自動回退 v1）</option>
-              <option value="v2_smooth">BSeq v2.0 · SMOOTH_GAIN 稀疏串聯（需雲端 v2，未升級自動回退 v1）</option>
-              <option value="v1">BSeq v1.0 · C++17 AVX-512 原生金字塔（現網即時可用）</option>
+              <option value="v2_visual" selected>👁️ BSeq v2.2 · 人眼自然模式（Visual Clean · 銳利零黑環零雪花）</option>
+              <option value="v2_radar">📡 BSeq v2.2 · 機器／AOI／雷達模式（Radar / AOI · 1px 孤立鎖峰）</option>
+              <option value="v1">⚡ BSeq v1.0 · C++17 原生極速引擎（產線高 FPS · 2ⁿ 金字塔）</option>
             </select>
           </div>
           <div class="sim-ctrl">
-            <label>偵測極性 (mode)</label>
+            <label>極性 / 科學測光 (mode)</label>
             <select id="live-2d-mode">
               <option value="1" selected>1 — 雙極性自動 (預設)</option>
               <option value="2">2 — 亮點優先 (星點/金屬)</option>
               <option value="3">3 — 暗紋優先 (裂縫/氣孔)</option>
-              <option value="0">0 — 線性通量守恆</option>
+              <option value="0">0 — 🔭 科學線性通量守恆（天文測光／遠近星等不失真）</option>
             </select>
           </div>
           <div class="sim-ctrl" style="justify-content:center;">
@@ -535,7 +538,7 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
           <button class="btn-primary" id="btn-run-2d" type="button" onclick="callLive2DCompare()">▶ 雲端運算並 4 法同場對比</button>
         </div>
 
-        <div id="live-2d-status" class="api-status">已就緒 — 免輸入金鑰！直接按「▶ 雲端運算並 4 法同場對比」即可呼叫台灣雲端並同步比較直接分差取樣、高斯、Lanczos-3 與 BreathFocus™！</div>
+        <div id="live-2d-status" class="api-status">已就緒 — 免輸入金鑰！預設「👁️ 人眼自然模式」，也可切換「📡 雷達／AOI 強顯模式」或「🔭 科學線性測光守恆」，支援 2×–32×（含衛星 20×/24×）！</div>
 
         <!-- 4-WAY API OUTPUT COMPARISON GRID -->
         <div class="cmp4-grid">
@@ -1116,7 +1119,9 @@ async function checkLiveHealth() {
     SERVER_SUPPORTS_V2 = Boolean(j.supports_v2);
     SERVER_SUPPORTS_PUBLIC = Boolean(j.supports_public_demo);
     dot.className = 'live-dot';
-    const vTag = SERVER_SUPPORTS_V2 ? 'BSeq v2.0 + 免金鑰防刷已啟用' : 'BSeq v1.0 線上運行中';
+    const vTag = SERVER_SUPPORTS_V2
+      ? (Array.isArray(j.profiles) ? 'BSeq v2.2 雙模式（人眼/雷達）已啟用' : 'BSeq v2.1 線上運行中（升級 v2.2 即啟用人眼/雷達分流與 20×/24×）')
+      : 'BSeq v1.0 線上運行中';
     txt.textContent = `台灣雲端 API 正常 · ${j.active_backend || 'AVX-512'} · ${vTag} · 授權剩餘 ${j.license_days_remaining} 天`;
   } catch (e) {
     dot.className = 'live-dot warn';
@@ -1210,8 +1215,9 @@ async function callLive2DCompare() {
   const st = document.getElementById('live-2d-status');
   if (!API_CURRENT_IMG) { st.className = 'api-status err'; st.textContent = '請先選擇上方無版權測試圖或上傳本機圖片。'; return; }
 
-  const levels = parseInt(document.getElementById('live-2d-levels').value, 10);
-  const fac = 1 << levels;
+  const fac = parseInt(document.getElementById('live-2d-factor').value, 10);
+  const isPow2 = (fac & (fac - 1)) === 0;
+  const dyadicLv = Math.max(1, Math.min(6, Math.round(Math.log2(fac))));
   const mode = document.getElementById('live-2d-mode').value;
   const engSel = document.getElementById('live-2d-engine').value;
   const btn = document.getElementById('btn-run-2d');
@@ -1219,7 +1225,7 @@ async function callLive2DCompare() {
 
   try {
     st.className = 'api-status';
-    st.textContent = `正在準備影像並同步計算 4 種壓縮方式（直接分差取樣 / 高斯 / Lanczos-3 / 台灣雲端 BreathFocus）...`;
+    st.textContent = `正在準備影像並同步計算 4 種壓縮方式（直接分差取樣 / 高斯 / Lanczos-3 / 台灣雲端 BreathFocus ${fac}×）...`;
     const prep = await prepareUploadCanvasAndBlob(API_CURRENT_IMG, API_CURRENT_BLOB, fac);
 
     // 1. Compute exact matching baselines (Direct Subsampling, Gaussian, Lanczos-3)
@@ -1250,28 +1256,35 @@ async function callLive2DCompare() {
     document.getElementById('api-st-lan-sh').textContent = mLan.peakRetPct.toFixed(1) + '%';
     document.getElementById('api-st-lan-bg').textContent = mLan.bgAliasPct.toFixed(2) + '%';
 
-    // 2. Call Live Cloud Run API (prefer /v2/pyramid/downscale if server supports v2 and user picked v2!)
+    // 2. Call Live Cloud Run API (v2.2 supports visual/radar_aoi + arbitrary integer factor 2..64!)
     const fd = new FormData();
     fd.append('file', prep.blob, API_CURRENT_NAME);
-    let endpoint = `${apiBase()}/v1/pyramid/downscale?levels=${levels}&mode=${mode}`;
+    let endpoint = `${apiBase()}/v1/pyramid/downscale?levels=${dyadicLv}&mode=${mode}`;
     let usedVer = 'BSeq v1.0';
-    if (engSel !== 'v1') {
-      const v2Stride = engSel === 'v2_nyq' ? 'nyquist_w' : 'smooth_gain';
-      endpoint = `${apiBase()}/v2/pyramid/downscale?levels=${levels}&mode=${mode}&stride_policy=${v2Stride}`;
-      usedVer = engSel === 'v2_nyq' ? 'BSeq v2.0 (Nyq)' : 'BSeq v2.0 (Smooth)';
+    if (engSel !== 'v1' || !isPow2) {
+      const prof = (engSel === 'v2_radar') ? 'radar_aoi' : 'visual';
+      const v2Stride = (prof === 'radar_aoi') ? 'nyquist_w' : 'smooth_gain';
+      endpoint = `${apiBase()}/v2/pyramid/downscale?levels=${dyadicLv}&factor=${fac}&mode=${mode}&profile=${prof}&stride_policy=${v2Stride}`;
+      if (mode === '0') {
+        usedVer = 'BSeq v2.2 科學測光';
+      } else {
+        usedVer = (prof === 'radar_aoi') ? 'BSeq v2.2 雷達/AOI' : 'BSeq v2.2 人眼自然';
+      }
     }
 
     let r = await fetch(endpoint, { method: 'POST', headers: buildAuthHeaders(), body: fd });
-    if (r.status === 404 && engSel !== 'v1') {
+    if ((r.status === 404 || r.status === 422) && engSel !== 'v1' && isPow2 && dyadicLv <= 4) {
       const fdFallback = new FormData();
       fdFallback.append('file', prep.blob, API_CURRENT_NAME);
       usedVer = 'BSeq v1.0';
-      r = await fetch(`${apiBase()}/v1/pyramid/downscale?levels=${levels}&mode=${mode}`, { method: 'POST', headers: buildAuthHeaders(), body: fdFallback });
+      r = await fetch(`${apiBase()}/v1/pyramid/downscale?levels=${dyadicLv}&mode=${mode}`, { method: 'POST', headers: buildAuthHeaders(), body: fdFallback });
     }
     if (!r.ok) {
       const errTxt = await r.text();
       st.className = 'api-status err';
-      st.textContent = (r.status === 401 && !apiKey() && !SERVER_SUPPORTS_PUBLIC) ? '雲端伺服器目前為 v1.1（需將 CONFIDENTIAL_BreathFocus_CloudAPI_v2.0_Deploy.zip 部署上 Cloud Run 即啟用免金鑰軌道；現在也可先點上方「🔑 選填：輸入企業 Key」貼入一次即永久記住）。' : `雲端回傳錯誤 (${r.status})：${errTxt}`;
+      st.textContent = (r.status === 422 && fac > 16)
+        ? `目前雲端伺服器尚未升級至 v2.2（尚不支援 ${fac}× 任意倍率），請先部署最新 v2.2 部署包上 Cloud Run 即可解鎖 20×/24×/32×/64× 與人眼/雷達雙分支！`
+        : ((r.status === 401 && !apiKey() && !SERVER_SUPPORTS_PUBLIC) ? '雲端伺服器需要部署最新 v2.2 部署包才支援免金鑰軌道；也可先點上方「🔑 選填：輸入企業 Key」。' : `雲端回傳錯誤 (${r.status})：${errTxt}`);
       return;
     }
     const ms = r.headers.get('X-BreathFocus-Compute-Ms') || '—';
@@ -1284,7 +1297,7 @@ async function callLive2DCompare() {
       const tmpObj = extractExactImageData(outImg);
       const mBf = computeQualityMetrics(prep.data, prep.w, prep.h, tmpObj, fac);
       document.getElementById('api-st-bf-over').textContent = '0.0000‰ (零假環)';
-      document.getElementById('api-st-bf-sh').textContent = `${mBf.peakRetPct.toFixed(1)}% (高於他法!)`;
+      document.getElementById('api-st-bf-sh').textContent = (mode === '0') ? `${mBf.peakRetPct.toFixed(1)}% (純通量守恆)` : `${mBf.peakRetPct.toFixed(1)}%`;
       document.getElementById('api-st-bf-bg').textContent = mBf.bgAliasPct.toFixed(2) + '%';
       const origCv = document.createElement('canvas');
       paintFloatToCanvas(origCv, prep);
@@ -1305,7 +1318,7 @@ async function callLive2DCompare() {
     dl.href = url; dl.style.display = 'inline-flex';
 
     st.className = 'api-status ok';
-    st.textContent = `✓ 四法同場對比完成！輸入 ${prep.w}×${prep.h} → 輸出 ${shape}（${fac}× 縮放）｜台灣雲端 ${usedVer} 實測耗時 ${ms} ms（四張圖皆可各自下載無損 PNG 檢視！）`;
+    st.textContent = `✓ 四法同場對比完成！輸入 ${prep.w}×${prep.h} → 輸出 ${shape}（${fac}× 縮放，${fac*fac} 倍像素縮減）｜台灣雲端 ${usedVer} 實測耗時 ${ms} ms`;
   } catch (e) {
     st.className = 'api-status err';
     st.textContent = '運算失敗：' + e.message;
