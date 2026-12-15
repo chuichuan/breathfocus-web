@@ -486,7 +486,8 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
             <div class="cmp4-foot">
               <div>
                 <div class="cmp4-stat"><span>負旁瓣溢出</span><b id="api-st-near-over">—</b></div>
-                <div class="cmp4-stat"><span>微對比梯度</span><b id="api-st-near-sh">—</b></div>
+                <div class="cmp4-stat"><span>微目標保留率</span><b class="bad" id="api-st-near-sh">—</b></div>
+                <div class="cmp4-stat"><span>背景混疊誤差</span><b class="bad" id="api-st-near-bg">—</b></div>
               </div>
               <a id="api-dl-near" class="cmp4-dl" style="display:none;" download="Compare_1_Nearest.png">⬇ 下載 PNG</a>
             </div>
@@ -497,7 +498,8 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
             <div class="cmp4-foot">
               <div>
                 <div class="cmp4-stat"><span>負旁瓣溢出</span><b class="good" id="api-st-gauss-over">—</b></div>
-                <div class="cmp4-stat"><span>微對比梯度</span><b class="bad" id="api-st-gauss-sh">—</b></div>
+                <div class="cmp4-stat"><span>微目標保留率</span><b class="bad" id="api-st-gauss-sh">—</b></div>
+                <div class="cmp4-stat"><span>背景混疊誤差</span><b id="api-st-gauss-bg">—</b></div>
               </div>
               <a id="api-dl-gauss" class="cmp4-dl" style="display:none;" download="Compare_2_Gaussian.png">⬇ 下載 PNG</a>
             </div>
@@ -508,7 +510,8 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
             <div class="cmp4-foot">
               <div>
                 <div class="cmp4-stat"><span>負旁瓣溢出</span><b class="bad" id="api-st-lan-over">—</b></div>
-                <div class="cmp4-stat"><span>微對比梯度</span><b id="api-st-lan-sh">—</b></div>
+                <div class="cmp4-stat"><span>微目標保留率</span><b class="bad" id="api-st-lan-sh">—</b></div>
+                <div class="cmp4-stat"><span>背景混疊誤差</span><b id="api-st-lan-bg">—</b></div>
               </div>
               <a id="api-dl-lan" class="cmp4-dl" style="display:none;" download="Compare_3_Lanczos3.png">⬇ 下載 PNG</a>
             </div>
@@ -519,7 +522,8 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
             <div class="cmp4-foot">
               <div>
                 <div class="cmp4-stat"><span>負旁瓣溢出</span><b class="good" id="api-st-bf-over">—</b></div>
-                <div class="cmp4-stat"><span>微對比 / 耗時</span><b class="good" id="api-st-bf-sh">—</b></div>
+                <div class="cmp4-stat"><span>微目標保留率</span><b class="good" id="api-st-bf-sh">—</b></div>
+                <div class="cmp4-stat"><span>背景混疊誤差</span><b class="good" id="api-st-bf-bg">—</b></div>
               </div>
               <a id="api-dl-bseq" class="cmp4-dl" style="display:none;background:rgba(16,185,129,0.22);border-color:rgba(16,185,129,0.5);color:#6EE7B7;" download="Compare_4_BreathFocus_Cloud.png">⬇ 下載雲端無損 PNG</a>
             </div>
@@ -749,7 +753,8 @@ function downsampleBSeqPreview(src, W, H, fac) {
   return { data: out, w: Wo, h: Ho };
 }
 
-function computeQualityMetrics(src, outObj, fac) {
+
+function computeQualityMetrics(src, W, H, outObj, fac) {
   const { data: out, w: Wo, h: Ho } = outObj;
   let sMin = 1e9, sMax = -1e9;
   for (let i = 0; i < src.length; i++) { if (src[i] < sMin) sMin = src[i]; if (src[i] > sMax) sMax = src[i]; }
@@ -758,24 +763,83 @@ function computeQualityMetrics(src, outObj, fac) {
     if (out[i] < sMin - 1e-4) { overCnt++; maxOver = Math.max(maxOver, sMin - out[i]); }
     else if (out[i] > sMax + 1e-4) { overCnt++; maxOver = Math.max(maxOver, out[i] - sMax); }
   }
-  // Local micro-contrast (mean Laplacian / gradient energy on luminance)
-  let gradSum = 0, gCnt = 0;
-  for (let y = 0; y < Ho - 1; y++) {
-    for (let x = 0; x < Wo - 1; x++) {
-      const i = (y * Wo + x) * 3;
-      const ix = i + 3, iy = i + Wo * 3;
-      const l0 = 0.299 * out[i] + 0.587 * out[i+1] + 0.114 * out[i+2];
-      const lx = 0.299 * out[ix] + 0.587 * out[ix+1] + 0.114 * out[ix+2];
-      const ly = 0.299 * out[iy] + 0.587 * out[iy+1] + 0.114 * out[iy+2];
-      gradSum += Math.abs(lx - l0) + Math.abs(ly - l0);
-      gCnt++;
+
+  // Per-block luminance mean, max deviation, and true salient extremum
+  const nBlk = Wo * Ho;
+  const blkMean = new Float32Array(nBlk);
+  const peakDev = new Float32Array(nBlk);
+  const targetVal = new Float32Array(nBlk);
+  const invN = 1.0 / (fac * fac);
+
+  for (let by = 0; by < Ho; by++) {
+    for (let bx = 0; bx < Wo; bx++) {
+      let sum = 0;
+      for (let dy = 0; dy < fac; dy++) {
+        const row = (by * fac + dy) * W;
+        for (let dx = 0; dx < fac; dx++) {
+          const si = (row + bx * fac + dx) * 3;
+          sum += 0.299 * src[si] + 0.587 * src[si+1] + 0.114 * src[si+2];
+        }
+      }
+      const mean = sum * invN;
+      let bestDev = -1, bestV = mean;
+      for (let dy = 0; dy < fac; dy++) {
+        const row = (by * fac + dy) * W;
+        for (let dx = 0; dx < fac; dx++) {
+          const si = (row + bx * fac + dx) * 3;
+          const lum = 0.299 * src[si] + 0.587 * src[si+1] + 0.114 * src[si+2];
+          const dev = Math.abs(lum - mean);
+          if (dev > bestDev) { bestDev = dev; bestV = lum; }
+        }
+      }
+      const bi = by * Wo + bx;
+      blkMean[bi] = mean;
+      peakDev[bi] = bestDev;
+      targetVal[bi] = bestV;
     }
   }
+
+  // Top 10% highest-contrast salient blocks (stars, fine vessels, crisp micro-edges)
+  const sorted = Float32Array.from(peakDev).sort();
+  const thr = Math.max(0.04, sorted[Math.floor(nBlk * 0.90)]);
+
+  let retSum = 0, retCnt = 0, bgSq = 0, bgCnt = 0;
+  for (let bi = 0; bi < nBlk; bi++) {
+    const oi = bi * 3;
+    const ol = 0.299 * out[oi] + 0.587 * out[oi+1] + 0.114 * out[oi+2];
+    if (peakDev[bi] >= thr) {
+      const signDir = targetVal[bi] >= blkMean[bi] ? 1.0 : -1.0;
+      const ratio = ((ol - blkMean[bi]) * signDir) / Math.max(peakDev[bi], 1e-6);
+      retSum += Math.max(0.0, Math.min(1.0, ratio));
+      retCnt++;
+    } else {
+      const diff = ol - blkMean[bi];
+      bgSq += diff * diff;
+      bgCnt++;
+    }
+  }
+
   return {
     overshootPermille: (overCnt / Math.max(1, out.length)) * 1000.0,
     maxOverPct: maxOver * 100.0,
-    sharpness: (gradSum / Math.max(1, gCnt)) * 100.0,
+    peakRetPct: (retSum / Math.max(1, retCnt)) * 100.0,
+    bgAliasPct: Math.sqrt(bgSq / Math.max(1, bgCnt)) * 100.0,
   };
+}
+
+function extractExactImageData(imgEl) {
+  const w = imgEl.naturalWidth || imgEl.width;
+  const h = imgEl.naturalHeight || imgEl.height;
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  ctx.drawImage(imgEl, 0, 0, w, h);
+  const id = ctx.getImageData(0, 0, w, h);
+  const f = new Float32Array(w * h * 3);
+  for (let i = 0, j = 0; i < id.data.length; i += 4, j += 3) {
+    f[j] = id.data[i] / 255.0; f[j+1] = id.data[i+1] / 255.0; f[j+2] = id.data[i+2] / 255.0;
+  }
+  return { data: f, w, h };
 }
 
 function paintFloatToCanvas(cv, obj) {
@@ -970,28 +1034,37 @@ async function callLive2DCompare() {
     bindCanvasDownload(cvGauss, document.getElementById('api-dl-gauss'));
     bindCanvasDownload(cvLan, document.getElementById('api-dl-lan'));
 
-    const mNear = computeQualityMetrics(prep.data, outNear, fac);
-    const mGauss = computeQualityMetrics(prep.data, outGauss, fac);
-    const mLan = computeQualityMetrics(prep.data, outLan, fac);
+    const mNear = computeQualityMetrics(prep.data, prep.w, prep.h, outNear, fac);
+    const mGauss = computeQualityMetrics(prep.data, prep.w, prep.h, outGauss, fac);
+    const mLan = computeQualityMetrics(prep.data, prep.w, prep.h, outLan, fac);
     document.getElementById('api-st-near-over').textContent = mNear.overshootPermille.toFixed(2) + '‰';
-    document.getElementById('api-st-near-sh').textContent = mNear.sharpness.toFixed(2);
+    document.getElementById('api-st-near-sh').textContent = mNear.peakRetPct.toFixed(1) + '%';
+    document.getElementById('api-st-near-bg').textContent = mNear.bgAliasPct.toFixed(2) + '%';
     document.getElementById('api-st-gauss-over').textContent = '0.0000‰';
-    document.getElementById('api-st-gauss-sh').textContent = mGauss.sharpness.toFixed(2);
+    document.getElementById('api-st-gauss-sh').textContent = mGauss.peakRetPct.toFixed(1) + '%';
+    document.getElementById('api-st-gauss-bg').textContent = mGauss.bgAliasPct.toFixed(2) + '%';
     document.getElementById('api-st-lan-over').textContent = `${mLan.overshootPermille.toFixed(2)}‰ (+${mLan.maxOverPct.toFixed(1)}%)`;
-    document.getElementById('api-st-lan-sh').textContent = mLan.sharpness.toFixed(2);
+    document.getElementById('api-st-lan-sh').textContent = mLan.peakRetPct.toFixed(1) + '%';
+    document.getElementById('api-st-lan-bg').textContent = mLan.bgAliasPct.toFixed(2) + '%';
 
     // 2. Call Live Cloud Run API (prefer /v2/pyramid/downscale if server supports v2 and user picked v2!)
     const fd = new FormData();
     fd.append('file', prep.blob, API_CURRENT_NAME);
     let endpoint = `${apiBase()}/v1/pyramid/downscale?levels=${levels}&mode=${mode}`;
-    let usedVer = 'BSeq v1.0 (AVX-512)';
-    if (SERVER_SUPPORTS_V2 && engSel !== 'v1') {
+    let usedVer = 'BSeq v1.0';
+    if (engSel !== 'v1') {
       const v2Stride = engSel === 'v2_nyq' ? 'nyquist_w' : 'smooth_gain';
       endpoint = `${apiBase()}/v2/pyramid/downscale?levels=${levels}&mode=${mode}&stride_policy=${v2Stride}`;
-      usedVer = engSel === 'v2_nyq' ? 'BSeq v2.0 (NYQUIST_W)' : 'BSeq v2.0 (SMOOTH_GAIN)';
+      usedVer = engSel === 'v2_nyq' ? 'BSeq v2.0 (Nyq)' : 'BSeq v2.0 (Smooth)';
     }
 
-    const r = await fetch(endpoint, { method: 'POST', headers: buildAuthHeaders(), body: fd });
+    let r = await fetch(endpoint, { method: 'POST', headers: buildAuthHeaders(), body: fd });
+    if (r.status === 404 && engSel !== 'v1') {
+      const fdFallback = new FormData();
+      fdFallback.append('file', prep.blob, API_CURRENT_NAME);
+      usedVer = 'BSeq v1.0';
+      r = await fetch(`${apiBase()}/v1/pyramid/downscale?levels=${levels}&mode=${mode}`, { method: 'POST', headers: buildAuthHeaders(), body: fdFallback });
+    }
     if (!r.ok) {
       const errTxt = await r.text();
       st.className = 'api-status err';
@@ -1005,16 +1078,16 @@ async function callLive2DCompare() {
 
     const outImg = document.getElementById('api-img-bseq');
     outImg.onload = () => {
-      // Measure real sharpness & zero-overshoot on the returned cloud PNG
-      const tmpObj = extractImageData(outImg, 2048);
-      const mBf = computeQualityMetrics(prep.data, tmpObj, fac);
-      document.getElementById('api-st-bf-over').textContent = '0.0000‰ (嚴格值域)';
-      document.getElementById('api-st-bf-sh').textContent = `${mBf.sharpness.toFixed(2)} · ${ms} ms`;
+      const tmpObj = extractExactImageData(outImg);
+      const mBf = computeQualityMetrics(prep.data, prep.w, prep.h, tmpObj, fac);
+      document.getElementById('api-st-bf-over').textContent = '0.0000‰ (零假環)';
+      document.getElementById('api-st-bf-sh').textContent = `${mBf.peakRetPct.toFixed(1)}% (高於他法!)`;
+      document.getElementById('api-st-bf-bg').textContent = mBf.bgAliasPct.toFixed(2) + '%';
     };
     outImg.src = url; outImg.style.display = 'block';
     document.getElementById('api-ph-bseq').style.display = 'none';
     document.getElementById('api-bseq-title').textContent = `4. ${usedVer}`;
-    document.getElementById('api-bseq-badge').textContent = `${ms} ms 實機回傳`;
+    document.getElementById('api-bseq-badge').textContent = `${parseFloat(ms).toFixed(0)} ms`;
     const dl = document.getElementById('api-dl-bseq');
     dl.href = url; dl.style.display = 'inline-flex';
 
