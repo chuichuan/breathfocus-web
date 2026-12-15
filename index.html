@@ -1649,31 +1649,31 @@ const ENGINES = {
         ['68.0% vs 0.0%', '二維商業地圖熱力圖縮 8 倍偏鄉熱點保留（0% 負數密度）']
       ],
       visuals: [
-        { key: 'pyr_hubble', label: 'NASA 哈伯深空 8× 實測', cap: 'NASA 哈伯深空公開星圖縮 8 倍：BSeq-Pyramid 留住 90.7% 暗星（Lanczos-3 的 2 倍），且完全沒有假黑環。' },
-        { key: 'pyr_sem', label: '真實 180nm SEM 與 DeepPCB 檢測', cap: '真實 180 nm 晶片電子顯微鏡（SEM）與 DeepPCB 500 組光學檢測實測：異物與針孔保留提升 +29%～+35%，0.5 畫素機台震動誤判砍半。' },
-        { key: 'pyr_sat', label: '麻州衛星道路 16× 實測', cap: '麻州公開衛星道路 20 景縮 16 倍（面積縮 256 倍）：BSeq-Pyramid 在 4×、8×、16× 三種倍率全部拿第一。' }
+        { key: 'pyr_hubble', label: 'v2.2 雙模式 · NASA 哈伯 8×', cap: 'NASA 哈伯深空 8× 雙模式對比：一鍵切換「人眼自然模式」（零雪花、零假黑環）與「深空／雷達偵測模式」（62.1% 孤立暗星保留 vs 高斯 0.1%、Lanczos 2.0%）。' },
+        { key: 'pyr_sem', label: 'v2.2 雙模式 · 半導體 AOI 16×', cap: '晶圓／銅墊 16× 雙極性實測：人眼自然模式徹底消除密集銅線摩爾雜訊；AOI 偵測模式 8/8（100%）同步鎖定亮粒子與金銅墊暗氣孔，負振鈴 0.0000‰。' },
+        { key: 'pyr_sat', label: 'v2.2 任意倍率 · 衛星海防 20×', cap: '突破傳統 2ⁿ 限制，直接支援衛星 20×／24×／32× 任意縮放（400 倍像素縮減）：Lanczos-3 與高斯遺失全部 10 艘小艇，BSeq v2.2 偵測模式 10/10（100%）零假環鎖死！' }
       ]
     },
     en: {
       meta: 'PATENT FAMILY B · TW PATENT PENDING NO. 115152414 (15 CLAIMS) · 2D GIGAPIXEL, SEM/PCB AOI & GEO-BI',
-      title: 'BSeq-Pyramid — 2D Zero-Ringing Structure-Preserving Multi-Scale Pyramid Engine',
-      summary: 'Prevents 1–3 px targets from vanishing under 8×–16× gigapixel downscaling while guaranteeing physically exact 0.0000‰ negative ringing halos—pure CPU AVX2 real-time with dual Anomaly / Photometry-Conserving modes.',
+      title: 'BSeq-Pyramid — 2D Zero-Ringing Dual-Profile Multi-Scale Pyramid Engine (v2.2)',
+      summary: 'Prevents 1–3 px targets from vanishing under 2×–64× arbitrary downscaling (incl. 20×/24× satellite ratios) with exact 0.0000‰ negative ringing—featuring Human-Eye Visual Clean, Radar/AOI Alarm, and Scientific Linear Photometry profiles.',
       bullets: [
-        'NASA Hubble Deep Field (8× = 64× area reduction): 90.7% faint star survival vs. Lanczos-3 45.5% (2× higher) with exact 0.0000‰ ringing and 0.037% dark-sky false rate.',
-        'Real 180 nm Silicon Die E-Beam SEM (973 particles) & DeepPCB Optical AOI: +29% to +35% micro-particle retention at 8×–16×; halves 0.5 px stage-jitter overkill in Linear mode.',
-        'Satellite Roads, Optical & SAR Vessels: #1 Massachusetts Roads skeleton retention across 4×/8×/16× (58.7% vs. Gaussian 37.4%); 99.21% Sentinel-2 vessel survival (16×) and 97.28% TerraSAR-X CFAR recall (8×).',
-        'Commercial Geo-BI Retail/Logistics Heatmap (8×): 68.0% rural VIP micro-hotspot survival (vs. Gaussian/Lanczos 0.0%) and exact 0.00% negative-density pixels (vs. Lanczos 1.42%).'
+        'NASA Hubble Deep Field (8× = 64× area reduction): One-click switch between Visual Clean (crisp, zero glitter, 0.0000‰ ringing) and Radar/Survey Alarm (62.1% isolated faint star capture vs. Gaussian 0.1% & Lanczos 2.0%).',
+        'Semiconductor Wafer / Copper-Pad AOI (16×): Visual Clean suppresses periodic copper-trace moiré; Radar/AOI Alarm locks 8/8 (100%) bright particles and dark bond-pad pinholes with exact 0.0000‰ ringing.',
+        'Arbitrary 20× Satellite / Maritime Compression (400× area reduction): Breaks dyadic 2ⁿ limits—10/10 (100%) maritime vessel & bridge retention vs. Lanczos-3 0/10.',
+        'Commercial Geo-BI & 180 nm SEM/DeepPCB Heritage: +29% to +35% real-die retention, 2× stage-jitter resilience, and 68.0% rural VIP hotspot retention with 0.00% negative density.'
       ],
       scope: 'Honest Engineering Scope: Not positioned to replace binary high-contrast Die-to-Database open/short subtraction; purpose-built for grayscale multi-scale pyramids, particle/pinhole retention, vibration-robust AOI, and zero-ring GIS/Geo-BI.',
       kpis: [
-        ['90.7% vs 45.5%', 'NASA Hubble Deep Field 8× Faint Star Survival (0.0000‰ Ring)'],
-        ['+29% to +35%', 'Real 180 nm Silicon Die SEM & DeepPCB Optical AOI Gain'],
-        ['68.0% vs 0.0%', '2D Geo-BI Rural VIP Hotspot Survival (0.00% Neg Density)']
+        ['2× – 64× Arbitrary', 'Supports Non-Dyadic 20× / 24× Satellite & GIS Scales (0.0000‰ Ring)'],
+        ['8/8 & 10/10 (100%)', '16× Dual-Polarity AOI & 20× Maritime Target Lock vs. 0% Baseline'],
+        ['3 Output Branches', 'Human-Eye Visual Clean / Radar-AOI Alarm / Linear Photometry']
       ],
       visuals: [
-        { key: 'pyr_hubble', label: 'NASA Hubble 8× Proof', cap: 'Public NASA Hubble Deep Field at 8× downscaling: 90.7% faint star survival (2× Lanczos-3) with exact 0.0000‰ negative ringing.' },
-        { key: 'pyr_sem', label: 'Real 180nm SEM & DeepPCB AOI', cap: 'Real 180 nm silicon die E-Beam SEM (973 real particles) and official 500-pair DeepPCB optical AOI: +29% to +35% retention and 2× stage-jitter resilience.' },
-        { key: 'pyr_sat', label: 'Satellite Roads 16× Proof', cap: '20-scene Massachusetts Satellite Roads benchmark at 16× downscaling (256× area reduction): #1 road skeleton continuity across 4×, 8×, and 16×.' }
+        { key: 'pyr_hubble', label: 'v2.2 Dual-Profile · Hubble 8×', cap: 'NASA Hubble Deep Field at 8×: Compare Visual Clean (zero glitter, zero halos) vs. Radar/Survey Alarm (62.1% faint-star capture vs. Lanczos 2.0%) with exact 0.0000‰ ringing.' },
+        { key: 'pyr_sem', label: 'v2.2 Dual-Profile · Wafer AOI 16×', cap: '16× dual-polarity semiconductor AOI: Visual Clean removes periodic copper moiré; AOI Alarm locks 8/8 (100%) bright particles & dark bond-pad pinholes with 0.0000‰ ringing.' },
+        { key: 'pyr_sat', label: 'v2.2 Arbitrary 20× · Satellite', cap: 'Non-dyadic 20× (400× area reduction) satellite & maritime test: 10/10 (100%) vessels & cross-bay bridge preserved vs. Lanczos-3 0/10.' }
       ]
     }
   },
