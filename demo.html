@@ -381,6 +381,12 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
   .loupe-5grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+
+.nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.lang-toggle { display: inline-flex; background: var(--bg-subtle); border: 1px solid var(--hairline-strong); border-radius: 999px; padding: 3px; gap: 2px; }
+.lang-btn { appearance: none; border: none; background: transparent; color: var(--ink-secondary); font-family: inherit; font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; transition: all 0.15s ease; }
+.lang-btn.active { background: var(--bg-ink); color: #FFFFFF; }
+
 </style>
 </head>
 <body>
@@ -392,21 +398,27 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
       <span class="brand-sub mono">Powered by BSeq</span>
     </a>
     <nav class="nav-links" aria-label="Primary Navigation">
-      <a href="index.html">← 返回官方主頁</a>
-      <a href="demo.html" class="active">互動離線示範</a>
-      <a href="api.html">線上雲端 API 實測 ↗</a>
-      <a href="index.html#patents">專利與授權</a>
+      <a href="index.html" data-i18n="nav_home">← 返回官方主頁</a>
+      <a href="demo.html" class="active" data-i18n="nav_demo">互動離線示範</a>
+      <a href="api.html" data-i18n="nav_api">線上雲端 API 實測 ↗</a>
+      <a href="index.html#patents" data-i18n="nav_ip">專利與授權</a>
     </nav>
-    <a class="nav-contact mono" href="mailto:contact@breathfocus.net">✉ contact@breathfocus.net</a>
+    <div class="nav-right">
+      <a class="nav-contact mono" href="mailto:contact@breathfocus.net">✉ contact@breathfocus.net</a>
+      <div class="lang-toggle" role="group" aria-label="Language Switch">
+        <button id="btn-zh" class="lang-btn active" type="button" onclick="setPageLang('zh')">繁體中文</button>
+        <button id="btn-en" class="lang-btn" type="button" onclick="setPageLang('en')">English</button>
+      </div>
+    </div>
   </div>
 </header>
 
 <section class="page-hero">
   <div class="container">
-    <div class="overline mono">INTERACTIVE OFFLINE VISUAL LAB · ZERO LOGIN · 100% BROWSER LOCAL</div>
-    <h1>BreathFocus™ 互動離線示範實驗室（全彩無版權真實影像・四法同場對比）</h1>
-    <p class="lead">
-      直接點選下方 4 張 <strong>NASA Public Domain／CC0 全彩真實影像</strong>，或拖曳上傳您自己的彩色照片（100% 僅於本機瀏覽器運算，不上傳任何伺服器），立刻並排比較<strong>「直接分差取樣」「高斯濾波」「Lanczos-3」與「BreathFocus™」</strong>在極端縮放下的差異！如需測試<strong>台灣雲端真實 C++17 / BSeq 2.0 黑盒引擎</strong>，請前往 <a href="api.html" style="color:var(--accent-cobalt);font-weight:700;">線上雲端 API 實測頁 ↗</a>。
+    <div class="overline mono" data-i18n="hero_over">INTERACTIVE OFFLINE VISUAL LAB · ZERO LOGIN · 100% BROWSER LOCAL</div>
+    <h1 data-i18n="hero_h1">BreathFocus™ 互動離線示範實驗室（全彩無版權真實影像・四法同場對比）</h1>
+    <p class="lead" data-i18n="hero_lead">
+      直接點選下方 4 張 NASA Public Domain／CC0 全彩真實影像，或上傳您自己的彩色照片（100% 僅於本機瀏覽器運算，不上傳伺服器），立刻並排比較「直接分差取樣」「高斯濾波（0% 負旁瓣但模糊）」「Lanczos-3（假黑環）」與「BreathFocus™（0% 負旁瓣且鎖住微目標）」！如需實測台灣雲端 C++17 AVX-512 真實黑盒引擎（v1.0），請前往線上雲端 API 實測頁。
     </p>
   </div>
 </section>
@@ -414,42 +426,42 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
 <section class="band">
   <div class="container">
     <div class="v2-tabs" role="tablist">
-      <button class="v2-tab active" type="button" onclick="switchDemoTab('tab2d', this)">① 2D 全彩影像四法同場對比（含本機照片上傳）</button>
-      <button class="v2-tab" type="button" onclick="switchDemoTab('tab1d', this)">② 1D 監控時序 / 頻率漂移 EMI 波形對比</button>
-      <button class="v2-tab" type="button" onclick="switchDemoTab('tab3d', this)">③ 3D CoWoS / 仿體 64× 彩色熱圖切片</button>
-      <button class="v2-tab" type="button" onclick="switchDemoTab('tabrf', this)">④ 相控陣列遠場波束模擬（零座標外露）</button>
+      <button class="v2-tab active" type="button" onclick="switchDemoTab('tab2d', this)" data-i18n="tab_2d">① 2D 全彩影像四法同場對比（含本機照片上傳）</button>
+      <button class="v2-tab" type="button" onclick="switchDemoTab('tab1d', this)" data-i18n="tab_1d">② 1D 監控時序 / 頻率漂移 EMI 波形對比</button>
+      <button class="v2-tab" type="button" onclick="switchDemoTab('tab3d', this)" data-i18n="tab_3d">③ 3D CoWoS / 仿體 64× 彩色熱圖切片</button>
+      <button class="v2-tab" type="button" onclick="switchDemoTab('tabrf', this)" data-i18n="tab_rf">④ 相控陣列遠場波束模擬（零座標外露）</button>
     </div>
 
     <div class="v2-card">
       <!-- TAB 1: 2D FULL-COLOR 4-WAY DEMO -->
       <div id="tab2d" class="sim-panel active">
-        <div class="overline mono" style="margin-bottom:8px;">STEP 1 · 選擇無版權全彩測試圖（NASA PUBLIC DOMAIN / CC0）或上傳本機圖片</div>
+        <div class="overline mono" style="margin-bottom:8px;" data-i18n="step1_over">STEP 1 · 選擇無版權全彩測試圖（NASA PUBLIC DOMAIN / CC0）或上傳本機圖片</div>
         <div class="sample-grid" id="demo-sample-grid">
           <button type="button" class="sample-card active" onclick="pickDemoSample('assets/samples/sample_hubble.jpg', 'NASA 哈伯深空星場 (Public Domain)', this)">
             <img src="assets/samples/sample_hubble.jpg" alt="NASA Hubble Deep Field">
-            <div><div class="stitle">NASA 哈伯深空星場</div><div class="ssub">Public Domain · 768×768<br>極限微弱星點保留測試</div></div>
+            <div><div class="stitle" data-i18n="s_hub">NASA 哈伯深空星場</div><div class="ssub">Public Domain · 768×768<br>極限微弱星點保留測試</div></div>
           </button>
           <button type="button" class="sample-card" onclick="pickDemoSample('assets/samples/sample_retina.jpg', '視網膜微血管彩照 (CC0)', this)">
             <img src="assets/samples/sample_retina.jpg" alt="CC0 Retinal Fundus">
-            <div><div class="stitle">視網膜眼底微血管</div><div class="ssub">CC0 Public Domain · 768×768<br>極細微血管連通度測試</div></div>
+            <div><div class="stitle" data-i18n="s_ret">視網膜眼底微血管</div><div class="ssub">CC0 Public Domain · 768×768<br>極細微血管連通度測試</div></div>
           </button>
           <button type="button" class="sample-card" onclick="pickDemoSample('assets/samples/sample_rocket.jpg', 'NASA 火箭發射架 (Public Domain)', this)">
             <img src="assets/samples/sample_rocket.jpg" alt="NASA Rocket Launch">
-            <div><div class="stitle">NASA 火箭與鋼架塔</div><div class="ssub">Public Domain · 512×512<br>細密金屬格柵抗混疊測試</div></div>
+            <div><div class="stitle" data-i18n="s_roc">NASA 火箭與鋼架塔</div><div class="ssub">Public Domain · 512×512<br>細密金屬格柵抗混疊測試</div></div>
           </button>
           <button type="button" class="sample-card" onclick="pickDemoSample('assets/samples/sample_astronaut.jpg', 'NASA 太空人彩照 (Public Domain)', this)">
             <img src="assets/samples/sample_astronaut.jpg" alt="NASA Astronaut">
-            <div><div class="stitle">NASA 太空人高對比細節</div><div class="ssub">Public Domain · 512×512<br>高反差邊緣防假黑環測試</div></div>
+            <div><div class="stitle" data-i18n="s_ast">NASA 太空人高對比細節</div><div class="ssub">Public Domain · 512×512<br>高反差邊緣防假黑環測試</div></div>
           </button>
         </div>
 
         <div class="sim-bar">
           <div class="sim-ctrl">
-            <label>或上傳本機全彩照片（僅本機運算）</label>
+            <label data-i18n="lbl_upload">或上傳本機全彩照片（僅本機運算）</label>
             <input type="file" id="demo-file-in" accept="image/*" onchange="uploadDemoFile(event)">
           </div>
           <div class="sim-ctrl">
-            <label>縮放倍率（像素縮減）</label>
+            <label data-i18n="lbl_fac">縮放倍率（像素縮減）</label>
             <select id="demo-fac" onchange="runDemo2D()">
               <option value="2">2×（4 倍像素縮減）</option>
               <option value="4" selected>4×（16 倍像素縮減）</option>
@@ -458,29 +470,28 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
             </select>
           </div>
           <div class="sim-ctrl">
-            <label>模式分支（人眼 / 雷達 AOI / 科學測光）</label>
+            <label data-i18n="lbl_mode">輸出模式（12/14 已申請範圍）</label>
             <select id="demo-profile" onchange="runDemo2D()">
-              <option value="visual" selected>👁️ 人眼自然模式（給人看：銳利零雪花、零黑環）</option>
-              <option value="radar_aoi">📡 機器／AOI／雷達模式（給檢測：強鎖 1px 孤立異常）</option>
-              <option value="scientific">🔭 科學線性測光模式（純能量守恆・遠近星等不失真）</option>
+              <option value="adaptive" selected data-i18n="opt_adapt">BSeq v1.0 自適應微目標鎖定（0% 負旁瓣）</option>
+              <option value="scientific" data-i18n="opt_sci">純線性通量守恆模式（天文測光／0% 負旁瓣）</option>
             </select>
           </div>
           <div class="sim-ctrl">
-            <label>顯示放大模式</label>
+            <label data-i18n="lbl_zoom">顯示放大模式</label>
             <select id="demo-zoom-mode" onchange="toggleZoomMode()">
               <option value="pixel" selected>像素點對點放大（看清鋸齒與假環）</option>
               <option value="smooth">平滑顯示</option>
             </select>
           </div>
           <div class="sim-ctrl">
-            <label>下方拉桿左側對照方法</label>
+            <label data-i18n="lbl_split">下方拉桿左側對照方法</label>
             <select id="demo-split-left-mode" onchange="updateDemoSplit()">
               <option value="lanczos" selected>Lanczos-3（檢視負旁瓣假環）</option>
               <option value="gauss">高斯濾波（檢視微細節模糊）</option>
               <option value="nearest">直接分差取樣（檢視鋸齒斷裂）</option>
             </select>
           </div>
-          <a href="api.html" class="btn-emerald" style="margin-left:auto;">改用台灣雲端真實 BSeq v2.2 API（支援 20×/24×/32×）↗</a>
+          <a href="api.html" class="btn-emerald" style="margin-left:auto;" data-i18n="btn_go_api">改用台灣雲端真實 C++17 黑盒 API（v1.0）↗</a>
         </div>
 
         <div id="demo-2d-info" class="api-status ok">正在載入 NASA 哈伯深空全彩影像...</div>
@@ -488,7 +499,7 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
         <!-- 4-WAY COMPARISON GRID -->
         <div class="cmp4-grid" id="demo-cmp4">
           <div class="cmp4-card">
-            <div class="cmp4-head"><span class="cmp4-title">1. 直接分差取樣</span><span class="cmp4-badge badge-warn">鋸齒 / 斷線</span></div>
+            <div class="cmp4-head"><span class="cmp4-title" data-i18n="c1_t">1. 直接分差取樣</span><span class="cmp4-badge badge-warn" data-i18n="c1_b">鋸齒 / 斷線</span></div>
             <div class="cmp4-stage"><canvas id="cv-near"></canvas></div>
             <div class="cmp4-foot">
               <div class="cmp4-stat"><span>負旁瓣溢出</span><b id="st-near-over">—</b></div>
@@ -498,7 +509,7 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
             </div>
           </div>
           <div class="cmp4-card">
-            <div class="cmp4-head"><span class="cmp4-title">2. 高斯濾波縮放</span><span class="cmp4-badge badge-blur">微點糊掉</span></div>
+            <div class="cmp4-head"><span class="cmp4-title" data-i18n="c2_t">2. 高斯濾波縮放</span><span class="cmp4-badge badge-blur" data-i18n="c2_b">0% 負旁瓣但模糊</span></div>
             <div class="cmp4-stage"><canvas id="cv-gauss"></canvas></div>
             <div class="cmp4-foot">
               <div class="cmp4-stat"><span>負旁瓣溢出</span><b class="good" id="st-gauss-over">—</b></div>
@@ -508,7 +519,7 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
             </div>
           </div>
           <div class="cmp4-card">
-            <div class="cmp4-head"><span class="cmp4-title">3. Lanczos-3</span><span class="cmp4-badge badge-warn">負旁瓣假環</span></div>
+            <div class="cmp4-head"><span class="cmp4-title" data-i18n="c3_t">3. Lanczos-3</span><span class="cmp4-badge badge-warn" data-i18n="c3_b">負旁瓣假環</span></div>
             <div class="cmp4-stage"><canvas id="cv-lan"></canvas></div>
             <div class="cmp4-foot">
               <div class="cmp4-stat"><span>負旁瓣溢出</span><b class="bad" id="st-lan-over">—</b></div>
@@ -518,10 +529,10 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
             </div>
           </div>
           <div class="cmp4-card highlight">
-            <div class="cmp4-head"><span class="cmp4-title">4. BreathFocus™</span><span class="cmp4-badge badge-best">零假環鎖細節</span></div>
+            <div class="cmp4-head"><span class="cmp4-title" data-i18n="c4_t">4. BreathFocus™</span><span class="cmp4-badge badge-best" data-i18n="c4_b">0% 負旁瓣鎖細節</span></div>
             <div class="cmp4-stage"><canvas id="cv-bseq"></canvas></div>
             <div class="cmp4-foot">
-              <div class="cmp4-stat"><span>負旁瓣溢出</span><b class="good" id="st-bf-over">0.0000‰</b></div>
+              <div class="cmp4-stat"><span>負旁瓣溢出</span><b class="good" id="st-bf-over">0%</b></div>
               <div class="cmp4-stat"><span>微目標保留率</span><b class="good" id="st-bf-sh">—</b></div>
               <div class="cmp4-stat"><span>背景混疊誤差</span><b class="good" id="st-bf-bg">—</b></div>
               <div style="color:#A7F3D0;font-size:0.73rem;">嚴格非負凸組合零假黑環，同時自動鎖住微弱星點與細結構！</div>
@@ -534,8 +545,8 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
         <div class="loupe-panel" id="loupe-panel">
           <div class="loupe-header">
             <div>
-              <h3>🔍 原圖 1:1 真實像素（絕不經瀏覽器縮放插值）× 四法同步局部檢視器</h3>
-              <div class="loupe-hint">直接點擊或拖曳左側導覽圖上的綠色方框，就能拿<strong> 100% 原始未縮放像素</strong>同步對照四種演算法到底有沒有漏點、糊掉或炸黑環！</div>
+              <h3 data-i18n="lp_h3">🔍 原圖 1:1 真實像素（絕不經瀏覽器縮放插值）× 四法同步局部檢視器</h3>
+              <div class="loupe-hint" data-i18n="lp_hint">直接點擊或拖曳左側導覽圖上的綠色方框，拿 100% 原始未縮放像素同步對照四種演算法到底有沒有漏點、糊掉或炸黑環！</div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;">
               <label style="font-size:0.78rem;color:#CBD5E1;font-weight:600;">1:1 裁切範圍：</label>
@@ -555,7 +566,7 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
             </div>
             <div class="loupe-5grid">
               <div class="loupe-cell orig">
-                <div class="loupe-cell-head">★ 原圖 1:1 真實像素</div>
+                <div class="loupe-cell-head" data-i18n="lp_orig">★ 原圖 1:1 真實像素</div>
                 <div class="loupe-cell-box"><canvas id="lp-orig"></canvas></div>
                 <div class="loupe-cell-foot" id="lp-orig-f">100% 未縮放零插值</div>
               </div>
@@ -601,7 +612,7 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
           </div>
           <div>
             <div class="overline mono" style="margin-bottom:6px;">LIVE INSPECTOR · 放大左右拖曳檢視</div>
-            <h3 style="font-size:1.25rem;font-weight:800;margin-bottom:10px;">親眼檢視「零負振鈴」與「微目標保留」的差別</h3>
+            <h3 style="font-size:1.25rem;font-weight:800;margin-bottom:10px;" data-i18n="sp_h3">親眼檢視「與高斯同樣 0% 負旁瓣，但微目標不糊」的差別</h3>
             <p style="font-size:0.90rem;color:var(--ink-secondary);margin-bottom:14px;">
               左右拖曳下方綠色分界線，可以近距離比較同解析度輸出下：
             </p>
@@ -609,10 +620,10 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
               <li><strong>對比「直接分差取樣」</strong>：直接抽點在火箭鋼架與斜線處嚴重鋸齒斷裂，且會隨機漏掉 1px 星點。</li>
               <li><strong>對比「高斯濾波」</strong>：哈伯暗星與眼底微血管在 4×/8× 後瞬間變淡消失，對比度大幅下降。</li>
               <li><strong>對比「Lanczos-3」</strong>：高反差亮暗交界出現超出原圖值域的負旁瓣假環，造成 AOI／醫療誤判。</li>
-              <li><strong>BreathFocus™ BSeq</strong>：輸出嚴格落於原圖 <code>[min, max]</code> 值域（<code>0.0000‰</code> 負振鈴），同時留住高對比微細結構。</li>
+              <li><strong>BreathFocus™ BSeq</strong>：輸出嚴格落於原圖 <code>[min, max]</code> 值域（<code>0%</code> 負振鈴），同時留住高對比微細結構。</li>
             </ul>
             <div style="font-size:0.78rem;color:var(--ink-muted);background:var(--bg-page);border:1px solid var(--hairline);border-radius:10px;padding:10px 12px;">
-              註：本離線示範頁使用公開物理對照濾波模型於瀏覽器本地即時渲染（不揭露任何機密公式）；若需驗證真實編譯之 <strong>C++17 AVX-512 / BSeq 2.0 雲端黑盒引擎</strong>，請點上方綠色按鈕前往 <a href="api.html" style="color:var(--accent-cobalt);font-weight:700;">線上雲端 API 實測頁</a>。
+              註：本離線示範頁使用公開物理對照濾波模型於瀏覽器本地即時渲染（不揭露任何機密公式）；若需驗證真實編譯之 <strong>C++17 AVX-512 雲端黑盒引擎（v1.0）</strong>（下一代進階版本僅供 MNDA 封閉盲測），請點上方綠色按鈕前往 <a href="api.html" style="color:var(--accent-cobalt);font-weight:700;">線上雲端 API 實測頁</a>。
             </div>
           </div>
         </div>
@@ -641,9 +652,9 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
           </div>
         </div>
         <div class="sim-kpis">
-          <div class="sim-kpi"><div class="sim-kpi-v em" id="d1-surv">100.0%</div><div class="sim-kpi-l">BreathFocus 真實尖峰保留</div><div class="sim-kpi-s">高斯 / SQL AVG 幾乎歸零</div></div>
-          <div class="sim-kpi"><div class="sim-kpi-v" id="d1-clean">—</div><div class="sim-kpi-l">漂移 EMI 區乾淨倍率</div><div class="sim-kpi-s">相對 M4 / MinMaxLTTB 殘留雜訊</div></div>
-          <div class="sim-kpi"><div class="sim-kpi-v">全程 O(N)</div><div class="sim-kpi-l">免 FFT 滑動視窗分流</div><div class="sim-kpi-s">支援零延遲因果模式與臨床安全開關</div></div>
+          <div class="sim-kpi"><div class="sim-kpi-v em" id="d1-surv">100.0%</div><div class="sim-kpi-l" data-i18n="k1_l">BreathFocus 真實尖峰保留</div><div class="sim-kpi-s">高斯 / SQL AVG 幾乎歸零</div></div>
+          <div class="sim-kpi"><div class="sim-kpi-v" id="d1-clean">—</div><div class="sim-kpi-l" data-i18n="k2_l">純 EMI 區段 RMS 殘留降幅</div><div class="sim-kpi-s">相對 M4 / MinMaxLTTB 殘留雜訊</div></div>
+          <div class="sim-kpi"><div class="sim-kpi-v">全程 O(N)</div><div class="sim-kpi-l" data-i18n="k3_l">免 FFT 滑動視窗分流</div><div class="sim-kpi-s">支援零延遲因果模式與臨床安全開關</div></div>
         </div>
         <div class="canvas-dark"><canvas id="d1-cv" width="1140" height="340"></canvas></div>
       </div>
@@ -658,8 +669,8 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
         </div>
         <div class="tri-canvas">
           <div class="tri-item"><canvas id="d3-box"></canvas><div class="tri-cap">3D 高斯 / Box 64×（微氣孔與微結節全糊）</div><div class="tri-sub">1 體素微小缺陷被 64 鄰居稀釋至不可見</div></div>
-          <div class="tri-item"><canvas id="d3-lan"></canvas><div class="tri-cap">3D Lanczos-3（紫紅色＝負旁瓣假環溢出）</div><div class="tri-sub">金屬焊球壁面產生 173.65‰ 負值振鈴誤報</div></div>
-          <div class="tri-item"><canvas id="d3-bf"></canvas><div class="tri-cap">BreathFocus™ 3D（64× 零假環微結構鎖定）</div><div class="tri-sub">深藍暗氣孔＋亮黃微結節 100% 保留｜0.0000‰ 假環</div></div>
+          <div class="tri-item"><canvas id="d3-lan"></canvas><div class="tri-cap">3D Lanczos-3（紫紅色＝負旁瓣假環溢出）</div><div class="tri-sub">金屬焊球壁面產生 17.4% 負值振鈴誤報</div></div>
+          <div class="tri-item"><canvas id="d3-bf"></canvas><div class="tri-cap">BreathFocus™ 3D（64× 零假環微結構鎖定）</div><div class="tri-sub">深藍暗氣孔＋亮黃微結節 100% 保留｜0% 假環</div></div>
         </div>
       </div>
 
@@ -840,33 +851,16 @@ function downsampleBSeqPreview(src, W, H, fac, profile = 'visual') {
           cnt++;
         }
       }
-      if (profile === 'radar_aoi') {
-        let highCnt = 0;
-        const halfPk = 0.5 * bestDist;
-        for (let i = 0; i < total; i++) { if (devs[i] > halfPk) highCnt++; }
-        const sparseGate = Math.max(0.0, Math.min(1.0, (0.32 - highCnt / total) / 0.20));
-        const thr = 0.08 + 0.035 * ev;
-        const w = Math.min(0.84, Math.max(0.0, (bestDist - thr) * 1.9)) * sparseGate;
-        out[o]     = (1.0 - w) * mr + w * src[bestIdx];
-        out[o + 1] = (1.0 - w) * mg + w * src[bestIdx + 1];
-        out[o + 2] = (1.0 - w) * mb + w * src[bestIdx + 2];
-      } else {
-        // Human-eye visual clean: blend top-k salient cluster with scale-damped cap (zero 8x/16x glitter!)
-        const order = Array.from({ length: total }, (_, i) => i).sort((a, b) => devs[b] - devs[a]);
-        let tr = 0, tg = 0, tb = 0, tDist = 0;
-        for (let k = 0; k < kTop; k++) {
-          const ii = idxs[order[k]];
-          tr += src[ii]; tg += src[ii + 1]; tb += src[ii + 2];
-          tDist += devs[order[k]];
-        }
-        tr /= kTop; tg /= kTop; tb /= kTop; tDist /= kTop;
-        const thr = 0.07 + 0.025 * ev;
-        const wCap = 0.50 / (1.0 + 0.08 * (fac - 2));
-        const w = Math.min(wCap, Math.max(0.0, (tDist - thr) * 1.5));
-        out[o]     = (1.0 - w) * mr + w * tr;
-        out[o + 1] = (1.0 - w) * mg + w * tg;
-        out[o + 2] = (1.0 - w) * mb + w * tb;
-      }
+      // Standard 12/14-filed zero-ringing convex saliency preview (non-confidential public comparator)
+      let highCnt = 0;
+      const halfPk = 0.5 * bestDist;
+      for (let i = 0; i < total; i++) { if (devs[i] > halfPk) highCnt++; }
+      const sparseGate = Math.max(0.0, Math.min(1.0, (0.38 - highCnt / total) / 0.24));
+      const thr = 0.08 + 0.03 * ev;
+      const w = Math.min(0.76, Math.max(0.0, (bestDist - thr) * 1.75)) * sparseGate;
+      out[o]     = (1.0 - w) * mr + w * src[bestIdx];
+      out[o + 1] = (1.0 - w) * mg + w * src[bestIdx + 1];
+      out[o + 2] = (1.0 - w) * mb + w * src[bestIdx + 2];
     }
   }
   return { data: out, w: Wo, h: Ho };
@@ -1117,11 +1111,10 @@ function runDemo2D() {
   if (!DEMO_IMG_CACHE) return;
   const fac = parseInt(document.getElementById('demo-fac').value, 10);
   const profile = document.getElementById('demo-profile') ? document.getElementById('demo-profile').value : 'visual';
-  const profMeta = {
-    visual:     { title: '4. BreathFocus 人眼自然', badge: '零假環零雪花', loupe: '4. BSeq 人眼自然' },
-    radar_aoi:  { title: '4. BreathFocus 雷達/AOI', badge: '1px 孤立鎖峰', loupe: '4. BSeq 雷達/AOI' },
-    scientific: { title: '4. BreathFocus 科學測光', badge: '純通量守恆',   loupe: '4. BSeq 科學測光' },
-  }[profile] || { title: '4. BreathFocus™', badge: '零假環鎖細節', loupe: '4. BreathFocus™' };
+  const isEn = (PAGE_LANG === 'en');
+  const profMeta = (profile === 'scientific')
+    ? { title: isEn ? '4. BreathFocus Linear' : '4. BreathFocus 純通量', badge: isEn ? '0% Ring · Flux' : '0% 負旁瓣通量', loupe: isEn ? '4. BSeq Linear' : '4. BSeq 純通量' }
+    : { title: '4. BreathFocus™ v1.0', badge: isEn ? '0% Ring + Lock' : '0% 負旁瓣鎖細節', loupe: '4. BreathFocus™' };
 
   const t0 = performance.now();
   const srcObj = extractImageData(DEMO_IMG_CACHE, 512);
@@ -1152,13 +1145,13 @@ function runDemo2D() {
   document.getElementById('st-near-over').textContent = mNear.overshootPermille.toFixed(2) + '‰';
   document.getElementById('st-near-sh').textContent = mNear.peakRetPct.toFixed(1) + '% (大量漏點)';
   document.getElementById('st-near-bg').textContent = mNear.bgAliasPct.toFixed(2) + '%';
-  document.getElementById('st-gauss-over').textContent = '0.0000‰';
+  document.getElementById('st-gauss-over').textContent = '0%';
   document.getElementById('st-gauss-sh').textContent = mGauss.peakRetPct.toFixed(1) + '% (明顯模糊)';
   document.getElementById('st-gauss-bg').textContent = mGauss.bgAliasPct.toFixed(2) + '%';
   document.getElementById('st-lan-over').textContent = `${mLan.overshootPermille.toFixed(2)}‰ (+${mLan.maxOverPct.toFixed(1)}%)`;
   document.getElementById('st-lan-sh').textContent = mLan.peakRetPct.toFixed(1) + '%';
   document.getElementById('st-lan-bg').textContent = mLan.bgAliasPct.toFixed(2) + '%';
-  document.getElementById('st-bf-over').textContent = '0.0000‰ (零假環)';
+  document.getElementById('st-bf-over').textContent = '0% (零假環)';
   document.getElementById('st-bf-sh').textContent = profile === 'scientific'
     ? `${mBf.peakRetPct.toFixed(1)}% (純線性通量守恆)`
     : `${mBf.peakRetPct.toFixed(1)}% (${(mBf.peakRetPct / Math.max(0.1, mGauss.peakRetPct)).toFixed(1)}× vs 高斯)`;
@@ -1355,7 +1348,83 @@ function runDemoRF() {
   ctx.fillText('同孔徑傳統等距／XY 對照（0 dB 柵瓣或十字星芒）', 440, 16);
 }
 
+
+let PAGE_LANG = (() => {
+  try {
+    const q = new URLSearchParams(window.location.search).get('lang');
+    if (q === 'en' || q === 'zh') { localStorage.setItem('bf_lang', q); return q; }
+    const s = localStorage.getItem('bf_lang');
+    if (s === 'en' || s === 'zh') return s;
+  } catch (_) {}
+  return 'zh';
+})();
+
+const DEMO_I18N = {
+  zh: {
+    page_title: '互動離線示範實驗室 | BreathFocus™ (Powered by BSeq)',
+    nav_home: '← 返回官方主頁', nav_demo: '互動離線示範', nav_api: '線上雲端 API 實測 ↗', nav_ip: '專利與授權',
+    hero_over: 'INTERACTIVE OFFLINE VISUAL LAB · ZERO LOGIN · 100% BROWSER LOCAL',
+    hero_h1: 'BreathFocus™ 互動離線示範實驗室（全彩無版權真實影像・四法同場對比）',
+    hero_lead: '直接點選下方 4 張 NASA Public Domain／CC0 全彩真實影像，或上傳您自己的彩色照片（100% 僅於本機瀏覽器運算，不上傳伺服器），立刻並排比較「直接分差取樣」「高斯濾波（0% 負旁瓣但模糊）」「Lanczos-3（假黑環）」與「BreathFocus™（0% 負旁瓣且鎖住微目標）」！如需實測台灣雲端 C++17 AVX-512 真實黑盒引擎（v1.0），請前往線上雲端 API 實測頁。',
+    tab_2d: '① 2D 全彩影像四法同場對比（含本機照片上傳）',
+    tab_1d: '② 1D 監控時序 / 頻率漂移 EMI 波形對比',
+    tab_3d: '③ 3D CoWoS / 仿體 64× 彩色熱圖切片',
+    tab_rf: '④ 相控陣列遠場波束模擬（零座標外露）',
+    step1_over: 'STEP 1 · 選擇無版權全彩測試圖（NASA PUBLIC DOMAIN / CC0）或上傳本機圖片',
+    s_hub: 'NASA 哈伯深空星場', s_ret: '視網膜眼底微血管', s_roc: 'NASA 火箭與鋼架塔', s_ast: 'NASA 太空人高對比細節',
+    lbl_upload: '或上傳本機全彩照片（僅本機運算）', lbl_fac: '縮放倍率（像素縮減）',
+    lbl_mode: '輸出模式（12/14 已申請範圍）', opt_adapt: 'BSeq v1.0 自適應微目標鎖定（0% 負旁瓣）', opt_sci: '純線性通量守恆模式（天文測光／0% 負旁瓣）',
+    lbl_zoom: '顯示放大模式', lbl_split: '下方拉桿左側對照方法', btn_go_api: '改用台灣雲端真實 C++17 黑盒 API（v1.0）↗',
+    c1_t: '1. 直接分差取樣', c1_b: '鋸齒 / 斷線', c2_t: '2. 高斯濾波縮放', c2_b: '0% 負旁瓣但模糊',
+    c3_t: '3. Lanczos-3', c3_b: '負旁瓣假環', c4_t: '4. BreathFocus™', c4_b: '0% 負旁瓣鎖細節',
+    lp_h3: '🔍 原圖 1:1 真實像素（絕不經瀏覽器縮放插值）× 四法同步局部檢視器',
+    lp_hint: '直接點擊或拖曳左側導覽圖上的綠色方框，拿 100% 原始未縮放像素同步對照四種演算法到底有沒有漏點、糊掉或炸黑環！',
+    lp_orig: '★ 原圖 1:1 真實像素',
+    sp_h3: '親眼檢視「與高斯同樣 0% 負旁瓣，但微目標不糊」的差別',
+    k1_l: 'BreathFocus 真實尖峰保留', k2_l: '純 EMI 區段 RMS 殘留降幅', k3_l: '免 FFT 滑動視窗分流'
+  },
+  en: {
+    page_title: 'Interactive Offline Visual Lab | BreathFocus™ (Powered by BSeq)',
+    nav_home: '← Official Home', nav_demo: 'Offline Visual Lab', nav_api: 'Live Cloud API ↗', nav_ip: 'Patents & Licensing',
+    hero_over: 'INTERACTIVE OFFLINE VISUAL LAB · ZERO LOGIN · 100% BROWSER LOCAL',
+    hero_h1: 'BreathFocus™ Interactive Offline Visual Lab (Full-Color Public Domain · 4-Way Comparison)',
+    hero_lead: 'Click any of the 4 full-color NASA Public Domain / CC0 images below or upload your own photo (100% local in-browser compute, zero upload) to compare Direct Subsampling, Gaussian (0% ringing but blurred), Lanczos-3 (dark halos), and BreathFocus™ (0% negative lobes + micro-target lock). To test the real compiled C++17 AVX-512 engine (v1.0), open the Live Cloud API page.',
+    tab_2d: '① 2D Full-Color 4-Way Comparison (+ Local Photo Upload)',
+    tab_1d: '② 1D Telemetry & Drifting EMI Waveform Comparison',
+    tab_3d: '③ 3D CoWoS / Phantom 64× Color Heatmap Slices',
+    tab_rf: '④ Sparse Phased-Array Far-Field Beam Simulator',
+    step1_over: 'STEP 1 · PICK A FULL-COLOR PUBLIC DOMAIN SAMPLE OR UPLOAD YOUR OWN IMAGE',
+    s_hub: 'NASA Hubble Deep Field', s_ret: 'Retinal Micro-Vessels', s_roc: 'NASA Rocket Truss Tower', s_ast: 'NASA Astronaut High-Contrast',
+    lbl_upload: 'Or upload local photo (100% local)', lbl_fac: 'Downscale Factor (Area Cut)',
+    lbl_mode: 'Output Mode (Filed Dec. 2026 Scope)', opt_adapt: 'BSeq v1.0 Adaptive Micro-Target Lock (0% Ring)', opt_sci: 'Linear Flux-Conserving Mode (Photometry / 0% Ring)',
+    lbl_zoom: 'Display Scaling Mode', lbl_split: 'Split Slider Left Baseline', btn_go_api: 'Try Live Taiwan C++17 Black-Box API (v1.0) ↗',
+    c1_t: '1. Direct Subsampling', c1_b: 'Aliasing / Drops', c2_t: '2. Gaussian Filter', c2_b: '0% Ring · Blurred',
+    c3_t: '3. Lanczos-3', c3_b: 'Negative Halos', c4_t: '4. BreathFocus™', c4_b: '0% Ring + Lock',
+    lp_h3: '🔍 Untouched 1:1 Original Pixels (Zero Browser Interpolation) × 4-Method Synchronized Loupe',
+    lp_hint: 'Click or drag the green box on the overview map to compare 100% untouched original pixels side by side against all 4 downscaling algorithms!',
+    lp_orig: '★ Untouched 1:1 Original',
+    sp_h3: 'See Why 0% Negative Lobes Like Gaussian + Sharp Micro-Target Lock Matters',
+    k1_l: 'BreathFocus True Spike Retention', k2_l: 'Pure-EMI Segment RMS Reduction', k3_l: 'FFT-Free Sliding Window Gate'
+  }
+};
+
+function setPageLang(lang) {
+  PAGE_LANG = (lang === 'en') ? 'en' : 'zh';
+  try { localStorage.setItem('bf_lang', PAGE_LANG); } catch (_) {}
+  document.documentElement.lang = PAGE_LANG === 'zh' ? 'zh-Hant' : 'en';
+  document.getElementById('btn-zh').classList.toggle('active', PAGE_LANG === 'zh');
+  document.getElementById('btn-en').classList.toggle('active', PAGE_LANG === 'en');
+  const d = DEMO_I18N[PAGE_LANG];
+  document.title = d.page_title;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (d[k]) el.textContent = d[k];
+  });
+  if (DEMO_IMG_CACHE) runDemo2D();
+}
+
 window.addEventListener('DOMContentLoaded', () => {
+  setPageLang(PAGE_LANG);
   pickDemoSample('assets/samples/sample_hubble.jpg', 'NASA 哈伯深空星場 (Public Domain)', document.querySelector('#demo-sample-grid .sample-card'));
 });
 </script>
