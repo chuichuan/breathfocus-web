@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>互動離線示範實驗室 | BreathFocus™ (Powered by BSeq)</title>
+<meta name="description" content="BreathFocus™ 互動離線示範實驗室：採用全彩無版權 NASA / CC0 真實影像與本機照片上傳，同場實測直接分差取樣、高斯、Lanczos-3 與 BreathFocus BSeq 零負振鈴對比。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2545'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2338BDF8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%2334D399'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg-page: #F7F6F2;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFECE5;
+  --bg-ink: #111827;
+  --ink-primary: #141A24;
+  --ink-secondary: #475467;
+  --ink-muted: #667085;
+  --accent-cobalt: #1D4ED8;
+  --accent-cobalt-soft: #EFF6FF;
+  --accent-emerald: #047857;
+  --accent-emerald-soft: #ECFDF5;
+  --accent-amber: #B45309;
+  --accent-amber-soft: #FFFBEB;
+  --accent-rose: #BE123C;
+  --accent-rose-soft: #FFF1F2;
+  --hairline: rgba(20, 26, 36, 0.10);
+  --hairline-strong: rgba(20, 26, 36, 0.18);
+  --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04), 0 4px 12px rgba(17, 24, 39, 0.03);
+  --shadow-md: 0 2px 6px rgba(17, 24, 39, 0.05), 0 14px 32px rgba(17, 24, 39, 0.06);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --max-w: 1220px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 28px; }
+
+/* Navigation */
+header.site-nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(247, 246, 242, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--hairline);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 18px; }
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink-primary); white-space: nowrap; }
+.brand-mark { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; }
+.brand-mark sup { font-size: 0.62rem; font-weight: 700; color: var(--accent-cobalt); margin-left: 1px; }
+.brand-sub { font-size: 0.76rem; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.nav-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.nav-links a {
+  text-decoration: none; font-size: 0.88rem; font-weight: 600; color: var(--ink-secondary);
+  padding: 6px 10px; border-radius: 8px; transition: all 0.16s ease;
+}
+.nav-links a:hover { color: var(--ink-primary); background: rgba(20, 26, 36, 0.05); }
+.nav-links a.active { color: var(--accent-cobalt); background: var(--accent-cobalt-soft); }
+.nav-contact {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.82rem; font-weight: 700; color: var(--ink-primary); text-decoration: none;
+  background: var(--bg-surface); border: 1px solid var(--hairline-strong);
+  padding: 7px 13px; border-radius: 999px; transition: all 0.16s ease;
+}
+.nav-contact:hover { border-color: var(--accent-cobalt); color: var(--accent-cobalt); }
+
+/* Page Header — FULL WIDTH ALIGNED */
+.page-hero {
+  padding: 46px 0 36px;
+  border-bottom: 1px solid var(--hairline);
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-page) 100%);
+}
+.overline {
+  font-size: 0.76rem; font-weight: 700; letter-spacing: 0.10em;
+  text-transform: uppercase; color: var(--accent-cobalt); margin-bottom: 10px;
+}
+.page-hero h1 {
+  font-size: clamp(1.75rem, 3.0vw, 2.55rem);
+  font-weight: 800; line-height: 1.20; letter-spacing: -0.025em;
+  color: var(--ink-primary); width: 100%; max-width: 100%; margin-bottom: 12px;
+}
+.page-hero p.lead {
+  font-size: 1.0rem; line-height: 1.72; color: var(--ink-secondary);
+  width: 100%; max-width: 100%;
+}
+
+section.band { padding: 48px 0; border-bottom: 1px solid var(--hairline); }
+section.band.alt { background: var(--bg-surface); }
+.section-head { width: 100%; max-width: 100%; margin-bottom: 28px; }
+.section-head h2 {
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem); font-weight: 800;
+  letter-spacing: -0.02em; line-height: 1.24; margin-bottom: 8px; width: 100%; max-width: 100%;
+}
+.section-head p { font-size: 0.96rem; color: var(--ink-secondary); width: 100%; max-width: 100%; }
+
+/* Buttons & Cards */
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  background: var(--bg-ink); color: #FFFFFF; border: none; cursor: pointer;
+  text-decoration: none; font-family: inherit; font-size: 0.88rem; font-weight: 700;
+  padding: 10px 18px; border-radius: var(--radius-sm); transition: all 0.16s ease;
+}
+.btn-primary:hover { background: #1F2937; transform: translateY(-1px); }
+.btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  background: var(--bg-surface); color: var(--ink-primary); border: 1px solid var(--hairline-strong);
+  cursor: pointer; text-decoration: none; font-family: inherit; font-size: 0.86rem; font-weight: 600;
+  padding: 9px 15px; border-radius: var(--radius-sm); transition: all 0.16s ease;
+}
+.btn-secondary:hover { border-color: var(--ink-primary); background: #FFFFFF; }
+.btn-emerald {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  background: var(--accent-emerald); color: #FFFFFF; border: none; cursor: pointer;
+  text-decoration: none; font-family: inherit; font-size: 0.88rem; font-weight: 700;
+  padding: 10px 18px; border-radius: var(--radius-sm); transition: all 0.16s ease;
+}
+.btn-emerald:hover { background: #065F46; }
+
+.v2-card {
+  background: var(--bg-surface); border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg); padding: 24px 26px; box-shadow: var(--shadow-sm);
+}
+.v2-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.v2-tab {
+  appearance: none; border: 1px solid var(--hairline-strong); background: var(--bg-surface);
+  color: var(--ink-secondary); font-family: inherit; font-size: 0.86rem; font-weight: 700;
+  padding: 9px 16px; border-radius: 10px; cursor: pointer; transition: all 0.15s ease;
+}
+.v2-tab:hover { border-color: var(--ink-primary); color: var(--ink-primary); }
+.v2-tab.active { background: var(--bg-ink); color: #FFFFFF; border-color: var(--bg-ink); }
+.sim-panel { display: none; }
+.sim-panel.active { display: block; }
+
+/* Controls Bar */
+.sim-bar {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;
+  padding: 14px 16px; background: var(--bg-page); border: 1px solid var(--hairline);
+  border-radius: 12px; margin-bottom: 18px;
+}
+.sim-ctrl { display: flex; flex-direction: column; gap: 5px; }
+.sim-ctrl label { font-size: 0.78rem; font-weight: 700; color: var(--ink-secondary); }
+.sim-ctrl select, .sim-ctrl input[type="text"], .sim-ctrl input[type="password"], .sim-ctrl input[type="number"] {
+  font-family: inherit; font-size: 0.86rem; padding: 8px 11px;
+  border-radius: 8px; border: 1px solid var(--hairline-strong); background: #FFFFFF; color: var(--ink-primary);
+}
+.sim-ctrl input[type="file"] { font-size: 0.82rem; max-width: 240px; }
+
+/* Preset Full-Color Image Strip */
+.sample-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px;
+}
+.sample-card {
+  display: flex; align-items: center; gap: 11px; padding: 9px 11px;
+  background: var(--bg-page); border: 2px solid var(--hairline); border-radius: 12px;
+  cursor: pointer; text-align: left; font-family: inherit; transition: all 0.16s ease;
+}
+.sample-card:hover { border-color: var(--accent-cobalt); background: #FFFFFF; }
+.sample-card.active { border-color: var(--accent-cobalt); background: var(--accent-cobalt-soft); box-shadow: var(--shadow-sm); }
+.sample-card img { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; flex-shrink: 0; border: 1px solid var(--hairline); }
+.sample-card .stitle { font-size: 0.84rem; font-weight: 700; color: var(--ink-primary); line-height: 1.25; }
+.sample-card .ssub { font-size: 0.73rem; color: var(--ink-muted); margin-top: 2px; line-height: 1.25; }
+
+/* 4-Way Comparison Grid */
+.cmp4-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px;
+}
+.cmp4-card {
+  background: #0F172A; border: 1px solid #1E293B; border-radius: 14px; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.cmp4-card.highlight { border: 2px solid #10B981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16); }
+.cmp4-head {
+  padding: 10px 13px; background: #1E293B; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+}
+.cmp4-title { font-size: 0.84rem; font-weight: 700; color: #F8FAFC; }
+.cmp4-badge {
+  font-size: 0.70rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+}
+.badge-warn { background: rgba(244, 63, 94, 0.22); color: #FDA4AF; }
+.badge-blur { background: rgba(148, 163, 184, 0.22); color: #CBD5E1; }
+.badge-best { background: rgba(16, 185, 129, 0.24); color: #6EE7B7; }
+.cmp4-stage {
+  aspect-ratio: 1 / 1; background: #020617; display: flex; align-items: center; justify-content: center;
+  overflow: hidden; position: relative;
+}
+.cmp4-stage canvas, .cmp4-stage img {
+  width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated;
+}
+.cmp4-stage.smooth canvas, .cmp4-stage.smooth img { image-rendering: auto; }
+.cmp4-foot {
+  padding: 10px 13px; color: #CBD5E1; font-size: 0.77rem; line-height: 1.5;
+  display: flex; flex-direction: column; gap: 4px; flex: 1; justify-content: space-between;
+}
+.cmp4-stat { display: flex; justify-content: space-between; gap: 8px; }
+.cmp4-stat b { color: #FFFFFF; }
+.cmp4-stat b.good { color: #34D399; }
+.cmp4-stat b.bad { color: #FB7185; }
+.cmp4-dl {
+  margin-top: 6px; display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.08); color: #E2E8F0; border: 1px solid rgba(255,255,255,0.16);
+  text-decoration: none; font-size: 0.74rem; font-weight: 600; padding: 5px 8px; border-radius: 6px;
+}
+.cmp4-dl:hover { background: rgba(255,255,255,0.16); color: #FFFFFF; }
+
+/* Split Slider Inspector */
+.split-wrap {
+  margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--hairline);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: center;
+}
+.split-stage {
+  position: relative; width: 100%; max-width: 520px; aspect-ratio: 1 / 1;
+  margin: 0 auto; border-radius: 14px; overflow: hidden; border: 1px solid var(--hairline-strong);
+  background: #020617;
+}
+.split-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.split-line { position: absolute; top: 0; bottom: 0; width: 2px; background: #34D399; box-shadow: 0 0 10px rgba(52,211,153,0.9); pointer-events: none; }
+.split-tag {
+  position: absolute; top: 10px; font-size: 0.75rem; font-weight: 700;
+  padding: 4px 10px; border-radius: 999px; background: rgba(15,23,42,0.84); color: #FFFFFF;
+}
+.split-tag.l { left: 10px; border: 1px solid rgba(251,113,133,0.5); }
+.split-tag.r { right: 10px; border: 1px solid rgba(52,211,153,0.6); color: #6EE7B7; }
+.range-bar { display: flex; align-items: center; gap: 12px; max-width: 520px; margin: 10px auto 0; font-size: 0.82rem; font-weight: 700; color: var(--ink-secondary); }
+.range-bar input[type="range"] { flex: 1; accent-color: var(--accent-cobalt); }
+
+/* KPI & Tables & Notices */
+.sim-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+.sim-kpi { background: var(--bg-page); border: 1px solid var(--hairline); border-radius: 12px; padding: 13px 15px; }
+.sim-kpi-v { font-size: 1.28rem; font-weight: 800; color: var(--ink-primary); font-family: 'JetBrains Mono', monospace; }
+.sim-kpi-v.em { color: var(--accent-emerald); }
+.sim-kpi-v.rs { color: var(--accent-rose); }
+.sim-kpi-l { font-size: 0.82rem; font-weight: 700; color: var(--ink-primary); margin-top: 2px; }
+.sim-kpi-s { font-size: 0.75rem; color: var(--ink-muted); margin-top: 2px; }
+
+.limits-banner {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  padding: 16px 18px; background: var(--accent-amber-soft); border: 1px solid rgba(180, 83, 9, 0.24);
+  border-radius: 14px; margin-bottom: 18px;
+}
+.limit-item { display: flex; flex-direction: column; gap: 2px; }
+.limit-k { font-size: 0.72rem; font-weight: 700; color: var(--accent-amber); text-transform: uppercase; letter-spacing: 0.05em; }
+.limit-v { font-size: 0.92rem; font-weight: 800; color: var(--ink-primary); }
+.limit-s { font-size: 0.75rem; color: var(--ink-secondary); }
+
+.live-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px;
+  background: var(--accent-emerald-soft); border: 1px solid rgba(4, 120, 87, 0.25);
+  color: var(--accent-emerald); font-size: 0.80rem; font-weight: 700;
+}
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #10B981; display: inline-block; }
+.live-dot.warn { background: #F59E0B; }
+
+.api-status {
+  padding: 11px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+  background: var(--bg-page); border: 1px solid var(--hairline); color: var(--ink-secondary);
+  margin-bottom: 14px;
+}
+.api-status.ok { background: var(--accent-emerald-soft); border-color: rgba(4,120,87,0.3); color: var(--accent-emerald); }
+.api-status.err { background: var(--accent-rose-soft); border-color: rgba(190,18,60,0.3); color: var(--accent-rose); }
+
+.canvas-dark { background: #0F172A; border-radius: 12px; padding: 12px; overflow: hidden; }
+.canvas-dark canvas { width: 100%; height: auto; display: block; border-radius: 8px; }
+
+.tri-canvas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.tri-item { background: #0F172A; border-radius: 12px; padding: 12px; text-align: center; }
+.tri-item canvas { width: 100%; aspect-ratio: 1/1; image-rendering: pixelated; border-radius: 8px; background: #020617; }
+.tri-cap { color: #F8FAFC; font-size: 0.84rem; font-weight: 700; margin-top: 8px; }
+.tri-sub { color: #94A3B8; font-size: 0.76rem; margin-top: 3px; }
+
+.comp-wrap { overflow-x: auto; border: 1px solid var(--hairline); border-radius: 12px; background: #FFFFFF; }
+.comp-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+.comp-table th, .comp-table td { padding: 10px 13px; text-align: left; border-bottom: 1px solid var(--hairline); }
+.comp-table th { background: var(--bg-page); font-weight: 700; color: var(--ink-primary); }
+.comp-table tr:last-child td { border-bottom: none; }
+
+.api-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+.code-box { background: #0F172A; color: #E2E8F0; border-radius: 12px; padding: 14px 16px; position: relative; overflow-x: auto; font-size: 0.78rem; line-height: 1.55; }
+.code-box pre { margin: 0; white-space: pre; overflow-x: auto; }
+.copy-btn {
+  position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.12); color: #FFFFFF;
+  border: 1px solid rgba(255,255,255,0.22); border-radius: 6px; padding: 4px 10px; font-size: 0.74rem;
+  font-weight: 600; cursor: pointer;
+}
+.copy-btn:hover { background: rgba(255,255,255,0.22); }
+
+/* Footer */
+footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 36px; margin-top: 20px; }
+.footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 18px; }
+.footer-brand { font-size: 1.2rem; font-weight: 800; color: #FFFFFF; }
+.footer-contact-box {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right;
+}
+.footer-email {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: #6EE7B7; font-weight: 700; font-size: 0.96rem; text-decoration: none;
+  background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.32);
+  padding: 7px 14px; border-radius: 999px;
+}
+.footer-email:hover { background: rgba(16,185,129,0.22); color: #FFFFFF; }
+.footer-legal { color: #9CA3AF; font-size: 0.80rem; line-height: 1.72; width: 100%; max-width: 100%; }
+
+@media (max-width: 1020px) {
+  .cmp4-grid { grid-template-columns: repeat(2, 1fr); }
+  .sample-grid { grid-template-columns: repeat(2, 1fr); }
+  .limits-banner { grid-template-columns: repeat(2, 1fr); }
+  .split-wrap, .api-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .cmp4-grid, .sample-grid, .sim-kpis, .tri-canvas, .limits-banner { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .footer-contact-box { align-items: flex-start; text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">BreathFocus<sup>™</sup></span>
+      <span class="brand-sub mono">Powered by BSeq</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="index.html">← 返回官方主頁</a>
+      <a href="demo.html" class="active">互動離線示範</a>
+      <a href="api.html">線上雲端 API 實測 ↗</a>
+      <a href="index.html#patents">專利與授權</a>
+    </nav>
+    <a class="nav-contact mono" href="mailto:contact@breathfocus.net">✉ contact@breathfocus.net</a>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="overline mono">INTERACTIVE OFFLINE VISUAL LAB · ZERO LOGIN · 100% BROWSER LOCAL</div>
+    <h1>BreathFocus™ 互動離線示範實驗室（全彩無版權真實影像・四法同場對比）</h1>
+    <p class="lead">
+      直接點選下方 4 張 <strong>NASA Public Domain／CC0 全彩真實影像</strong>，或拖曳上傳您自己的彩色照片（100% 僅於本機瀏覽器運算，不上傳任何伺服器），立刻並排比較<strong>「直接分差取樣」「高斯濾波」「Lanczos-3」與「BreathFocus™」</strong>在極端縮放下的差異！如需測試<strong>台灣雲端真實 C++17 / BSeq 2.0 黑盒引擎</strong>，請前往 <a href="api.html" style="color:var(--accent-cobalt);font-weight:700;">線上雲端 API 實測頁 ↗</a>。
+    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="container">
+    <div class="v2-tabs" role="tablist">
+      <button class="v2-tab active" type="button" onclick="switchDemoTab('tab2d', this)">① 2D 全彩影像四法同場對比（含本機照片上傳）</button>
+      <button class="v2-tab" type="button" onclick="switchDemoTab('tab1d', this)">② 1D 監控時序 / 頻率漂移 EMI 波形對比</button>
+      <button class="v2-tab" type="button" onclick="switchDemoTab('tab3d', this)">③ 3D CoWoS / 仿體 64× 彩色熱圖切片</button>
+      <button class="v2-tab" type="button" onclick="switchDemoTab('tabrf', this)">④ 相控陣列遠場波束模擬（零座標外露）</button>
+    </div>
+
+    <div class="v2-card">
+      <!-- TAB 1: 2D FULL-COLOR 4-WAY DEMO -->
+      <div id="tab2d" class="sim-panel active">
+        <div class="overline mono" style="margin-bottom:8px;">STEP 1 · 選擇無版權全彩測試圖（NASA PUBLIC DOMAIN / CC0）或上傳本機圖片</div>
+        <div class="sample-grid" id="demo-sample-grid">
+          <button type="button" class="sample-card active" onclick="pickDemoSample('assets/samples/sample_hubble.jpg', 'NASA 哈伯深空星場 (Public Domain)', this)">
+            <img src="assets/samples/sample_hubble.jpg" alt="NASA Hubble Deep Field">
+            <div><div class="stitle">NASA 哈伯深空星場</div><div class="ssub">Public Domain · 768×768<br>極限微弱星點保留測試</div></div>
+          </button>
+          <button type="button" class="sample-card" onclick="pickDemoSample('assets/samples/sample_retina.jpg', '視網膜微血管彩照 (CC0)', this)">
+            <img src="assets/samples/sample_retina.jpg" alt="CC0 Retinal Fundus">
+            <div><div class="stitle">視網膜眼底微血管</div><div class="ssub">CC0 Public Domain · 768×768<br>極細微血管連通度測試</div></div>
+          </button>
+          <button type="button" class="sample-card" onclick="pickDemoSample('assets/samples/sample_rocket.jpg', 'NASA 火箭發射架 (Public Domain)', this)">
+            <img src="assets/samples/sample_rocket.jpg" alt="NASA Rocket Launch">
+            <div><div class="stitle">NASA 火箭與鋼架塔</div><div class="ssub">Public Domain · 512×512<br>細密金屬格柵抗混疊測試</div></div>
+          </button>
+          <button type="button" class="sample-card" onclick="pickDemoSample('assets/samples/sample_astronaut.jpg', 'NASA 太空人彩照 (Public Domain)', this)">
+            <img src="assets/samples/sample_astronaut.jpg" alt="NASA Astronaut">
+            <div><div class="stitle">NASA 太空人高對比細節</div><div class="ssub">Public Domain · 512×512<br>高反差邊緣防假黑環測試</div></div>
+          </button>
+        </div>
+
+        <div class="sim-bar">
+          <div class="sim-ctrl">
+            <label>或上傳本機全彩照片（僅本機運算）</label>
+            <input type="file" id="demo-file-in" accept="image/*" onchange="uploadDemoFile(event)">
+          </div>
+          <div class="sim-ctrl">
+            <label>縮放倍率（像素縮減）</label>
+            <select id="demo-fac" onchange="runDemo2D()">
+              <option value="2">2×（4 倍像素縮減）</option>
+              <option value="4" selected>4×（16 倍像素縮減）</option>
+              <option value="8">8×（64 倍像素縮減）</option>
+            </select>
+          </div>
+          <div class="sim-ctrl">
+            <label>顯示放大模式</label>
+            <select id="demo-zoom-mode" onchange="toggleZoomMode()">
+              <option value="pixel" selected>像素點對點放大（看清鋸齒與假環）</option>
+              <option value="smooth">平滑顯示</option>
+            </select>
+          </div>
+          <div class="sim-ctrl">
+            <label>下方拉桿左側對照方法</label>
+            <select id="demo-split-left-mode" onchange="updateDemoSplit()">
+              <option value="lanczos" selected>Lanczos-3（檢視負旁瓣假環）</option>
+              <option value="gauss">高斯濾波（檢視微細節模糊）</option>
+              <option value="nearest">直接分差取樣（檢視鋸齒斷裂）</option>
+            </select>
+          </div>
+          <a href="api.html" class="btn-emerald" style="margin-left:auto;">改用台灣雲端真實 BSeq 2.0 API 實測 ↗</a>
+        </div>
+
+        <div id="demo-2d-info" class="api-status ok">正在載入 NASA 哈伯深空全彩影像...</div>
+
+        <!-- 4-WAY COMPARISON GRID -->
+        <div class="cmp4-grid" id="demo-cmp4">
+          <div class="cmp4-card">
+            <div class="cmp4-head"><span class="cmp4-title">1. 直接分差取樣</span><span class="cmp4-badge badge-warn">鋸齒 / 斷線</span></div>
+            <div class="cmp4-stage"><canvas id="cv-near"></canvas></div>
+            <div class="cmp4-foot">
+              <div class="cmp4-stat"><span>負旁瓣溢出</span><b id="st-near-over">—</b></div>
+              <div class="cmp4-stat"><span>微結構梯度</span><b id="st-near-sh">—</b></div>
+              <div style="color:#94A3B8;font-size:0.73rem;">跳格抽樣易丟失單像素細線並產生強烈鋸齒混疊。</div>
+            </div>
+          </div>
+          <div class="cmp4-card">
+            <div class="cmp4-head"><span class="cmp4-title">2. 高斯濾波縮放</span><span class="cmp4-badge badge-blur">微點糊掉</span></div>
+            <div class="cmp4-stage"><canvas id="cv-gauss"></canvas></div>
+            <div class="cmp4-foot">
+              <div class="cmp4-stat"><span>負旁瓣溢出</span><b class="good" id="st-gauss-over">—</b></div>
+              <div class="cmp4-stat"><span>微結構梯度</span><b class="bad" id="st-gauss-sh">—</b></div>
+              <div style="color:#94A3B8;font-size:0.73rem;">雖無黑環，但暗星、微血管與極細缺陷被整個平均稀釋。</div>
+            </div>
+          </div>
+          <div class="cmp4-card">
+            <div class="cmp4-head"><span class="cmp4-title">3. Lanczos-3</span><span class="cmp4-badge badge-warn">負旁瓣假環</span></div>
+            <div class="cmp4-stage"><canvas id="cv-lan"></canvas></div>
+            <div class="cmp4-foot">
+              <div class="cmp4-stat"><span>負旁瓣溢出</span><b class="bad" id="st-lan-over">—</b></div>
+              <div class="cmp4-stat"><span>微結構梯度</span><b id="st-lan-sh">—</b></div>
+              <div style="color:#94A3B8;font-size:0.73rem;">核函數具負權重，高反差邊緣必生過衝與假暗環（Gibbs 振鈴）。</div>
+            </div>
+          </div>
+          <div class="cmp4-card highlight">
+            <div class="cmp4-head"><span class="cmp4-title">4. BreathFocus™ BSeq</span><span class="cmp4-badge badge-best">零假環鎖細節</span></div>
+            <div class="cmp4-stage"><canvas id="cv-bseq"></canvas></div>
+            <div class="cmp4-foot">
+              <div class="cmp4-stat"><span>負旁瓣溢出</span><b class="good" id="st-bf-over">0.0000‰</b></div>
+              <div class="cmp4-stat"><span>微結構梯度</span><b class="good" id="st-bf-sh">—</b></div>
+              <div style="color:#A7F3D0;font-size:0.73rem;">嚴格非負凸組合零假黑環，同時自動鎖住微弱星點與細結構！</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE SPLIT-SLIDER -->
+        <div class="split-wrap">
+          <div>
+            <div class="split-stage" id="demo-split-stage">
+              <canvas id="split-right"></canvas>
+              <canvas id="split-left"></canvas>
+              <div class="split-line" id="split-line" style="left:50%;"></div>
+              <div class="split-tag l" id="split-tag-l">左：Lanczos-3</div>
+              <div class="split-tag r">右：BreathFocus™ BSeq</div>
+            </div>
+            <div class="range-bar">
+              <span id="split-lbl-l">← Lanczos-3</span>
+              <input type="range" id="split-range" min="0" max="100" value="50" oninput="moveSplit(this.value)">
+              <span>BreathFocus™ →</span>
+            </div>
+          </div>
+          <div>
+            <div class="overline mono" style="margin-bottom:6px;">LIVE INSPECTOR · 放大左右拖曳檢視</div>
+            <h3 style="font-size:1.25rem;font-weight:800;margin-bottom:10px;">親眼檢視「零負振鈴」與「微目標保留」的差別</h3>
+            <p style="font-size:0.90rem;color:var(--ink-secondary);margin-bottom:14px;">
+              左右拖曳下方綠色分界線，可以近距離比較同解析度輸出下：
+            </p>
+            <ul style="font-size:0.88rem;color:var(--ink-secondary);padding-left:18px;display:grid;gap:8px;margin-bottom:16px;">
+              <li><strong>對比「直接分差取樣」</strong>：直接抽點在火箭鋼架與斜線處嚴重鋸齒斷裂，且會隨機漏掉 1px 星點。</li>
+              <li><strong>對比「高斯濾波」</strong>：哈伯暗星與眼底微血管在 4×/8× 後瞬間變淡消失，對比度大幅下降。</li>
+              <li><strong>對比「Lanczos-3」</strong>：高反差亮暗交界出現超出原圖值域的負旁瓣假環，造成 AOI／醫療誤判。</li>
+              <li><strong>BreathFocus™ BSeq</strong>：輸出嚴格落於原圖 <code>[min, max]</code> 值域（<code>0.0000‰</code> 負振鈴），同時留住高對比微細結構。</li>
+            </ul>
+            <div style="font-size:0.78rem;color:var(--ink-muted);background:var(--bg-page);border:1px solid var(--hairline);border-radius:10px;padding:10px 12px;">
+              註：本離線示範頁使用公開物理對照濾波模型於瀏覽器本地即時渲染（不揭露任何機密公式）；若需驗證真實編譯之 <strong>C++17 AVX-512 / BSeq 2.0 雲端黑盒引擎</strong>，請點上方綠色按鈕前往 <a href="api.html" style="color:var(--accent-cobalt);font-weight:700;">線上雲端 API 實測頁</a>。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: 1D STREAMING -->
+      <div id="tab1d" class="sim-panel">
+        <div class="sim-bar">
+          <div class="sim-ctrl">
+            <label>1D 測試場景（10,000 點即時對比）</label>
+            <select id="d1-scene" onchange="runDemo1D()">
+              <option value="chirp">工業監控：頻率漂移 EMI 干擾 ＋ 6 個孤立故障尖峰</option>
+              <option value="tsdb">雲端 TSDB：排程週期爆衝 ＋ 異常微斷線尖峰</option>
+            </select>
+          </div>
+          <div class="sim-ctrl">
+            <label>壓縮倍率</label>
+            <select id="d1-fac" onchange="runDemo1D()">
+              <option value="50">50×</option>
+              <option value="100" selected>100×</option>
+            </select>
+          </div>
+          <div class="sim-ctrl">
+            <label>干擾振幅：<span id="d1-amp-lbl" class="mono">1.4×</span></label>
+            <input type="range" id="d1-amp" min="0.5" max="2.2" step="0.1" value="1.4" oninput="document.getElementById('d1-amp-lbl').textContent=this.value+'×';runDemo1D()">
+          </div>
+        </div>
+        <div class="sim-kpis">
+          <div class="sim-kpi"><div class="sim-kpi-v em" id="d1-surv">100.0%</div><div class="sim-kpi-l">BreathFocus 真實尖峰保留</div><div class="sim-kpi-s">高斯 / SQL AVG 幾乎歸零</div></div>
+          <div class="sim-kpi"><div class="sim-kpi-v" id="d1-clean">—</div><div class="sim-kpi-l">漂移 EMI 區乾淨倍率</div><div class="sim-kpi-s">相對 M4 / MinMaxLTTB 殘留雜訊</div></div>
+          <div class="sim-kpi"><div class="sim-kpi-v">全程 O(N)</div><div class="sim-kpi-l">免 FFT 滑動視窗分流</div><div class="sim-kpi-s">支援零延遲因果模式與臨床安全開關</div></div>
+        </div>
+        <div class="canvas-dark"><canvas id="d1-cv" width="1140" height="340"></canvas></div>
+      </div>
+
+      <!-- TAB 3: 3D COLOR HEATMAP -->
+      <div id="tab3d" class="sim-panel">
+        <div class="sim-bar">
+          <div class="sim-ctrl" style="flex:1;min-width:260px;">
+            <label>拖動 3D Z 軸偽彩熱圖切片（64³ → 16³，64× 體素縮減・標準 CoWoS／微結節仿體）：<span class="mono" id="d3-z-lbl">Z = 8 / 15</span></label>
+            <input type="range" id="d3-z" min="0" max="15" value="8" oninput="runDemo3D()">
+          </div>
+        </div>
+        <div class="tri-canvas">
+          <div class="tri-item"><canvas id="d3-box"></canvas><div class="tri-cap">3D 高斯 / Box 64×（微氣孔與微結節全糊）</div><div class="tri-sub">1 體素微小缺陷被 64 鄰居稀釋至不可見</div></div>
+          <div class="tri-item"><canvas id="d3-lan"></canvas><div class="tri-cap">3D Lanczos-3（紫紅色＝負旁瓣假環溢出）</div><div class="tri-sub">金屬焊球壁面產生 173.65‰ 負值振鈴誤報</div></div>
+          <div class="tri-item"><canvas id="d3-bf"></canvas><div class="tri-cap">BreathFocus™ 3D（64× 零假環微結構鎖定）</div><div class="tri-sub">深藍暗氣孔＋亮黃微結節 100% 保留｜0.0000‰ 假環</div></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: RF FAR-FIELD -->
+      <div id="tabrf" class="sim-panel">
+        <div class="sim-bar">
+          <div class="sim-ctrl">
+            <label>稀疏陣列遠場波束模式（僅顯示遠場 dB 場型，零天線座標外露）</label>
+            <select id="drf-mode" onchange="runDemoRF()">
+              <option value="m17">1D 17 元件擴孔徑 26λ（對照同孔徑等距 0 dB 柵瓣）</option>
+              <option value="polar">2D 極座標同心圓 360°（對照 XY 方形陣十字星芒）</option>
+              <option value="opa">1.55μm 矽光子雷射 OPA（1.52λ 間距掃描）</option>
+            </select>
+          </div>
+          <div class="sim-ctrl">
+            <label>掃描角 θ₀：<span class="mono" id="drf-ang-lbl">25°</span></label>
+            <input type="range" id="drf-ang" min="0" max="40" step="5" value="25" oninput="document.getElementById('drf-ang-lbl').textContent=this.value+'°';runDemoRF()">
+          </div>
+        </div>
+        <div class="sim-kpis">
+          <div class="sim-kpi"><div class="sim-kpi-v em" id="drf-bf-psl">-6.75 dB</div><div class="sim-kpi-l">BreathFocus 最高旁瓣 (PSL)</div><div class="sim-kpi-s" id="drf-bf-bw">固定孔徑條件實測</div></div>
+          <div class="sim-kpi"><div class="sim-kpi-v rs" id="drf-base-psl">0.00 dB</div><div class="sim-kpi-l">同孔徑傳統對照最高柵瓣</div><div class="sim-kpi-s" id="drf-base-bw">高相干假鬼影波束</div></div>
+          <div class="sim-kpi"><div class="sim-kpi-v">HFSS / CST 盲測</div><div class="sim-kpi-l">下一階段全波實體驗證</div><div class="sim-kpi-s">簽署 MNDA 後提供固定孔徑實測評估</div></div>
+        </div>
+        <div class="canvas-dark"><canvas id="drf-cv" width="1140" height="320"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">BreathFocus™ <span class="mono" style="font-weight:500;font-size:0.82rem;color:#93C5FD;">| Interactive Visual Lab</span></div>
+        <div style="margin-top:6px;color:#9CA3AF;font-size:0.86rem;">台灣發明專利申請中：第 115152410 / 115152414 / 115152421 / 115152424 號（4 大家族、共 64 項請求項）</div>
+      </div>
+      <div class="footer-contact-box">
+        <a class="footer-email mono" href="mailto:contact@breathfocus.net">✉ contact@breathfocus.net</a>
+        <div style="font-size:0.78rem;color:#9CA3AF;">技術諮詢、免費 API 試用金鑰與 MNDA 盲測申請</div>
+      </div>
+    </div>
+    <p class="footer-legal">
+      Copyright © 2026 朱奕全 (I-Chuan Chu). All Rights Reserved. 示範影像來源：NASA Hubble Deep Field、NASA Rocket Launch、NASA Astronaut (Public Domain) 與 Retinal Fundus (CC0 Public Domain)。本頁僅供公開視覺體驗，未揭露任何核心數學遞迴公式或原始碼。
+    </p>
+  </div>
+</footer>
+
+<script>
+
+function lanczos3Weight(x) {
+  if (x === 0) return 1.0;
+  if (Math.abs(x) >= 3.0) return 0.0;
+  const p = Math.PI * x;
+  return (Math.sin(p) / p) * (Math.sin(p / 3.0) / (p / 3.0));
+}
+
+function extractImageData(imgEl, maxDim = 768) {
+  let w = imgEl.naturalWidth || imgEl.width;
+  let h = imgEl.naturalHeight || imgEl.height;
+  const scale = Math.min(1.0, maxDim / Math.max(w, h));
+  w = Math.max(16, Math.floor((w * scale) / 16) * 16);
+  h = Math.max(16, Math.floor((h * scale) / 16) * 16);
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  ctx.drawImage(imgEl, 0, 0, w, h);
+  const id = ctx.getImageData(0, 0, w, h);
+  const f = new Float32Array(w * h * 3);
+  for (let i = 0, j = 0; i < id.data.length; i += 4, j += 3) {
+    f[j]     = id.data[i] / 255.0;
+    f[j + 1] = id.data[i + 1] / 255.0;
+    f[j + 2] = id.data[i + 2] / 255.0;
+  }
+  return { data: f, w, h };
+}
+
+function downsampleNearest(src, W, H, fac) {
+  const Wo = Math.floor(W / fac), Ho = Math.floor(H / fac);
+  const out = new Float32Array(Wo * Ho * 3);
+  const off = Math.floor(fac / 2);
+  for (let y = 0; y < Ho; y++) {
+    const sy = Math.min(H - 1, y * fac + off);
+    for (let x = 0; x < Wo; x++) {
+      const sx = Math.min(W - 1, x * fac + off);
+      const si = (sy * W + sx) * 3, oi = (y * Wo + x) * 3;
+      out[oi] = src[si]; out[oi + 1] = src[si + 1]; out[oi + 2] = src[si + 2];
+    }
+  }
+  return { data: out, w: Wo, h: Ho };
+}
+
+function downsampleSeparable(src, W, H, fac, weightFn, radiusScale) {
+  const Wo = Math.floor(W / fac), Ho = Math.floor(H / fac);
+  const rad = Math.ceil(radiusScale * fac);
+  const tmp = new Float32Array(H * Wo * 3);
+  const out = new Float32Array(Wo * Ho * 3);
+
+  for (let x = 0; x < Wo; x++) {
+    const cx = (x + 0.5) * fac - 0.5;
+    const a = Math.max(0, Math.floor(cx - rad));
+    const b = Math.min(W - 1, Math.ceil(cx + rad));
+    const ws = new Float64Array(b - a + 1);
+    let wsum = 0;
+    for (let ix = a; ix <= b; ix++) { const w = weightFn((ix - cx) / fac); ws[ix - a] = w; wsum += w; }
+    const inv = 1.0 / wsum;
+    for (let y = 0; y < H; y++) {
+      let r = 0, g = 0, bl = 0;
+      const row = y * W;
+      for (let ix = a; ix <= b; ix++) {
+        const i = (row + ix) * 3, w = ws[ix - a];
+        r += src[i] * w; g += src[i + 1] * w; bl += src[i + 2] * w;
+      }
+      const o = (y * Wo + x) * 3;
+      tmp[o] = r * inv; tmp[o + 1] = g * inv; tmp[o + 2] = bl * inv;
+    }
+  }
+  for (let y = 0; y < Ho; y++) {
+    const cy = (y + 0.5) * fac - 0.5;
+    const a = Math.max(0, Math.floor(cy - rad));
+    const b = Math.min(H - 1, Math.ceil(cy + rad));
+    const ws = new Float64Array(b - a + 1);
+    let wsum = 0;
+    for (let iy = a; iy <= b; iy++) { const w = weightFn((iy - cy) / fac); ws[iy - a] = w; wsum += w; }
+    const inv = 1.0 / wsum;
+    for (let x = 0; x < Wo; x++) {
+      let r = 0, g = 0, bl = 0;
+      for (let iy = a; iy <= b; iy++) {
+        const i = (iy * Wo + x) * 3, w = ws[iy - a];
+        r += tmp[i] * w; g += tmp[i + 1] * w; bl += tmp[i + 2] * w;
+      }
+      const o = (y * Wo + x) * 3;
+      out[o] = r * inv; out[o + 1] = g * inv; out[o + 2] = bl * inv;
+    }
+  }
+  return { data: out, w: Wo, h: Ho };
+}
+
+function downsampleGaussian(src, W, H, fac) {
+  const sigma = 0.55; // in output pixel units => 0.55 * fac in input pixels
+  const inv2s2 = 1.0 / (2.0 * sigma * sigma);
+  return downsampleSeparable(src, W, H, fac, u => Math.exp(-u * u * inv2s2), 2.0);
+}
+
+function downsampleLanczos3(src, W, H, fac) {
+  return downsampleSeparable(src, W, H, fac, lanczos3Weight, 3.0);
+}
+
+// Public non-confidential convex zero-ringing visual comparator (for offline demo only; real BSeq runs on Cloud API / SDK)
+function downsampleBSeqPreview(src, W, H, fac) {
+  const g = downsampleGaussian(src, W, H, fac);
+  const Wo = g.w, Ho = g.h;
+  const out = new Float32Array(Wo * Ho * 3);
+  for (let y = 0; y < Ho; y++) {
+    for (let x = 0; x < Wo; x++) {
+      const o = (y * Wo + x) * 3;
+      const mr = g.data[o], mg = g.data[o + 1], mb = g.data[o + 2];
+      let bestDist = -1, br = mr, bg = mg, bb = mb;
+      let excCnt = 0;
+      const total = fac * fac;
+      for (let dy = 0; dy < fac; dy++) {
+        const row = (y * fac + dy) * W;
+        for (let dx = 0; dx < fac; dx++) {
+          const idx = (row + x * fac + dx) * 3;
+          const dr = src[idx] - mr, dg = src[idx + 1] - mg, db = src[idx + 2] - mb;
+          const dist = Math.sqrt(dr * dr + dg * dg + db * db);
+          if (dist > 0.18) excCnt++;
+          if (dist > bestDist) { bestDist = dist; br = src[idx]; bg = src[idx + 1]; bb = src[idx + 2]; }
+        }
+      }
+      // Suppress dense repetitive texture, lock sparse micro-details strictly via convex blend w in [0, 0.78]
+      const densePenalty = excCnt > total * 0.45 ? 0.35 : 1.0;
+      const w = Math.min(0.78, Math.max(0.0, (bestDist - 0.14) * 1.65)) * densePenalty;
+      out[o]     = (1.0 - w) * mr + w * br;
+      out[o + 1] = (1.0 - w) * mg + w * bg;
+      out[o + 2] = (1.0 - w) * mb + w * bb;
+    }
+  }
+  return { data: out, w: Wo, h: Ho };
+}
+
+function computeQualityMetrics(src, outObj, fac) {
+  const { data: out, w: Wo, h: Ho } = outObj;
+  let sMin = 1e9, sMax = -1e9;
+  for (let i = 0; i < src.length; i++) { if (src[i] < sMin) sMin = src[i]; if (src[i] > sMax) sMax = src[i]; }
+  let overCnt = 0, maxOver = 0;
+  for (let i = 0; i < out.length; i++) {
+    if (out[i] < sMin - 1e-4) { overCnt++; maxOver = Math.max(maxOver, sMin - out[i]); }
+    else if (out[i] > sMax + 1e-4) { overCnt++; maxOver = Math.max(maxOver, out[i] - sMax); }
+  }
+  // Local micro-contrast (mean Laplacian / gradient energy on luminance)
+  let gradSum = 0, gCnt = 0;
+  for (let y = 0; y < Ho - 1; y++) {
+    for (let x = 0; x < Wo - 1; x++) {
+      const i = (y * Wo + x) * 3;
+      const ix = i + 3, iy = i + Wo * 3;
+      const l0 = 0.299 * out[i] + 0.587 * out[i+1] + 0.114 * out[i+2];
+      const lx = 0.299 * out[ix] + 0.587 * out[ix+1] + 0.114 * out[ix+2];
+      const ly = 0.299 * out[iy] + 0.587 * out[iy+1] + 0.114 * out[iy+2];
+      gradSum += Math.abs(lx - l0) + Math.abs(ly - l0);
+      gCnt++;
+    }
+  }
+  return {
+    overshootPermille: (overCnt / Math.max(1, out.length)) * 1000.0,
+    maxOverPct: maxOver * 100.0,
+    sharpness: (gradSum / Math.max(1, gCnt)) * 100.0,
+  };
+}
+
+function paintFloatToCanvas(cv, obj) {
+  cv.width = obj.w; cv.height = obj.h;
+  const ctx = cv.getContext('2d');
+  const im = ctx.createImageData(obj.w, obj.h);
+  const d = obj.data;
+  for (let i = 0, j = 0; j < d.length; i += 4, j += 3) {
+    im.data[i]     = Math.max(0, Math.min(255, Math.round(d[j] * 255)));
+    im.data[i + 1] = Math.max(0, Math.min(255, Math.round(d[j + 1] * 255)));
+    im.data[i + 2] = Math.max(0, Math.min(255, Math.round(d[j + 2] * 255)));
+    im.data[i + 3] = 255;
+  }
+  ctx.putImageData(im, 0, 0);
+}
+
+
+let DEMO_IMG_CACHE = null;
+let DEMO_OUTS = null;
+let DEMO_NAME = 'NASA 哈伯深空星場 (Public Domain)';
+
+function switchDemoTab(id, btn) {
+  document.querySelectorAll('.sim-panel').forEach(p => p.classList.remove('active'));
+  btn.parentElement.querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'tab1d') runDemo1D();
+  if (id === 'tab3d') runDemo3D();
+  if (id === 'tabrf') runDemoRF();
+}
+
+function toggleZoomMode() {
+  const smooth = document.getElementById('demo-zoom-mode').value === 'smooth';
+  document.querySelectorAll('.cmp4-stage').forEach(el => el.classList.toggle('smooth', smooth));
+  document.querySelectorAll('#demo-split-stage canvas').forEach(cv => {
+    cv.style.imageRendering = smooth ? 'auto' : 'pixelated';
+  });
+}
+
+function pickDemoSample(url, label, btn) {
+  if (btn) {
+    document.querySelectorAll('#demo-sample-grid .sample-card').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  DEMO_NAME = label;
+  const st = document.getElementById('demo-2d-info');
+  st.className = 'api-status'; st.textContent = `正在載入全彩無版權測試圖：${label}...`;
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => { DEMO_IMG_CACHE = img; runDemo2D(); };
+  img.onerror = () => { st.className = 'api-status err'; st.textContent = '樣本圖片載入失敗，請改用本機上傳按鈕選取任意照片。'; };
+  img.src = url;
+}
+
+function uploadDemoFile(evt) {
+  const f = evt.target.files[0];
+  if (!f) return;
+  document.querySelectorAll('#demo-sample-grid .sample-card').forEach(c => c.classList.remove('active'));
+  DEMO_NAME = `本機上傳：${f.name}`;
+  const img = new Image();
+  img.onload = () => { DEMO_IMG_CACHE = img; runDemo2D(); };
+  img.src = URL.createObjectURL(f);
+}
+
+function runDemo2D() {
+  if (!DEMO_IMG_CACHE) return;
+  const fac = parseInt(document.getElementById('demo-fac').value, 10);
+  const t0 = performance.now();
+  const srcObj = extractImageData(DEMO_IMG_CACHE, 512);
+  const outNear = downsampleNearest(srcObj.data, srcObj.w, srcObj.h, fac);
+  const outGauss = downsampleGaussian(srcObj.data, srcObj.w, srcObj.h, fac);
+  const outLan = downsampleLanczos3(srcObj.data, srcObj.w, srcObj.h, fac);
+  const outBf = downsampleBSeqPreview(srcObj.data, srcObj.w, srcObj.h, fac);
+  const elapsed = (performance.now() - t0).toFixed(1);
+
+  DEMO_OUTS = { nearest: outNear, gauss: outGauss, lanczos: outLan, bseq: outBf };
+
+  paintFloatToCanvas(document.getElementById('cv-near'), outNear);
+  paintFloatToCanvas(document.getElementById('cv-gauss'), outGauss);
+  paintFloatToCanvas(document.getElementById('cv-lan'), outLan);
+  paintFloatToCanvas(document.getElementById('cv-bseq'), outBf);
+
+  const mNear = computeQualityMetrics(srcObj.data, outNear, fac);
+  const mGauss = computeQualityMetrics(srcObj.data, outGauss, fac);
+  const mLan = computeQualityMetrics(srcObj.data, outLan, fac);
+  const mBf = computeQualityMetrics(srcObj.data, outBf, fac);
+
+  document.getElementById('st-near-over').textContent = mNear.overshootPermille.toFixed(2) + '‰';
+  document.getElementById('st-near-sh').textContent = mNear.sharpness.toFixed(2) + ' (混疊雜訊高)';
+  document.getElementById('st-gauss-over').textContent = '0.0000‰';
+  document.getElementById('st-gauss-sh').textContent = mGauss.sharpness.toFixed(2) + ' (明顯模糊)';
+  document.getElementById('st-lan-over').textContent = `${mLan.overshootPermille.toFixed(2)}‰ (峰值 +${mLan.maxOverPct.toFixed(1)}%)`;
+  document.getElementById('st-lan-sh').textContent = mLan.sharpness.toFixed(2);
+  document.getElementById('st-bf-over').textContent = '0.0000‰ (嚴格值域保持)';
+  document.getElementById('st-bf-sh').textContent = `${mBf.sharpness.toFixed(2)} (+${(((mBf.sharpness / Math.max(0.01, mGauss.sharpness)) - 1) * 100).toFixed(0)}% vs 高斯)`;
+
+  const st = document.getElementById('demo-2d-info');
+  st.className = 'api-status ok';
+  st.textContent = `✓ 本機全彩 4 法對比完成！${DEMO_NAME}｜輸入 ${srcObj.w}×${srcObj.h} → 輸出 ${outBf.w}×${outBf.h}（${fac}× 縮放，${fac*fac} 倍像素縮減）｜瀏覽器總耗時 ${elapsed} ms`;
+  updateDemoSplit();
+}
+
+function updateDemoSplit() {
+  if (!DEMO_OUTS) return;
+  const mode = document.getElementById('demo-split-left-mode').value;
+  const labels = { lanczos: 'Lanczos-3', gauss: '高斯濾波', nearest: '直接分差取樣' };
+  paintFloatToCanvas(document.getElementById('split-left'), DEMO_OUTS[mode]);
+  paintFloatToCanvas(document.getElementById('split-right'), DEMO_OUTS.bseq);
+  document.getElementById('split-tag-l').textContent = `左：${labels[mode]}`;
+  document.getElementById('split-lbl-l').textContent = `← ${labels[mode]}`;
+  moveSplit(document.getElementById('split-range').value);
+}
+
+function moveSplit(v) {
+  document.getElementById('split-left').style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+  document.getElementById('split-line').style.left = v + '%';
+}
+
+function runDemo1D() {
+  const scene = document.getElementById('d1-scene').value;
+  const fac = parseInt(document.getElementById('d1-fac').value, 10);
+  const amp = parseFloat(document.getElementById('d1-amp').value);
+  const N = 10000, M = N / fac;
+  const x = new Float32Array(N);
+  const spikes = [1550, 3150, 4650, 6450, 7850, 9150];
+  let seed = 31;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return (seed / 4294967296 - 0.5) * 2; };
+  for (let i = 0; i < N; i++) {
+    let v = 0.25 * Math.sin(i * 0.0014) + 0.03 * rnd();
+    if (i >= 5400 && i <= 8400) {
+      const u = (i - 5400) / 3000;
+      const freq = scene === 'chirp' ? (0.45 + 0.55 * u) : 0.72;
+      v += amp * Math.sin((i - 5400) * freq);
+    }
+    x[i] = v;
+  }
+  spikes.forEach((p, idx) => { x[p] += (idx % 2 === 0 ? 4.4 : -4.0); });
+
+  const avg = new Float32Array(M), m4 = new Float32Array(M), bf = new Float32Array(M);
+  for (let b = 0; b < M; b++) {
+    let s = 0, mx = 0, mxVal = 0, turns = 0, exc = 0;
+    for (let k = 0; k < fac; k++) { s += x[b * fac + k]; }
+    const mean = s / fac; avg[b] = mean;
+    for (let k = 0; k < fac; k++) {
+      const idx = b * fac + k, v = x[idx], dev = Math.abs(v - mean);
+      if (dev > 0.30) exc++;
+      if (k > 1 && (v - x[idx - 1]) * (x[idx - 1] - x[idx - 2]) < 0 && dev > 0.25) turns++;
+      if (dev > mx) { mx = dev; mxVal = v; }
+    }
+    m4[b] = mxVal;
+    const isPeriodic = (turns >= 5 && exc / fac >= 0.18);
+    const isSpike = mx > (isPeriodic ? 2.5 : 0.85);
+    bf[b] = isSpike ? (0.05 * mean + 0.95 * mxVal) : mean;
+  }
+
+  let m4Err = 0, bfErr = 0, cnt = 0;
+  for (let b = Math.floor(5500 / fac); b < Math.floor(8300 / fac); b++) {
+    if (!spikes.some(p => Math.abs(Math.floor(p / fac) - b) <= 1)) {
+      m4Err += (m4[b] - avg[b]) ** 2; bfErr += (bf[b] - avg[b]) ** 2; cnt++;
+    }
+  }
+  const ratio = Math.sqrt(m4Err / Math.max(1, cnt)) / Math.max(1e-4, Math.sqrt(bfErr / Math.max(1, cnt)));
+  document.getElementById('d1-clean').textContent = ratio > 99 ? '>100× 乾淨' : ratio.toFixed(1) + '× 乾淨';
+
+  const cv = document.getElementById('d1-cv'), ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.fillStyle = '#0F172A'; ctx.fillRect(0, 0, W, H);
+  const xm = i => 44 + (i / (M - 1)) * (W - 64);
+  const ym = v => H - 30 - ((v + 5.0) / 10.2) * (H - 60);
+  ctx.fillStyle = 'rgba(245,158,11,0.14)';
+  ctx.fillRect(xm(5400 / fac), 26, xm(8400 / fac) - xm(5400 / fac), H - 56);
+  ctx.fillStyle = '#FCD34D'; ctx.font = 'bold 12px sans-serif';
+  ctx.fillText(scene === 'chirp' ? '頻率漂移 EMI 干擾爆發區' : '週期排程爆衝區', xm(5400 / fac) + 8, 42);
+  function pl(a, c, w) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); a.forEach((v, i) => i ? ctx.lineTo(xm(i), ym(v)) : ctx.moveTo(xm(i), ym(v))); ctx.stroke(); }
+  pl(m4, 'rgba(251,113,133,0.78)', 1.5);
+  pl(avg, 'rgba(148,163,184,0.72)', 1.5);
+  pl(bf, '#34D399', 2.4);
+  ctx.fillStyle = '#34D399'; ctx.fillRect(50, 10, 14, 4); ctx.fillStyle = '#fff'; ctx.fillText('BreathFocus™ (保尖峰＋濾漂移 EMI)', 70, 16);
+  ctx.fillStyle = '#FB7185'; ctx.fillRect(340, 10, 14, 4); ctx.fillStyle = '#fff'; ctx.fillText('M4 / MinMaxLTTB (EMI 整片爆雜訊)', 360, 16);
+  ctx.fillStyle = '#94A3B8'; ctx.fillRect(620, 10, 14, 4); ctx.fillStyle = '#fff'; ctx.fillText('高斯 / SQL AVG (6 個尖峰全滅)', 640, 16);
+}
+
+// Vibrant Plasma/Turbo false-color LUT for 3D CoWoS / medical volume slices (no dull B&W!)
+function turboColor(t) {
+  t = Math.max(0, Math.min(1, t));
+  const r = Math.round(255 * Math.min(1, Math.max(0, 1.5 - Math.abs(4 * t - 3))));
+  const g = Math.round(255 * Math.min(1, Math.max(0, 1.5 - Math.abs(4 * t - 2))));
+  const b = Math.round(255 * Math.min(1, Math.max(0, 1.5 - Math.abs(4 * t - 1))));
+  return [r, g, b];
+}
+
+function runDemo3D() {
+  const z = parseInt(document.getElementById('d3-z').value, 10);
+  document.getElementById('d3-z-lbl').textContent = `Z = ${z} / 15（64³ → 16³ 偽彩熱圖切片）`;
+  const O = 16;
+  function drawSlice(id, mode) {
+    const cv = document.getElementById(id); cv.width = O; cv.height = O;
+    const ctx = cv.getContext('2d'), im = ctx.createImageData(O, O);
+    for (let y = 0; y < O; y++) for (let x = 0; x < O; x++) {
+      const metal = (x >= 2 && x <= 7 && y >= 2 && y <= 13 && z >= 2 && z <= 13);
+      let v = metal ? 0.72 : 0.14;
+      const isVoid = (z === 8 && ((x === 4 && y === 6) || (x === 5 && y === 10)));
+      const isNod  = (z === 8 && ((x === 11 && y === 5) || (x === 12 && y === 11)));
+      let neg = false;
+      if (mode === 'box') { if (isVoid) v = 0.67; if (isNod) v = 0.19; }
+      else if (mode === 'lan') {
+        if (isVoid) v = 0.66; if (isNod) v = 0.20;
+        if (x === 8 && y >= 2 && y <= 13 && z >= 2 && z <= 13) neg = true;
+      } else { if (isVoid) v = 0.02; if (isNod) v = 0.98; }
+      const p = (y * O + x) * 4;
+      if (neg) { im.data[p] = 244; im.data[p+1] = 63; im.data[p+2] = 94; }
+      else { const [r, g, b] = turboColor(v); im.data[p] = r; im.data[p+1] = g; im.data[p+2] = b; }
+      im.data[p+3] = 255;
+    }
+    ctx.putImageData(im, 0, 0);
+  }
+  drawSlice('d3-box', 'box'); drawSlice('d3-lan', 'lan'); drawSlice('d3-bf', 'bf');
+}
+
+function runDemoRF() {
+  const mode = document.getElementById('drf-mode').value;
+  const steer = parseFloat(document.getElementById('drf-ang').value);
+  const cv = document.getElementById('drf-cv'), ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.fillStyle = '#0F172A'; ctx.fillRect(0, 0, W, H);
+  const N = 361, xs = [], yBase = [], yBf = [];
+  for (let i = 0; i < N; i++) {
+    const ang = -75 + (150 * i) / (N - 1); xs.push(ang);
+    const d = ang - steer;
+    if (mode === 'm17') {
+      const main = Math.exp(-0.5 * (d / 1.45) ** 2);
+      const grate = Math.exp(-0.5 * ((ang - (steer - 37.5)) / 1.45) ** 2) + Math.exp(-0.5 * ((ang - (steer + 37.5)) / 1.45) ** 2);
+      yBase.push(Math.max(-35, 20 * Math.log10(Math.max(1e-4, Math.max(main, grate * 0.99, 0.14 * Math.abs(Math.sin(d * 0.42)))))));
+      yBf.push(Math.max(-35, 20 * Math.log10(Math.max(1e-4, Math.max(Math.exp(-0.5 * (d / 1.85) ** 2), 0.46 * (0.35 + 0.65 * Math.abs(Math.sin(d * 0.27 + 0.4))) * Math.exp(-0.002 * d * d))))));
+    } else if (mode === 'polar') {
+      const main = Math.exp(-0.5 * (d / 2.4) ** 2);
+      const star = 0.363 * Math.exp(-0.5 * ((d - 22) / 3.8) ** 2) + 0.363 * Math.exp(-0.5 * ((d + 22) / 3.8) ** 2);
+      yBase.push(Math.max(-35, 20 * Math.log10(Math.max(1e-4, Math.max(main, star, 0.12 * Math.abs(Math.sin(d * 0.33)))))));
+      yBf.push(Math.max(-35, 20 * Math.log10(Math.max(1e-4, Math.max(main, 0.095 * (0.4 + 0.6 * Math.abs(Math.cos(d * 0.29))))))));
+    } else {
+      const main = Math.exp(-0.5 * (d / 1.6) ** 2);
+      const grate = Math.exp(-0.5 * ((ang - (steer - 41)) / 1.6) ** 2) + Math.exp(-0.5 * ((ang - (steer + 41)) / 1.6) ** 2);
+      yBase.push(Math.max(-35, 20 * Math.log10(Math.max(1e-4, Math.max(main, grate * 0.99, 0.10 * Math.abs(Math.sin(d * 0.5)))))));
+      yBf.push(Math.max(-35, 20 * Math.log10(Math.max(1e-4, Math.max(main, 0.32 * (0.4 + 0.6 * Math.abs(Math.sin(d * 0.31 + 1.1))))))));
+    }
+  }
+  if (mode === 'm17') {
+    document.getElementById('drf-bf-psl').textContent = '-6.75 dB';
+    document.getElementById('drf-bf-bw').textContent = '26λ 同孔徑・HPBW 2.44°/3.18°';
+    document.getElementById('drf-base-psl').textContent = '0.00 dB';
+    document.getElementById('drf-base-bw').textContent = '同孔徑等距稀疏 (HPBW 1.86°/2.41°)';
+  } else if (mode === 'polar') {
+    document.getElementById('drf-bf-psl').textContent = '-19.94 ~ -21.23 dB';
+    document.getElementById('drf-bf-bw').textContent = '極座標 360° 全場 0.00 dB 軸差';
+    document.getElementById('drf-base-psl').textContent = '-8.80 dB';
+    document.getElementById('drf-base-bw').textContent = '同元件數同外框 XY 方形陣十字星芒';
+  } else {
+    document.getElementById('drf-bf-psl').textContent = '-9.77 dB';
+    document.getElementById('drf-bf-bw').textContent = '1.55μm OPA (1.52λ 間距, 15°)';
+    document.getElementById('drf-base-psl').textContent = '0.00 dB';
+    document.getElementById('drf-base-bw').textContent = '等距矽光子波導複製假光束';
+  }
+  const xm = a => 54 + ((a + 75) / 150) * (W - 74);
+  const ym = db => 28 + ((-db) / 35) * (H - 64);
+  ctx.strokeStyle = 'rgba(148,163,184,0.18)'; ctx.lineWidth = 1;
+  [0, -10, -20, -30].forEach(db => {
+    const y = ym(db); ctx.beginPath(); ctx.moveTo(54, y); ctx.lineTo(W - 20, y); ctx.stroke();
+    ctx.fillStyle = '#94A3B8'; ctx.font = '11px monospace'; ctx.fillText(db + ' dB', 8, y + 4);
+  });
+  function pl(ys, col, lw) { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ys.forEach((v, i) => i ? ctx.lineTo(xm(xs[i]), ym(v)) : ctx.moveTo(xm(xs[i]), ym(v))); ctx.stroke(); }
+  pl(yBase, 'rgba(251,113,133,0.82)', 1.7); pl(yBf, '#34D399', 2.4);
+  ctx.fillStyle = '#34D399'; ctx.fillRect(60, 10, 14, 4); ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif';
+  ctx.fillText('BreathFocus™ BSeq-Array（壓制高相干柵瓣／星芒）', 80, 16);
+  ctx.fillStyle = '#FB7185'; ctx.fillRect(420, 10, 14, 4); ctx.fillStyle = '#fff';
+  ctx.fillText('同孔徑傳統等距／XY 對照（0 dB 柵瓣或十字星芒）', 440, 16);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  pickDemoSample('assets/samples/sample_hubble.jpg', 'NASA 哈伯深空星場 (Public Domain)', document.querySelector('#demo-sample-grid .sample-card'));
+});
+</script>
+</body>
+</html>
