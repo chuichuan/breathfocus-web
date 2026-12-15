@@ -73,6 +73,8 @@ header.site-nav {
 
 .brand {
   display: flex;
+  flex-shrink: 0;
+  white-space: nowrap;
   align-items: baseline;
   gap: 10px;
   text-decoration: none;
@@ -103,13 +105,15 @@ header.site-nav {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 16px;
+  flex-wrap: nowrap;
 }
 
 .nav-links a {
   text-decoration: none;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 600;
+  white-space: nowrap;
   color: var(--ink-secondary);
   transition: color 0.18s ease;
 }
@@ -126,6 +130,7 @@ header.site-nav {
 
 .lang-toggle {
   display: inline-flex;
+  flex-shrink: 0;
   background: var(--bg-subtle);
   border: 1px solid var(--hairline);
   border-radius: 999px;
@@ -134,6 +139,7 @@ header.site-nav {
 
 .lang-btn {
   border: none;
+  white-space: nowrap;
   background: transparent;
   color: var(--ink-secondary);
   font-family: inherit;
@@ -1058,11 +1064,11 @@ footer.site-footer {
 
 /* Multi-page launchpad & Contact enhancements */
 .section-head h2, .section-head p, .hero h1, .hero-lead { width: 100%; max-width: 100%; }
-.nav-contact-pill {
+.nav-contact-pill { flex-shrink: 0; 
   display: inline-flex; align-items: center; gap: 6px;
-  font-size: 0.78rem; font-weight: 700; color: var(--ink-primary); text-decoration: none;
+  font-size: 0.75rem; font-weight: 700; color: var(--ink-primary); text-decoration: none;
   background: var(--bg-surface); border: 1px solid var(--hairline-strong);
-  padding: 6px 12px; border-radius: 999px; transition: all 0.16s ease; white-space: nowrap;
+  padding: 5px 10px; border-radius: 999px; transition: all 0.16s ease; white-space: nowrap;
 }
 .nav-contact-pill:hover { border-color: var(--accent-cobalt); color: var(--accent-cobalt); }
 .launchpad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -1090,7 +1096,7 @@ footer.site-footer {
   padding: 7px 14px; border-radius: 999px;
 }
 .footer-contact-pill:hover { background: rgba(16,185,129,0.24); color: #FFFFFF; }
-@media (max-width: 860px) { .launchpad-grid { grid-template-columns: 1fr; } .nav-contact-pill { display: none; } }
+@media (max-width: 860px) { .launchpad-grid { grid-template-columns: 1fr; } .nav-contact-pill { flex-shrink: 0;  display: none; } }
 
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2545'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2338BDF8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%2334D399'/%3E%3C/svg%3E">
