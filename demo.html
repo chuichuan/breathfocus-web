@@ -322,6 +322,65 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
   .nav-links { display: none; }
   .footer-contact-box { align-items: flex-start; text-align: left; }
 }
+
+/* 1:1 Untouched Original Ground-Truth Synchronized Loupe */
+.loupe-panel {
+  margin-top: 22px; padding: 20px 22px; border-radius: 16px;
+  background: #0B1220; border: 1px solid #1E293B; color: #F8FAFC;
+}
+.loupe-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  margin-bottom: 14px;
+}
+.loupe-header h3 { font-size: 1.05rem; font-weight: 800; color: #FFFFFF; margin: 0; }
+.loupe-header .loupe-hint { font-size: 0.79rem; color: #94A3B8; }
+.loupe-layout {
+  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; align-items: start;
+}
+.loupe-nav-wrap {
+  position: relative; width: 220px; aspect-ratio: 1/1; background: #020617;
+  border-radius: 10px; overflow: hidden; border: 1px solid #334155; cursor: crosshair;
+  user-select: none;
+}
+.loupe-nav-wrap canvas { width: 100%; height: 100%; display: block; object-fit: contain; }
+.loupe-roi-box {
+  position: absolute; border: 2px solid #34D399; background: rgba(52, 211, 153, 0.14);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.65); pointer-events: none;
+}
+.loupe-5grid {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
+}
+.loupe-cell {
+  background: #111C33; border: 1px solid #24324B; border-radius: 10px; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.loupe-cell.orig { border: 2px solid #38BDF8; }
+.loupe-cell.bseq { border: 2px solid #10B981; }
+.loupe-cell-head {
+  padding: 6px 8px; font-size: 0.74rem; font-weight: 700; text-align: center;
+  background: #172542; color: #E2E8F0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.loupe-cell.orig .loupe-cell-head { background: #0C4A6E; color: #E0F2FE; }
+.loupe-cell.bseq .loupe-cell-head { background: #065F46; color: #D1FAE5; }
+.loupe-cell-box {
+  aspect-ratio: 1/1; background: #020617; display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.loupe-cell-box canvas {
+  width: 100%; height: 100%; display: block; image-rendering: pixelated;
+}
+.loupe-cell-foot {
+  padding: 5px 7px; font-size: 0.69rem; color: #94A3B8; text-align: center;
+}
+@media (max-width: 1080px) {
+  .loupe-layout { grid-template-columns: 1fr; }
+  .loupe-nav-wrap { margin: 0 auto; }
+  .loupe-5grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .loupe-5grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 </style>
 </head>
 <body>
@@ -457,6 +516,60 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
               <div class="cmp4-stat"><span>微目標保留率</span><b class="good" id="st-bf-sh">—</b></div>
               <div class="cmp4-stat"><span>背景混疊誤差</span><b class="good" id="st-bf-bg">—</b></div>
               <div style="color:#A7F3D0;font-size:0.73rem;">嚴格非負凸組合零假黑環，同時自動鎖住微弱星點與細結構！</div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- SYNCHRONIZED 1:1 UNTOUCHED ORIGINAL GROUND-TRUTH LOUPE -->
+        <div class="loupe-panel" id="loupe-panel">
+          <div class="loupe-header">
+            <div>
+              <h3>🔍 原圖 1:1 真實像素（絕不經瀏覽器縮放插值）× 四法同步局部檢視器</h3>
+              <div class="loupe-hint">直接點擊或拖曳左側導覽圖上的綠色方框，就能拿<strong> 100% 原始未縮放像素</strong>同步對照四種演算法到底有沒有漏點、糊掉或炸黑環！</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <label style="font-size:0.78rem;color:#CBD5E1;font-weight:600;">1:1 裁切範圍：</label>
+              <select id="loupe-crop-size" onchange="renderSyncLoupe()" style="font-size:0.80rem;padding:5px 9px;border-radius:7px;background:#1E293B;color:#F8FAFC;border:1px solid #334155;">
+                <option value="128" selected>128×128 px（超近距看單顆星點/缺陷）</option>
+                <option value="192">192×192 px（中距看微血管/鋼架結構）</option>
+              </select>
+            </div>
+          </div>
+          <div class="loupe-layout">
+            <div>
+              <div class="loupe-nav-wrap" id="loupe-nav-wrap">
+                <canvas id="loupe-nav-cv"></canvas>
+                <div class="loupe-roi-box" id="loupe-roi-box"></div>
+              </div>
+              <div class="mono" id="loupe-coord-txt" style="font-size:0.71rem;color:#94A3B8;text-align:center;margin-top:6px;">拖曳綠框選取區域</div>
+            </div>
+            <div class="loupe-5grid">
+              <div class="loupe-cell orig">
+                <div class="loupe-cell-head">★ 原圖 1:1 真實像素</div>
+                <div class="loupe-cell-box"><canvas id="lp-orig"></canvas></div>
+                <div class="loupe-cell-foot" id="lp-orig-f">100% 未縮放零插值</div>
+              </div>
+              <div class="loupe-cell">
+                <div class="loupe-cell-head">1. 直接分差取樣</div>
+                <div class="loupe-cell-box"><canvas id="lp-near"></canvas></div>
+                <div class="loupe-cell-foot">跳格易漏掉真實細點</div>
+              </div>
+              <div class="loupe-cell">
+                <div class="loupe-cell-head">2. 高斯濾波</div>
+                <div class="loupe-cell-box"><canvas id="lp-gauss"></canvas></div>
+                <div class="loupe-cell-foot">對照原圖可見微點變淡</div>
+              </div>
+              <div class="loupe-cell">
+                <div class="loupe-cell-head">3. Lanczos-3</div>
+                <div class="loupe-cell-box"><canvas id="lp-lan"></canvas></div>
+                <div class="loupe-cell-foot">高反差邊緣易生假黑環</div>
+              </div>
+              <div class="loupe-cell bseq">
+                <div class="loupe-cell-head" id="lp-bseq-h">4. BreathFocus™</div>
+                <div class="loupe-cell-box"><canvas id="lp-bseq"></canvas></div>
+                <div class="loupe-cell-foot" style="color:#6EE7B7;">零假環同步保留原圖細點</div>
+              </div>
             </div>
           </div>
         </div>
@@ -823,6 +936,96 @@ function paintFloatToCanvas(cv, obj) {
 }
 
 
+
+// ==================== SYNCHRONIZED 1:1 ORIGINAL GROUND-TRUTH LOUPE ====================
+let LOUPE_STATE = null; // { origCanvas, W, H, fac, nearCv, gaussCv, lanCv, bseqSrc, cx, cy }
+let LOUPE_DRAGGING = false;
+
+function initSyncLoupe(origCanvas, W, H, fac, nearCv, gaussCv, lanCv, bseqSrc, bseqLabel) {
+  // Default center slightly off-center or center (0.5, 0.5) where Hubble/Retina/Rocket/Astronaut details are rich
+  const prevCx = LOUPE_STATE ? LOUPE_STATE.cx : 0.5;
+  const prevCy = LOUPE_STATE ? LOUPE_STATE.cy : 0.5;
+  LOUPE_STATE = { origCanvas, W, H, fac, nearCv, gaussCv, lanCv, bseqSrc, cx: prevCx, cy: prevCy };
+  const hEl = document.getElementById('lp-bseq-h');
+  if (hEl && bseqLabel) hEl.textContent = bseqLabel;
+
+  // Draw overview thumbnail (overview is purely a map for choosing the 1:1 ROI box!)
+  const navCv = document.getElementById('loupe-nav-cv');
+  navCv.width = 220; navCv.height = 220;
+  const nctx = navCv.getContext('2d');
+  nctx.fillStyle = '#020617'; nctx.fillRect(0, 0, 220, 220);
+  nctx.drawImage(origCanvas, 0, 0, W, H, 0, 0, 220, 220);
+
+  bindLoupePointerEvents();
+  renderSyncLoupe();
+}
+
+function bindLoupePointerEvents() {
+  const wrap = document.getElementById('loupe-nav-wrap');
+  if (!wrap || wrap.dataset.bound === '1') return;
+  wrap.dataset.bound = '1';
+  function updateFromEvent(e) {
+    if (!LOUPE_STATE) return;
+    const rect = wrap.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    LOUPE_STATE.cx = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    LOUPE_STATE.cy = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+    renderSyncLoupe();
+  }
+  wrap.addEventListener('mousedown', e => { LOUPE_DRAGGING = true; updateFromEvent(e); });
+  window.addEventListener('mousemove', e => { if (LOUPE_DRAGGING) updateFromEvent(e); });
+  window.addEventListener('mouseup', () => { LOUPE_DRAGGING = false; });
+  wrap.addEventListener('touchstart', e => { LOUPE_DRAGGING = true; updateFromEvent(e); }, { passive: true });
+  wrap.addEventListener('touchmove', e => { if (LOUPE_DRAGGING) updateFromEvent(e); }, { passive: true });
+  wrap.addEventListener('touchend', () => { LOUPE_DRAGGING = false; });
+}
+
+function renderSyncLoupe() {
+  if (!LOUPE_STATE) return;
+  const { origCanvas, W, H, fac, nearCv, gaussCv, lanCv, bseqSrc, cx, cy } = LOUPE_STATE;
+  const reqCrop = parseInt(document.getElementById('loupe-crop-size').value, 10) || 128;
+  // Make crop a clean multiple of fac and <= min(W, H)
+  const cw = Math.max(fac * 4, Math.min(W, H, Math.floor(reqCrop / fac) * fac));
+
+  // Snap top-left to multiple of fac so the 4 downscaled crops align to exact pixel boundaries!
+  let sx = Math.round((cx * W - cw / 2) / fac) * fac;
+  let sy = Math.round((cy * H - cw / 2) / fac) * fac;
+  sx = Math.max(0, Math.min(W - cw, sx));
+  sy = Math.max(0, Math.min(H - cw, sy));
+
+  // Update green ROI rectangle on overview map
+  const roi = document.getElementById('loupe-roi-box');
+  roi.style.left   = (sx / W * 100).toFixed(2) + '%';
+  roi.style.top    = (sy / H * 100).toFixed(2) + '%';
+  roi.style.width  = (cw / W * 100).toFixed(2) + '%';
+  roi.style.height = (cw / H * 100).toFixed(2) + '%';
+  document.getElementById('loupe-coord-txt').textContent = `原圖座標 (${sx}, ${sy}) · ${cw}×${cw} → 縮圖 ${cw/fac}×${cw/fac}`;
+  document.getElementById('lp-orig-f').textContent = `${cw}×${cw} 原圖像素 (零縮放)`;
+
+  // 1. Paint UNTOUCHED 1:1 original crop (NO downscaling!)
+  const origOut = document.getElementById('lp-orig');
+  origOut.width = cw; origOut.height = cw;
+  const octx = origOut.getContext('2d');
+  octx.imageSmoothingEnabled = false;
+  octx.drawImage(origCanvas, sx, sy, cw, cw, 0, 0, cw, cw);
+
+  // 2. Paint exact corresponding downscaled crops with nearest-neighbor crisp pixel grid
+  const dw = cw / fac, dx = sx / fac, dy = sy / fac;
+  function paintSub(targetId, srcEl) {
+    const cv = document.getElementById(targetId);
+    cv.width = dw; cv.height = dw;
+    const ctx = cv.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, dw, dw);
+    if (srcEl) ctx.drawImage(srcEl, dx, dy, dw, dw, 0, 0, dw, dw);
+  }
+  paintSub('lp-near', nearCv);
+  paintSub('lp-gauss', gaussCv);
+  paintSub('lp-lan', lanCv);
+  paintSub('lp-bseq', bseqSrc);
+}
+
 let DEMO_IMG_CACHE = null;
 let DEMO_OUTS = null;
 let DEMO_NAME = 'NASA 哈伯深空星場 (Public Domain)';
@@ -909,6 +1112,16 @@ function runDemo2D() {
   const st = document.getElementById('demo-2d-info');
   st.className = 'api-status ok';
   st.textContent = `✓ 本機全彩 4 法對比完成！${DEMO_NAME}｜輸入 ${srcObj.w}×${srcObj.h} → 輸出 ${outBf.w}×${outBf.h}（${fac}× 縮放，${fac*fac} 倍像素縮減）｜瀏覽器總耗時 ${elapsed} ms`;
+  const origCv = document.createElement('canvas');
+  paintFloatToCanvas(origCv, srcObj);
+  initSyncLoupe(
+    origCv, srcObj.w, srcObj.h, fac,
+    document.getElementById('cv-near'),
+    document.getElementById('cv-gauss'),
+    document.getElementById('cv-lan'),
+    document.getElementById('cv-bseq'),
+    '4. BreathFocus™'
+  );
   updateDemoSplit();
 }
 
