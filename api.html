@@ -364,15 +364,23 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
         <a href="mailto:contact@breathfocus.net?subject=申請%20BreathFocus%20雲端%20API%20免費%2090%20天試用金鑰&body=您好，我是【公司/單位名稱】的【姓名】，希望申請一組免費%2090%20天%20BreathFocus%20Cloud%20API%20試用金鑰（X-API-Key），預計測試領域為：" class="btn-emerald">✉ 免費申請 90 天試用 API Key</a>
       </div>
 
-      <div class="sim-bar" style="margin-bottom:16px;">
-        <div class="sim-ctrl" style="flex:1;min-width:260px;">
-          <label>步驟 1：貼上您的試用 X-API-Key（來信 contact@breathfocus.net 當日免費核發）</label>
-          <input type="password" id="live-api-key" placeholder="例如：bf-live-xxxxxxxx">
+      <div style="padding:12px 16px;border-radius:12px;background:var(--accent-emerald-soft);border:1px solid rgba(4,120,87,0.28);margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <div style="font-size:0.86rem;color:var(--accent-emerald);font-weight:700;" id="access-mode-banner">
+          ✓ 目前為【官網免金鑰試用模式】— 不用輸入任何 Key，直接點下方按鈕即可呼叫台灣雲端！限本官網存取（≤ 1024×1024 px · 6 次/分 · 40 次/日）
+        </div>
+        <button class="btn-secondary" type="button" style="padding:6px 12px;font-size:0.78rem;" onclick="toggleKeyDrawer()">🔑 選填：輸入企業 Key（解鎖 2048px ＆ 不限速）</button>
+      </div>
+
+      <div class="sim-bar" id="key-drawer" style="margin-bottom:16px;display:none;">
+        <div class="sim-ctrl" style="flex:1;min-width:250px;">
+          <label>選填企業 X-API-Key（貼一次自動記住於您本機瀏覽器，解鎖 2048×2048 / 10 MB ＆ 不限速）</label>
+          <input type="password" id="live-api-key" placeholder="留空即使用免金鑰公開試用模式" oninput="onKeyChanged()">
         </div>
         <div class="sim-ctrl">
           <label>台灣雲端 API 伺服器位址</label>
-          <input type="text" id="live-api-base" value="https://breathfocus-api-dm54qs7uxa-de.a.run.app" style="min-width:320px;" class="mono">
+          <input type="text" id="live-api-base" value="https://breathfocus-api-dm54qs7uxa-de.a.run.app" style="min-width:300px;" class="mono">
         </div>
+        <button class="btn-secondary" type="button" onclick="clearSavedKey()">清除記住的金鑰</button>
         <button class="btn-secondary" type="button" onclick="checkLiveHealth()">重新測活 /health</button>
       </div>
 
@@ -380,12 +388,12 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
       <div class="limits-banner">
         <div class="limit-item">
           <span class="limit-k">圖片解析度上限</span>
-          <span class="limit-v mono">2048 × 2048 px</span>
-          <span class="limit-s">單次上限 419 萬像素（超圖自動提醒／可勾選先縮至安全尺寸）</span>
+          <span class="limit-v mono">免金鑰 1024px ｜ 企業 Key 2048px</span>
+          <span class="limit-s">超圖可勾選自動縮至上限；免金鑰限本官網（6次/分・40次/日）</span>
         </div>
         <div class="limit-item">
           <span class="limit-k">單檔大小與格式</span>
-          <span class="limit-v mono">≤ 10 MB · PNG/JPG/WebP</span>
+          <span class="limit-v mono">免金鑰 ≤ 5 MB ｜ Key ≤ 10 MB</span>
           <span class="limit-s">雲端統一回傳無損 RGB PNG，避免二次壓縮失真</span>
         </div>
         <div class="limit-item">
@@ -462,13 +470,13 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
           </div>
           <div class="sim-ctrl" style="justify-content:center;">
             <label style="display:flex;align-items:center;gap:6px;cursor:pointer;margin-top:16px;">
-              <input type="checkbox" id="live-auto-cap" checked> 超過 2048px 自動縮至上限
+              <input type="checkbox" id="live-auto-cap" checked> 超圖自動縮至上限
             </label>
           </div>
           <button class="btn-primary" id="btn-run-2d" type="button" onclick="callLive2DCompare()">▶ 雲端運算並 4 法同場對比</button>
         </div>
 
-        <div id="live-2d-status" class="api-status">已就緒 — 填入 X-API-Key 後按下「雲端運算並 4 法同場對比」，即可同時看見「直接分差取樣」「高斯」「Lanczos-3」與「台灣雲端 BreathFocus™ BSeq」的真實差異！</div>
+        <div id="live-2d-status" class="api-status">已就緒 — 免輸入金鑰！直接按「▶ 雲端運算並 4 法同場對比」即可呼叫台灣雲端並同步比較直接分差取樣、高斯、Lanczos-3 與 BreathFocus™！</div>
 
         <!-- 4-WAY API OUTPUT COMPARISON GRID -->
         <div class="cmp4-grid">
@@ -785,9 +793,8 @@ function paintFloatToCanvas(cv, obj) {
 }
 
 
-const MAX_API_DIM = 2048;
-const MAX_API_BYTES = 10 * 1024 * 1024;
 let SERVER_SUPPORTS_V2 = false;
+let SERVER_SUPPORTS_PUBLIC = false;
 let API_CURRENT_IMG = null;
 let API_CURRENT_BLOB = null;
 let API_CURRENT_NAME = 'sample_hubble.jpg';
@@ -795,6 +802,42 @@ let LIVE_1D_LAST = null, LIVE_KDE_LAST = null, LIVE_3D_LAST = null;
 
 function apiBase() { return document.getElementById('live-api-base').value.replace(/\/+$/, ''); }
 function apiKey() { return document.getElementById('live-api-key').value.trim(); }
+function currentMaxDim() { return apiKey() ? 2048 : 1024; }
+function currentMaxBytes() { return apiKey() ? (10 * 1024 * 1024) : (5 * 1024 * 1024); }
+
+function buildAuthHeaders(extra = {}) {
+  const key = apiKey();
+  if (key) return Object.assign({ 'X-API-Key': key }, extra);
+  return Object.assign({ 'X-BF-Web-Demo': '1' }, extra);
+}
+
+function toggleKeyDrawer() {
+  const d = document.getElementById('key-drawer');
+  d.style.display = (d.style.display === 'none') ? 'flex' : 'none';
+}
+
+function refreshAccessBanner() {
+  const el = document.getElementById('access-mode-banner');
+  if (apiKey()) {
+    el.style.color = '#1D4ED8';
+    el.textContent = '✓ 目前為【企業金鑰模式】（已自動記住於本機瀏覽器）— 完整解鎖 2048×2048 px / 10 MB ＆ 不限速存取';
+  } else {
+    el.style.color = 'var(--accent-emerald)';
+    el.textContent = '✓ 目前為【官網免金鑰試用模式】— 不用輸入任何 Key，直接點下方按鈕即可呼叫台灣雲端！限本官網存取（≤ 1024×1024 px · 6 次/分 · 40 次/日）';
+  }
+}
+
+function onKeyChanged() {
+  const k = apiKey();
+  try { if (k) localStorage.setItem('bf_saved_api_key', k); else localStorage.removeItem('bf_saved_api_key'); } catch (_) {}
+  refreshAccessBanner();
+}
+
+function clearSavedKey() {
+  document.getElementById('live-api-key').value = '';
+  try { localStorage.removeItem('bf_saved_api_key'); } catch (_) {}
+  refreshAccessBanner();
+}
 
 async function checkLiveHealth() {
   const txt = document.getElementById('api-health-txt');
@@ -804,8 +847,9 @@ async function checkLiveHealth() {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const j = await r.json();
     SERVER_SUPPORTS_V2 = Boolean(j.supports_v2);
+    SERVER_SUPPORTS_PUBLIC = Boolean(j.supports_public_demo);
     dot.className = 'live-dot';
-    const vTag = SERVER_SUPPORTS_V2 ? 'BSeq v2.0 + v1.0 已啟用' : 'BSeq v1.0 線上運行中';
+    const vTag = SERVER_SUPPORTS_V2 ? 'BSeq v2.0 + 免金鑰防刷已啟用' : 'BSeq v1.0 線上運行中';
     txt.textContent = `台灣雲端 API 正常 · ${j.active_backend || 'AVX-512'} · ${vTag} · 授權剩餘 ${j.license_days_remaining} 天`;
   } catch (e) {
     dot.className = 'live-dot warn';
@@ -834,7 +878,7 @@ async function loadApiPreset(url, name, btn) {
     API_CURRENT_IMG = img;
     const st = document.getElementById('live-2d-status');
     st.className = 'api-status';
-    st.textContent = `已載入無版權全彩測試圖：${name}（${img.naturalWidth}×${img.naturalHeight}，${(API_CURRENT_BLOB.size/1024).toFixed(0)} KB）— 貼上 X-API-Key 後按下「雲端運算並 4 法同場對比」！`;
+    st.textContent = `已載入無版權全彩測試圖：${name}（${img.naturalWidth}×${img.naturalHeight}，${(API_CURRENT_BLOB.size/1024).toFixed(0)} KB）— 免輸入金鑰，直接按「▶ 雲端運算並 4 法同場對比」即可實測！`;
   };
   img.src = URL.createObjectURL(API_CURRENT_BLOB);
 }
@@ -850,12 +894,12 @@ function onUploadApi2D(evt) {
     API_CURRENT_IMG = img;
     const st = document.getElementById('live-2d-status');
     const mb = (f.size / (1024 * 1024)).toFixed(2);
-    if (f.size > MAX_API_BYTES) {
+    if (f.size > currentMaxBytes()) {
       st.className = 'api-status err';
       st.textContent = `⚠ 檔案 ${mb} MB 超過線上測試上限 10 MB，請改用較小圖檔或申請離線 Win64 GUI 黑盒版。`;
-    } else if (img.naturalWidth > MAX_API_DIM || img.naturalHeight > MAX_API_DIM) {
+    } else if (img.naturalWidth > currentMaxDim() || img.naturalHeight > currentMaxDim()) {
       st.className = 'api-status';
-      st.textContent = `已選取 ${f.name}（${img.naturalWidth}×${img.naturalHeight}，${mb} MB）— 超過 ${MAX_API_DIM}px 上限，若保持勾選「自動縮至上限」系統會先於瀏覽器等比縮至 ${MAX_API_DIM}px 內再上傳雲端。`;
+      st.textContent = `已選取 ${f.name}（${img.naturalWidth}×${img.naturalHeight}，${mb} MB）— 超過 ${currentMaxDim()}px 上限，若保持勾選「自動縮至上限」系統會先於瀏覽器等比縮至 ${currentMaxDim()}px 內再上傳雲端。`;
     } else {
       st.className = 'api-status ok';
       st.textContent = `✓ 已選取 ${f.name}（${img.naturalWidth}×${img.naturalHeight}，${mb} MB，符合 2048×2048 / 10 MB 規格）— 請按「雲端運算並 4 法同場對比」！`;
@@ -867,10 +911,10 @@ function onUploadApi2D(evt) {
 async function prepareUploadCanvasAndBlob(imgEl, rawBlob, fac) {
   let w = imgEl.naturalWidth, h = imgEl.naturalHeight;
   const autoCap = document.getElementById('live-auto-cap').checked;
-  if ((w > MAX_API_DIM || h > MAX_API_DIM) && !autoCap) {
-    throw new Error(`圖片解析度 ${w}×${h} 超過線上上限 ${MAX_API_DIM}×${MAX_API_DIM} px，請勾選「超過 2048px 自動縮至上限」或改用離線 Win64 GUI 黑盒版。`);
+  if ((w > currentMaxDim() || h > currentMaxDim()) && !autoCap) {
+    throw new Error(`圖片解析度 ${w}×${h} 超過線上上限 ${currentMaxDim()}×${currentMaxDim()} px，請勾選「超圖自動縮至上限」或改用離線 Win64 GUI 黑盒版。`);
   }
-  const scale = Math.min(1.0, MAX_API_DIM / Math.max(w, h));
+  const scale = Math.min(1.0, currentMaxDim() / Math.max(w, h));
   w = Math.max(fac, Math.floor((w * scale) / fac) * fac);
   h = Math.max(fac, Math.floor((h * scale) / fac) * fac);
   const c = document.createElement('canvas');
@@ -883,7 +927,7 @@ async function prepareUploadCanvasAndBlob(imgEl, rawBlob, fac) {
     f[j] = id.data[i] / 255.0; f[j+1] = id.data[i+1] / 255.0; f[j+2] = id.data[i+2] / 255.0;
   }
   const blob = await new Promise(res => c.toBlob(res, 'image/png'));
-  if (blob.size > MAX_API_BYTES) {
+  if (blob.size > currentMaxBytes()) {
     const jBlob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.94));
     return { data: f, w, h, blob: jBlob };
   }
@@ -897,8 +941,6 @@ function bindCanvasDownload(cv, aEl) {
 
 async function callLive2DCompare() {
   const st = document.getElementById('live-2d-status');
-  const key = apiKey();
-  if (!key) { st.className = 'api-status err'; st.textContent = '請先貼上您的 X-API-Key（可點右上方免費申請，或寄信至 contact@breathfocus.net 當日核發）。'; return; }
   if (!API_CURRENT_IMG) { st.className = 'api-status err'; st.textContent = '請先選擇上方無版權測試圖或上傳本機圖片。'; return; }
 
   const levels = parseInt(document.getElementById('live-2d-levels').value, 10);
@@ -949,11 +991,11 @@ async function callLive2DCompare() {
       usedVer = engSel === 'v2_nyq' ? 'BSeq v2.0 (NYQUIST_W)' : 'BSeq v2.0 (SMOOTH_GAIN)';
     }
 
-    const r = await fetch(endpoint, { method: 'POST', headers: { 'X-API-Key': key }, body: fd });
+    const r = await fetch(endpoint, { method: 'POST', headers: buildAuthHeaders(), body: fd });
     if (!r.ok) {
       const errTxt = await r.text();
       st.className = 'api-status err';
-      st.textContent = `雲端回傳錯誤 (${r.status})：${errTxt}`;
+      st.textContent = (r.status === 401 && !apiKey() && !SERVER_SUPPORTS_PUBLIC) ? '雲端伺服器目前為 v1.1（需將 CONFIDENTIAL_BreathFocus_CloudAPI_v2.0_Deploy.zip 部署上 Cloud Run 即啟用免金鑰軌道；現在也可先點上方「🔑 選填：輸入企業 Key」貼入一次即永久記住）。' : `雲端回傳錯誤 (${r.status})：${errTxt}`;
       return;
     }
     const ms = r.headers.get('X-BreathFocus-Compute-Ms') || '—';
@@ -988,8 +1030,6 @@ async function callLive2DCompare() {
 
 async function callLive1D() {
   const st = document.getElementById('live-1d-status');
-  const key = apiKey();
-  if (!key) { st.className = 'api-status err'; st.textContent = '請先貼上試用 X-API-Key。'; return; }
   const factor = parseInt(document.getElementById('live-1d-factor').value, 10);
   const sens = parseFloat(document.getElementById('live-1d-sens').value);
   let samples = [];
@@ -1012,7 +1052,7 @@ async function callLive1D() {
   st.className = 'api-status'; st.textContent = `正在傳送 ${samples.length} 點至台灣雲端 /v1/stream/decimate...`;
   try {
     const r = await fetch(`${apiBase()}/v1/stream/decimate`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'X-API-Key': key },
+      method: 'POST', headers: buildAuthHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({ samples, factor, sensitivity: sens, noise_floor: 0.08 })
     });
     if (!r.ok) { st.className = 'api-status err'; st.textContent = `錯誤 (${r.status})：` + await r.text(); return; }
@@ -1043,8 +1083,6 @@ function downloadLive1D() {
 
 async function callLiveKDE() {
   const st = document.getElementById('live-kde-status');
-  const key = apiKey();
-  if (!key) { st.className = 'api-status err'; st.textContent = '請先貼上試用 X-API-Key。'; return; }
   const histogram = Array.from({ length: 256 }, (_, i) => {
     const x = i / 256;
     let v = 80 * Math.exp(-Math.pow((x - 0.35) / 0.09, 2)) + 50 * Math.exp(-Math.pow((x - 0.65) / 0.1, 2));
@@ -1054,7 +1092,7 @@ async function callLiveKDE() {
   st.className = 'api-status'; st.textContent = '正在呼叫台灣雲端 /v1/stream/kde...';
   try {
     const r = await fetch(`${apiBase()}/v1/stream/kde`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'X-API-Key': key },
+      method: 'POST', headers: buildAuthHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({ histogram, sensitivity: 0.9, noise_floor: 1.0 })
     });
     if (!r.ok) { st.className = 'api-status err'; st.textContent = `錯誤 (${r.status})：` + await r.text(); return; }
@@ -1072,14 +1110,12 @@ function downloadLiveKDE() {
 
 async function callLive3D() {
   const st = document.getElementById('live-3d-status');
-  const key = apiKey();
-  if (!key) { st.className = 'api-status err'; st.textContent = '請先貼上試用 X-API-Key。'; return; }
   const voxels = new Array(16 * 16 * 16).fill(0.1);
   voxels[(8 * 16 + 8) * 16 + 8] = 1.0;
   st.className = 'api-status'; st.textContent = '正在呼叫台灣雲端 /v1/volume/downscale2x...';
   try {
     const r = await fetch(`${apiBase()}/v1/volume/downscale2x`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'X-API-Key': key },
+      method: 'POST', headers: buildAuthHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({ shape: [16, 16, 16], voxels, sensitivity: 0.92 })
     });
     if (!r.ok) { st.className = 'api-status err'; st.textContent = `錯誤 (${r.status})：` + await r.text(); return; }
@@ -1138,6 +1174,11 @@ function copyCurrentCode(btn) {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+  try {
+    const saved = localStorage.getItem('bf_saved_api_key');
+    if (saved) document.getElementById('live-api-key').value = saved;
+  } catch (_) {}
+  refreshAccessBanner();
   checkLiveHealth();
   showCode('ps');
   loadApiPreset('assets/samples/sample_hubble.jpg', 'sample_hubble.jpg', document.querySelector('#api-sample-grid .sample-card'));
