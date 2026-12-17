@@ -2052,17 +2052,17 @@ const BENCH_DATA = {
     title: '289 顆 3D 凹面極座標同心圓（25° 掃描 6-bit / 2-bit 與分環省電對照）',
     bars: [
       { label: '3D 凹碗 25° 掃描 2-bit 旁瓣 — BSeq 馬卡龍 289', val: '-15.15 dB（同波束寬 2.66°）', pct: 92, cls: 'bf', note: '較同波束寬 3D 高斯密度同心圓（-14.05 dB）與向日葵（-13.32 dB）略佳' },
-      { label: '3D 凹碗 25° 掃描 6-bit 旁瓣 — BSeq 馬卡龍 289', val: '-15.62 dB', pct: 95, cls: 'bf', note: '從 6-bit 降至廉價 2-bit 僅退化 0.47 dB（平面 17×17 方陣則退化 6.35 dB 至 -7.09 dB）' },
+      { label: '3D 凹碗 25° 掃描 6-bit 旁瓣 — BSeq 馬卡龍 289', val: '-15.62 dB', pct: 95, cls: 'bf', note: '從 6-bit 降至 2-bit 直接量化僅退化 0.47 dB（平面方陣需加隨機相位偏移方可救回）' },
       { label: '全員公平開內圈 119 顆省電模式（25°, 2-bit）', val: '-11.51 dB', pct: 80, cls: 'bf', note: '對照同規則高斯同心圓（-8.73 dB）與高斯向日葵（-8.84 dB）' }
     ],
-    headers: ['3D 凹碗對照（N=289, D=1.8λ, 25°）', '波束寬', '6-bit 旁瓣', '2-bit 旁瓣（損耗）'],
+    headers: ['3D 凹碗對照（N=289, D=1.8λ, 25°）', '波束寬', '6-bit 旁瓣', '2-bit 直接量化旁瓣'],
     rows: [
-      ['傳統平面 17×17 方陣（0.5λ）', '6.52°', '-13.45 dB', '-7.09 dB（嚴重惡化）'],
+      ['傳統平面 17×17 方陣（0.5λ）', '6.52°', '-13.45 dB', '-7.09 dB（加隨機偏移可救回）'],
       ['3D 凹碗高斯密度同心圓（a=2.5）', '2.66°', '-14.41 dB', '-14.05 dB (-0.91 dB)'],
       ['3D 凹碗高斯向日葵', '3.16°', '-14.50 dB', '-13.32 dB (-0.85 dB)'],
       ['BreathFocus™ 3D 馬卡龍 BSeq', '2.66°', '-15.62 dB', '-15.15 dB (-0.81 dB)']
     ],
-    scope: '<strong>誠實邊界</strong>：以上為理想陣列因子模擬，尚未計入內圈 0.53λ 之實體互耦（S_ij）與凹面內壁反射；在 35° 大角掃描或 1-bit 模式下，高斯向日葵於部分指標優於純拋物面馬卡龍，且模擬退火等數值最佳化可針對特定角壓出更低旁瓣。本結構適合做為中短距高解析雷達／超音波之產學 HFSS 共研標的。'
+    scope: '<strong>誠實邊界</strong>：以上為理想陣列因子模擬，尚未計入內圈 0.53λ 之實體互耦（S_ij）與凹面內壁反射；獨立公平消融顯示，模擬退火最佳化與隨機高斯稀疏在 25°/35° 旁瓣表現略優或相當，加入製造公差與相位誤差（蒙地卡羅模擬）後與隨機高斯稀疏表現平手，且平面陣列加入隨機相位偏移亦可有效壓制 2-bit 量化瓣。本結構定位為解析式同心佈線之產學共研標的。'
   }
 };
 
@@ -2142,17 +2142,17 @@ const BENCH_DATA_EN = {
     title: '289-Element 3D Concave Polar Concentric Array (25° Scan: 6-bit / 2-bit & Radial Gating)',
     bars: [
       { label: '3D Bowl 25° Scan 2-bit PSL — BSeq Macaron 289', val: '-15.15 dB (2.66° BW)', pct: 92, cls: 'bf', note: 'Edges same-BW 3D Gaussian Concentric Rings (-14.05 dB) & Sunflower (-13.32 dB)' },
-      { label: '3D Bowl 25° Scan 6-bit PSL — BSeq Macaron 289', val: '-15.62 dB', pct: 95, cls: 'bf', note: 'Only 0.47 dB degradation dropping 6-bit → 2-bit (vs. 6.35 dB collapse on planar 17×17)' },
+      { label: '3D Bowl 25° Scan 6-bit PSL — BSeq Macaron 289', val: '-15.62 dB', pct: 95, cls: 'bf', note: 'Only 0.47 dB drop under direct 2-bit rounding (planar arrays recover via random phase offsets)' },
       { label: 'Fair Inner-119 Radial Power-Gating (25°, 2-bit)', val: '-11.51 dB', pct: 80, cls: 'bf', note: 'vs. Gaussian Concentric Rings (-8.73 dB) & Sunflower (-8.84 dB) under identical gating' }
     ],
-    headers: ['3D Bowl Comparison (N=289, D=1.8λ, 25°)', 'Beamwidth', '6-bit PSL', '2-bit PSL (Loss)'],
+    headers: ['3D Bowl Comparison (N=289, D=1.8λ, 25°)', 'Beamwidth', '6-bit PSL', '2-bit Direct Rounding'],
     rows: [
-      ['Planar 17×17 URA (0.5λ)', '6.52°', '-13.45 dB', '-7.09 dB (severe drop)'],
+      ['Planar 17×17 URA (0.5λ)', '6.52°', '-13.45 dB', '-7.09 dB (recovers w/ random offset)'],
       ['3D Bowl Gauss Concentric Rings (a=2.5)', '2.66°', '-14.41 dB', '-14.05 dB (-0.91 dB)'],
       ['3D Bowl Gauss Sunflower', '3.16°', '-14.50 dB', '-13.32 dB (-0.85 dB)'],
       ['BreathFocus™ 3D Macaron BSeq', '2.66°', '-15.62 dB', '-15.15 dB (-0.81 dB)']
     ],
-    scope: '<strong>Honest Scope</strong>: Ideal array-factor simulations prior to inner-ring (0.53λ) physical mutual coupling (S_ij) and concave inner-wall reflections. At 35° scan or 1-bit quantization, Gaussian sunflower leads on some metrics, and SA/GA numerical optimization can achieve lower target-specific PSL. Positioned as a strong analytic candidate for joint academic/industrial HFSS validation.'
+    scope: '<strong>Honest Scope</strong>: Ideal array-factor simulations prior to inner-ring (0.53λ) physical mutual coupling (S_ij) and inner-wall reflections. Independent fair-arena tests show SA-thinned and random Gaussian sparse arrays match or outperform at 25°/35° and tie under 10k-trial manufacturing tolerances, while planar arrays also suppress 2-bit quantization lobes using random phase offsets. Positioned as an analytic concentric-routing candidate for joint academic study.'
   }
 };
 
