@@ -680,7 +680,7 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
           <div class="sim-ctrl">
             <label>稀疏陣列遠場波束模式（僅顯示遠場 dB 場型，零天線座標外露）</label>
             <select id="drf-mode" onchange="runDemoRF()">
-              <option value="m17">1D 17 元件擴孔徑 26λ（對照同孔徑等距 0 dB 柵瓣）</option>
+              <option value="m17">1D 17 元件擴孔徑稀疏陣列（對照同孔徑等距 0 dB 柵瓣）</option>
               <option value="polar">2D 極座標同心圓 360°（對照 XY 方形陣十字星芒）</option>
               <option value="opa">1.55μm 矽光子雷射 OPA（1.52λ 間距掃描）</option>
             </select>
@@ -1319,7 +1319,7 @@ function runDemoRF() {
   }
   if (mode === 'm17') {
     document.getElementById('drf-bf-psl').textContent = '-6.75 dB';
-    document.getElementById('drf-bf-bw').textContent = '26λ 同孔徑・HPBW 2.44°/3.18°';
+    document.getElementById('drf-bf-bw').textContent = '同孔徑擴展・HPBW 2.44°/3.18°';
     document.getElementById('drf-base-psl').textContent = '0.00 dB';
     document.getElementById('drf-base-bw').textContent = '同孔徑等距稀疏 (HPBW 1.86°/2.41°)';
   } else if (mode === 'polar') {
@@ -1365,7 +1365,7 @@ const DEMO_I18N = {
     nav_home: '← 返回官方主頁', nav_demo: '互動離線示範', nav_api: '線上雲端 API 實測 ↗', nav_ip: '專利與授權',
     hero_over: 'INTERACTIVE OFFLINE VISUAL LAB · ZERO LOGIN · 100% BROWSER LOCAL',
     hero_h1: 'BreathFocus™ 互動離線示範實驗室（全彩無版權真實影像・四法同場對比）',
-    hero_lead: '直接點選下方 4 張 NASA Public Domain／CC0 全彩真實影像，或上傳您自己的彩色照片（100% 僅於本機瀏覽器運算，不上傳伺服器），立刻並排比較「直接分差取樣」「高斯濾波（0% 負旁瓣但模糊）」「Lanczos-3（假黑環）」與「BreathFocus™（0% 負旁瓣且鎖住微目標）」！如需實測台灣雲端 C++17 AVX-512 真實黑盒引擎（v1.0），請前往線上雲端 API 實測頁。',
+    hero_lead: '直接點選下方 4 張 NASA Public Domain／CC0 全彩真實影像，或上傳您自己的彩色照片（100% 僅於本機瀏覽器運算，不上傳伺服器），即時並排比較「直接分差取樣」「高斯濾波（0% 負旁瓣但模糊）」「Lanczos-3（負旁瓣假環）」與「BreathFocus™ 零振鈴縮放」！如需實測台灣雲端 C++17 AVX-512 線上預覽 API（v1.0.2）或洽詢最新 v2.5 原生黑盒 SDK，歡迎返回主頁或前往雲端頁。',
     tab_2d: '① 2D 全彩影像四法同場對比（含本機照片上傳）',
     tab_1d: '② 1D 監控時序 / 頻率漂移 EMI 波形對比',
     tab_3d: '③ 3D CoWoS / 仿體 64× 彩色熱圖切片',
@@ -1373,22 +1373,22 @@ const DEMO_I18N = {
     step1_over: 'STEP 1 · 選擇無版權全彩測試圖（NASA PUBLIC DOMAIN / CC0）或上傳本機圖片',
     s_hub: 'NASA 哈伯深空星場', s_ret: '視網膜眼底微血管', s_roc: 'NASA 火箭與鋼架塔', s_ast: 'NASA 太空人高對比細節',
     lbl_upload: '或上傳本機全彩照片（僅本機運算）', lbl_fac: '縮放倍率（像素縮減）',
-    lbl_mode: '輸出模式（12/14 已申請範圍）', opt_adapt: 'BSeq v1.0 自適應微目標鎖定（0% 負旁瓣）', opt_sci: '純線性通量守恆模式（天文測光／0% 負旁瓣）',
-    lbl_zoom: '顯示放大模式', lbl_split: '下方拉桿左側對照方法', btn_go_api: '改用台灣雲端真實 C++17 黑盒 API（v1.0）↗',
+    lbl_mode: '瀏覽器示範輸出模式', opt_adapt: 'BSeq 自適應顯著保留（0% 負旁瓣）', opt_sci: '純線性通量守恆模式（天文測光／0% 負旁瓣）',
+    lbl_zoom: '顯示放大模式', lbl_split: '下方拉桿左側對照方法', btn_go_api: '前往台灣雲端 C++17 預覽 API（v1.0.2）↗',
     c1_t: '1. 直接分差取樣', c1_b: '鋸齒 / 斷線', c2_t: '2. 高斯濾波縮放', c2_b: '0% 負旁瓣但模糊',
-    c3_t: '3. Lanczos-3', c3_b: '負旁瓣假環', c4_t: '4. BreathFocus™', c4_b: '0% 負旁瓣鎖細節',
+    c3_t: '3. Lanczos-3', c3_b: '負旁瓣假環', c4_t: '4. BreathFocus™', c4_b: '0% 負旁瓣顯著保留',
     lp_h3: '🔍 原圖 1:1 真實像素（絕不經瀏覽器縮放插值）× 四法同步局部檢視器',
-    lp_hint: '直接點擊或拖曳左側導覽圖上的綠色方框，拿 100% 原始未縮放像素同步對照四種演算法到底有沒有漏點、糊掉或炸黑環！',
+    lp_hint: '直接點擊或拖曳左側導覽圖上的綠色方框，拿 100% 原始未縮放像素同步對照四種演算法到底有沒有漏點、糊掉或出現假黑環！',
     lp_orig: '★ 原圖 1:1 真實像素',
-    sp_h3: '親眼檢視「與高斯同樣 0% 負旁瓣，但微目標不糊」的差別',
-    k1_l: 'BreathFocus 真實尖峰保留', k2_l: '純 EMI 區段 RMS 殘留降幅', k3_l: '免 FFT 滑動視窗分流'
+    sp_h3: '親眼檢視「0% 負旁瓣＋細節保留」與傳統方法之差異與取捨',
+    k1_l: 'BreathFocus 尖峰保留', k2_l: '純 EMI 區段 RMS 殘留降幅', k3_l: '免 FFT 滑動視窗分流'
   },
   en: {
     page_title: 'Interactive Offline Visual Lab | BreathFocus™ (Powered by BSeq)',
-    nav_home: '← Official Home', nav_demo: 'Offline Visual Lab', nav_api: 'Live Cloud API ↗', nav_ip: 'Patents & Licensing',
+    nav_home: '← Official Home', nav_demo: 'Offline Visual Lab', nav_api: 'Live Cloud API ↗', nav_ip: 'IP & Collaboration',
     hero_over: 'INTERACTIVE OFFLINE VISUAL LAB · ZERO LOGIN · 100% BROWSER LOCAL',
     hero_h1: 'BreathFocus™ Interactive Offline Visual Lab (Full-Color Public Domain · 4-Way Comparison)',
-    hero_lead: 'Click any of the 4 full-color NASA Public Domain / CC0 images below or upload your own photo (100% local in-browser compute, zero upload) to compare Direct Subsampling, Gaussian (0% ringing but blurred), Lanczos-3 (dark halos), and BreathFocus™ (0% negative lobes + micro-target lock). To test the real compiled C++17 AVX-512 engine (v1.0), open the Live Cloud API page.',
+    hero_lead: 'Click any of the 4 full-color NASA Public Domain / CC0 images below or upload your own photo (100% local in-browser compute, zero upload) to compare Direct Subsampling, Gaussian (0% ringing, blurred), Lanczos-3 (dark halos), and BreathFocus™ zero-ringing downscaling. To test our live Taiwan Cloud API preview (v1.0.2) or inquire about the compiled v2.5 black-box SDK, visit the main site or Cloud API page.',
     tab_2d: '① 2D Full-Color 4-Way Comparison (+ Local Photo Upload)',
     tab_1d: '② 1D Telemetry & Drifting EMI Waveform Comparison',
     tab_3d: '③ 3D CoWoS / Phantom 64× Color Heatmap Slices',
@@ -1396,15 +1396,15 @@ const DEMO_I18N = {
     step1_over: 'STEP 1 · PICK A FULL-COLOR PUBLIC DOMAIN SAMPLE OR UPLOAD YOUR OWN IMAGE',
     s_hub: 'NASA Hubble Deep Field', s_ret: 'Retinal Micro-Vessels', s_roc: 'NASA Rocket Truss Tower', s_ast: 'NASA Astronaut High-Contrast',
     lbl_upload: 'Or upload local photo (100% local)', lbl_fac: 'Downscale Factor (Area Cut)',
-    lbl_mode: 'Output Mode (Filed Dec. 2026 Scope)', opt_adapt: 'BSeq v1.0 Adaptive Micro-Target Lock (0% Ring)', opt_sci: 'Linear Flux-Conserving Mode (Photometry / 0% Ring)',
-    lbl_zoom: 'Display Scaling Mode', lbl_split: 'Split Slider Left Baseline', btn_go_api: 'Try Live Taiwan C++17 Black-Box API (v1.0) ↗',
+    lbl_mode: 'Browser Demo Output Mode', opt_adapt: 'BSeq Adaptive Saliency Mode (0% Ring)', opt_sci: 'Linear Flux-Conserving Mode (Photometry / 0% Ring)',
+    lbl_zoom: 'Display Scaling Mode', lbl_split: 'Split Slider Left Baseline', btn_go_api: 'Try Live Taiwan C++17 Preview API (v1.0.2) ↗',
     c1_t: '1. Direct Subsampling', c1_b: 'Aliasing / Drops', c2_t: '2. Gaussian Filter', c2_b: '0% Ring · Blurred',
-    c3_t: '3. Lanczos-3', c3_b: 'Negative Halos', c4_t: '4. BreathFocus™', c4_b: '0% Ring + Lock',
+    c3_t: '3. Lanczos-3', c3_b: 'Negative Halos', c4_t: '4. BreathFocus™', c4_b: '0% Ring + Saliency',
     lp_h3: '🔍 Untouched 1:1 Original Pixels (Zero Browser Interpolation) × 4-Method Synchronized Loupe',
     lp_hint: 'Click or drag the green box on the overview map to compare 100% untouched original pixels side by side against all 4 downscaling algorithms!',
     lp_orig: '★ Untouched 1:1 Original',
-    sp_h3: 'See Why 0% Negative Lobes Like Gaussian + Sharp Micro-Target Lock Matters',
-    k1_l: 'BreathFocus True Spike Retention', k2_l: 'Pure-EMI Segment RMS Reduction', k3_l: 'FFT-Free Sliding Window Gate'
+    sp_h3: 'Inspect Zero-Ringing Behavior & Trade-Offs Side by Side',
+    k1_l: 'BreathFocus Spike Retention', k2_l: 'Pure-EMI Segment RMS Reduction', k3_l: 'FFT-Free Sliding Window Gate'
   }
 };
 
