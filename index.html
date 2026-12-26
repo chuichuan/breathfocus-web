@@ -105,7 +105,7 @@ header.site-nav {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: nowrap;
 }
 
@@ -1107,10 +1107,24 @@ footer.site-footer {
 .deck-kicker { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-cobalt); }
 .deck-card h3 { font-size: 1.22rem; font-weight: 800; letter-spacing: -0.02em; }
 .deck-meta { font-size: 0.88rem; color: var(--ink-secondary); }
-.deck-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.deck-actions { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-top: auto; }
+.deck-actions .btn-primary, .deck-actions .btn-secondary { justify-content: center; width: 100%; }
 .deck-note { margin-top: 22px; font-size: 0.90rem; color: var(--ink-secondary); }
 .deck-note a { color: var(--accent-cobalt); font-weight: 700; text-decoration: none; }
+@media (max-width: 1500px) {
+  .brand-sub { display: none; }
+  .nav-contact-pill { display: none; }
+}
+@media (max-width: 1180px) {
+  .nav-links { gap: 10px; }
+  .nav-links a { font-size: 0.78rem; }
+}
 @media (max-width: 960px) { .deck-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .brand-sub { display: none; }
+  .nav-inner { gap: 10px; }
+  .lang-btn { padding: 5px 8px; font-size: 0.72rem; }
+}
 
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2545'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2338BDF8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%2334D399'/%3E%3C/svg%3E">
