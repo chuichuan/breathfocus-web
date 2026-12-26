@@ -7,7 +7,7 @@
 <meta name="description" content="BreathFocus™ v2.5 (Powered by BSeq): A compiled zero-dependency C++17 black-box engine offering zero-ringing arbitrary-scale 2D/1D/3D processing with multi-mode outputs (Visual / Detection / Scientific / Crisp). Core algorithms, sequences, and formulas remain strictly trade-secret; backed by 4 filed Taiwan patent applications (TW 115152410, 115152414, 115152421, 115152424) and open for collaboration, NRE integration, and licensing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg-page: #F7F6F2;
@@ -36,7 +36,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
-  font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans TC', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg-page);
   color: var(--ink-primary);
   line-height: 1.65;
@@ -1098,6 +1098,20 @@ footer.site-footer {
 .footer-contact-pill:hover { background: rgba(16,185,129,0.24); color: #FFFFFF; }
 @media (max-width: 860px) { .launchpad-grid { grid-template-columns: 1fr; } .nav-contact-pill { flex-shrink: 0;  display: none; } }
 
+.deck-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.deck-card {
+  background: var(--bg-surface); border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg); padding: 28px 26px; box-shadow: var(--shadow-md);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.deck-kicker { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-cobalt); }
+.deck-card h3 { font-size: 1.22rem; font-weight: 800; letter-spacing: -0.02em; }
+.deck-meta { font-size: 0.88rem; color: var(--ink-secondary); }
+.deck-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.deck-note { margin-top: 22px; font-size: 0.90rem; color: var(--ink-secondary); }
+.deck-note a { color: var(--accent-cobalt); font-weight: 700; text-decoration: none; }
+@media (max-width: 960px) { .deck-grid { grid-template-columns: 1fr; } }
+
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2545'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2338BDF8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%2334D399'/%3E%3C/svg%3E">
 <meta name="keywords" content="BreathFocus, BSeq v2.5, Zero-Ringing Downsampling, Arbitrary Integer Scale, Multi-Scale Pyramid, Black-Box C++17 SDK, Cloud API, AOI, Edge Vision, 1D Telemetry, 3D Volumetric">
@@ -1139,6 +1153,7 @@ footer.site-footer {
       <a href="#benchmarks" data-i18n="nav_bench">實測與邊界</a>
       <a href="demo.html" target="_blank" rel="noopener" data-i18n="nav_demo">離線示範 ↗</a>
       <a href="api.html" target="_blank" rel="noopener" data-i18n="nav_api">網路 API 測試 ↗</a>
+      <a href="downloads.html" data-i18n="nav_dl">簡報下載</a>
       <a href="#patents" data-i18n="nav_ip">專利與合作</a>
     </nav>
     <div class="nav-actions">
@@ -1162,6 +1177,7 @@ footer.site-footer {
         <a href="#engines" class="btn-primary" id="cta-explore" data-i18n="cta_explore">看 v2.5 強項與五大模組</a>
         <a href="demo.html" target="_blank" rel="noopener" class="btn-secondary" data-i18n="cta_demo">開啟全彩離線示範 ↗</a>
         <a href="api.html" target="_blank" rel="noopener" class="btn-secondary" id="cta_api" data-i18n="cta_api">開啟台灣雲端網路 API 測試 ↗</a>
+        <a href="downloads.html" class="btn-secondary" data-i18n="cta_dl">下載中英日 B2B 簡報 PDF</a>
       </div>
 
       <div class="hero-metrics">
@@ -1392,6 +1408,47 @@ footer.site-footer {
     </div>
   </section>
 
+  <!-- B2B SALES DECK DOWNLOADS -->
+  <section class="band" id="downloads">
+    <div class="container">
+      <div class="section-head">
+        <div class="overline mono" data-i18n="dl_over">B2B SALES DECK · 24 SLIDES · PDF DOWNLOAD</div>
+        <h2 data-i18n="dl_h2">下載 BreathFocus™ v2.5 中英日 B2B 產品簡報</h2>
+        <p data-i18n="dl_p">24 頁非機密產品簡報，提供繁體中文、English、日本語三種 PDF。內容涵蓋黑盒能力、五大應用模組、公開測試入口與合作方式，方便轉寄給內部評估與採購窗口。</p>
+      </div>
+      <div class="deck-grid">
+        <article class="deck-card">
+          <div class="deck-kicker mono">ZH-TW · 24 SLIDES</div>
+          <h3>繁體中文 PDF</h3>
+          <p class="deck-meta" data-i18n="dl_zh_meta">BreathFocus™ v2.5 B2B 產品簡報 · 約 4.0 MB</p>
+          <div class="deck-actions">
+            <a class="btn-primary" href="downloads/BreathFocus_Sales_Deck_zh-TW.pdf" download="BreathFocus_Sales_Deck_zh-TW.pdf">下載繁體中文 PDF</a>
+            <a class="btn-secondary" href="downloads/BreathFocus_Sales_Deck_zh-TW.pdf" target="_blank" rel="noopener" data-i18n="dl_open">開啟 PDF ↗</a>
+          </div>
+        </article>
+        <article class="deck-card">
+          <div class="deck-kicker mono">EN · 24 SLIDES</div>
+          <h3>English PDF</h3>
+          <p class="deck-meta" data-i18n="dl_en_meta">BreathFocus™ v2.5 B2B 產品簡報 · 約 3.0 MB</p>
+          <div class="deck-actions">
+            <a class="btn-primary" href="downloads/BreathFocus_Sales_Deck_EN.pdf" download="BreathFocus_Sales_Deck_EN.pdf">Download English PDF</a>
+            <a class="btn-secondary" href="downloads/BreathFocus_Sales_Deck_EN.pdf" target="_blank" rel="noopener" data-i18n="dl_open">開啟 PDF ↗</a>
+          </div>
+        </article>
+        <article class="deck-card">
+          <div class="deck-kicker mono">JA · 24 SLIDES</div>
+          <h3>日本語 PDF</h3>
+          <p class="deck-meta" data-i18n="dl_ja_meta">BreathFocus™ v2.5 B2B 產品簡報 · 約 3.9 MB</p>
+          <div class="deck-actions">
+            <a class="btn-primary" href="downloads/BreathFocus_Sales_Deck_JA.pdf" download="BreathFocus_Sales_Deck_JA.pdf">日本語 PDF をダウンロード</a>
+            <a class="btn-secondary" href="downloads/BreathFocus_Sales_Deck_JA.pdf" target="_blank" rel="noopener" data-i18n="dl_open">開啟 PDF ↗</a>
+          </div>
+        </article>
+      </div>
+      <p class="deck-note"><span data-i18n="dl_note">簡報僅提供對外產品說明，不含核心數列、數學公式或未公開報價。</span> <a href="downloads.html" data-i18n="dl_page">前往完整下載頁 →</a></p>
+    </div>
+  </section>
+
   <!-- PATENT PORTFOLIO & ENGAGEMENT -->
   <section class="band" id="patents">
     <div class="container">
@@ -1430,6 +1487,7 @@ footer.site-footer {
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
         <a class="footer-contact-pill mono" href="mailto:contact@breathfocus.net">✉ contact@breathfocus.net</a>
+        <a href="downloads.html" data-i18n="nav_dl" style="color:#93C5FD;font-weight:700;text-decoration:none;font-size:0.82rem;">簡報下載</a>
         <div class="mono" style="font-size:0.76rem;color:#9CA3AF;">TW PATENT PENDING (115152410 / 115152414 / 115152421 / 115152424) · V4.1 (v2.5 BLACK-BOX · TRADE SECRET)</div>
       </div>
     </div>
@@ -1465,9 +1523,20 @@ const UI_TEXT = {
     nav_bench: '實測與邊界',
     nav_demo: '離線示範 ↗',
     nav_api: '網路 API 測試 ↗',
+    nav_dl: '簡報下載',
     hero_h1: 'BreathFocus™ v2.5 原生黑盒多尺度引擎：任意整數倍率、嚴格零假黑環、多模式跨平台 C++17 SDK',
     cta_demo: '開啟全彩離線示範 ↗',
     cta_api: '開啟台灣雲端網路 API 測試 ↗',
+    cta_dl: '下載中英日 B2B 簡報 PDF',
+    dl_over: 'B2B SALES DECK · 24 SLIDES · PDF DOWNLOAD',
+    dl_h2: '下載 BreathFocus™ v2.5 中英日 B2B 產品簡報',
+    dl_p: '24 頁非機密產品簡報，提供繁體中文、English、日本語三種 PDF。內容涵蓋黑盒能力、五大應用模組、公開測試入口與合作方式，方便轉寄給內部評估與採購窗口。',
+    dl_zh_meta: 'BreathFocus™ v2.5 B2B 產品簡報 · 約 4.0 MB',
+    dl_en_meta: 'BreathFocus™ v2.5 B2B 產品簡報 · 約 3.0 MB',
+    dl_ja_meta: 'BreathFocus™ v2.5 B2B 產品簡報 · 約 3.9 MB',
+    dl_open: '開啟 PDF ↗',
+    dl_note: '簡報僅提供對外產品說明，不含核心數列、數學公式或未公開報價。',
+    dl_page: '前往完整下載頁 →',
     bm_h2: 'v2.5 黑盒實測成績與誠實邊界看板',
     bm_p: '所有外部數據皆經獨立腳本重算與公平擂台審計；我們只呈現可驗證的外部輸出成果（不揭露任何內部演算法），同時把與免費強對手（高斯／二項式＋顯著、StackBlur、MaxPool、CIC、OpenCV Lanczos4、數值最佳化）相比打平或讓步的地方完整攤開。',
     bmt_2d: 'v2.5 主力 · 2D 任意倍率與多模式',
@@ -1545,9 +1614,20 @@ const UI_TEXT = {
     nav_bench: 'Benchmarks',
     nav_demo: 'Offline Lab ↗',
     nav_api: 'Cloud API ↗',
+    nav_dl: 'Sales Deck',
     hero_h1: 'BreathFocus™ v2.5 Native Black-Box Multi-Scale Engine: Arbitrary Scales, Zero Halos, Zero-Dep C++17 SDK',
     cta_demo: 'Open Full-Color Offline Lab ↗',
     cta_api: 'Open Taiwan Cloud API Test ↗',
+    cta_dl: 'Download ZH / EN / JA Sales Deck PDF',
+    dl_over: 'B2B SALES DECK · 24 SLIDES · PDF DOWNLOAD',
+    dl_h2: 'Download the BreathFocus™ v2.5 B2B Sales Deck',
+    dl_p: 'A 24-slide non-confidential product presentation is available in Traditional Chinese, English, and Japanese PDF. It covers black-box capabilities, five application domains, public test entry points, and collaboration options for internal evaluation.',
+    dl_zh_meta: 'BreathFocus™ v2.5 B2B product deck · about 4.0 MB',
+    dl_en_meta: 'BreathFocus™ v2.5 B2B product deck · about 3.0 MB',
+    dl_ja_meta: 'BreathFocus™ v2.5 B2B product deck · about 3.9 MB',
+    dl_open: 'Open PDF ↗',
+    dl_note: 'These decks are public product overviews only. They do not include core sequences, mathematical formulas, or unpublished pricing.',
+    dl_page: 'Open the full download page →',
     bm_h2: 'BreathFocus™ v2.5 External Benchmarks & Honest Scope Boundaries',
     bm_p: 'Every external result has been audited against strong free baselines (Gaussian/Binomial + saliency, StackBlur, MaxPool, CIC, OpenCV Lanczos4, SA optimization). We publish measurable outputs only (zero internal algorithm disclosure) alongside candid trade-offs.',
     bmt_2d: 'v2.5 Flagship · 2D Arbitrary Scale',

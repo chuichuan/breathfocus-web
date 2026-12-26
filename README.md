@@ -8,7 +8,13 @@ Official non-confidential product showcase website for **BreathFocus™** (Power
 - **BSeq-Stream** — 1D Submarine Seismic EEW, Cloud TSDB, Heavy Power & Propulsion Monitoring, Quant/Audit, Clinical ECG, Wideband RF Spectrum & Non-Negative KDE *(Patent Family C · TW App. No. 115152421 · 14 Claims)*
 - **BSeq-Vol** — 3D Medical CT/MRI/Confocal, Semiconductor CoWoS, 3D Industrial CT NDT & 2D+T Anti-Flicker Video *(Patent Family D · TW App. No. 115152424 · 14 Claims)*
 
-**Live Website:** https://chuichuan.github.io/breathfocus-web/
+**Live Website:** https://breathfocus.net/
+
+**B2B sales deck PDFs (24 slides):**
+- Traditional Chinese: https://breathfocus.net/downloads/BreathFocus_Sales_Deck_zh-TW.pdf
+- English: https://breathfocus.net/downloads/BreathFocus_Sales_Deck_EN.pdf
+- Japanese: https://breathfocus.net/downloads/BreathFocus_Sales_Deck_JA.pdf
+- Download page: https://breathfocus.net/downloads.html
 
 ---
 
