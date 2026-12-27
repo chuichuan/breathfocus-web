@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>台灣雲端 API 實測與四法對比平台 | BreathFocus™ (Powered by BSeq)</title>
-<meta name="description" content="BreathFocus™ 台灣 Google Cloud Run 黑盒雲端 API 實機測試平台：支援 2048×2048 內全彩圖片上傳、直接分差取樣／高斯／Lanczos-3／BreathFocus BSeq v1.0 (C++17 AVX-512) 同場對比與 PNG 下載。">
+<meta name="description" content="BreathFocus™ 台灣 Google Cloud Run 黑盒雲端 API v2.5 實機測試平台：支援任意整數 2×–64×、四大零假環輸出模式（visual / crisp / detection / scientific）、直接分差取樣／高斯／Lanczos-3／BreathFocus v2.5 (C++17 AVX-512) 同場對比與 PNG 下載。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -416,10 +416,10 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
 
 <section class="page-hero">
   <div class="container">
-    <div class="overline mono" data-i18n="hero_over">LIVE CLOUD REST API · GOOGLE CLOUD RUN (ASIA-EAST1 TAIWAN) · LIVE PREVIEW v1.0.x (C++17 AVX-512)</div>
-    <h1 data-i18n="hero_h1">BreathFocus™ 台灣雲端 API 實機上傳工作台（四法同場對比・C++17 原生黑盒）</h1>
+    <div class="overline mono" data-i18n="hero_over">LIVE CLOUD REST API · GOOGLE CLOUD RUN (ASIA-EAST1 TAIWAN) · BREATHFOCUS™ v2.5.0 (C++17 AVX-512)</div>
+    <h1 data-i18n="hero_h1">BreathFocus™ v2.5 台灣雲端 API 實機上傳工作台（四法同場對比・C++17 原生黑盒）</h1>
     <p class="lead" data-i18n="hero_lead">
-      直接連線至部署於 Google Cloud Run 台灣機房（asia-east1 · 原生 C++17 AVX-512）的公開雲端預覽黑盒引擎（線上目前運行 v1.0.2 / SDK v1.2.0）！上傳圖片或點選無版權樣本，單次點擊即同場比對「直接分差取樣」「高斯濾波（0% 負旁瓣但模糊）」「Lanczos-3（負旁瓣假環）」與「台灣雲端 BreathFocus™ BSeq」四張無損輸出。最新 BreathFocus™ v2.5 編譯黑盒原生 SDK（多輸出模式、任意整數倍率 2×～64×、高速多尺度與 1D 高吞吐分析；核心演算法與數列公式皆採營業秘密保護、不對外公開）歡迎合作夥伴直接來信索取評估！
+      直接連線至部署於 Google Cloud Run 台灣機房（asia-east1 · 原生 C++17 AVX-512）的最新 BreathFocus™ v2.5.0 黑盒引擎！免金鑰即可實測 2×～64× 任意整數倍率與 visual（預設自然）／crisp（清晰零假環）／detection（微目標 AOI）三種零負旁瓣模式，單次點擊即同場比對「直接分差取樣」「高斯濾波」「Lanczos-3」與「BreathFocus™ v2.5」四張無損輸出（科學線性測光限免費 Key 以防止脈衝反推）。離線編譯黑盒原生 SDK（Linux / Win64 / ARM64，核心數列與公式採營業秘密保護）歡迎合作夥伴直接來信索取評估！
     </p>
   </div>
 </section>
@@ -1641,65 +1641,65 @@ let PAGE_LANG = (() => {
 
 const API_I18N = {
   zh: {
-    page_title: '台灣雲端網路 API 實測與四法對比平台 | BreathFocus™ v2.5',
+    page_title: '台灣雲端網路 API v2.5 實測與四法對比平台 | BreathFocus™',
     nav_home: '← 返回官方主頁', nav_demo: '互動離線示範 ↗', nav_api: '線上網路 API 測試', nav_dl: '簡報下載', nav_ip: '專利與合作',
-    hero_over: 'LIVE CLOUD REST API · GOOGLE CLOUD RUN (ASIA-EAST1 TAIWAN) · LIVE PREVIEW v1.0.x (C++17 AVX-512)',
-    hero_h1: 'BreathFocus™ 台灣雲端 API 實機上傳工作台（四法同場對比・C++17 原生黑盒）',
-    hero_lead: '直接連線至部署於 Google Cloud Run 台灣機房（asia-east1 · 原生 C++17 AVX-512）的公開雲端預覽黑盒引擎（線上目前運行 v1.0.2 / SDK v1.2.0）！上傳圖片或點選無版權樣本，單次點擊即同場比對「直接分差取樣」「高斯濾波（0% 負旁瓣但模糊）」「Lanczos-3（負旁瓣假環）」與「台灣雲端 BreathFocus™ BSeq」四張無損輸出。最新 BreathFocus™ v2.5 編譯黑盒原生 SDK（多輸出模式、任意整數倍率 2×～64×、高速多尺度與 1D 高吞吐分析；核心演算法與數列公式皆採營業秘密保護、不對外公開）歡迎合作夥伴直接來信索取評估！',
+    hero_over: 'LIVE CLOUD REST API · GOOGLE CLOUD RUN (ASIA-EAST1 TAIWAN) · BREATHFOCUS™ v2.5.0 (C++17 AVX-512)',
+    hero_h1: 'BreathFocus™ v2.5 台灣雲端 API 實機上傳工作台（四法同場對比・C++17 原生黑盒）',
+    hero_lead: '直接連線至部署於 Google Cloud Run 台灣機房（asia-east1 · 原生 C++17 AVX-512）的最新 BreathFocus™ v2.5.0 黑盒引擎！免金鑰即可實測 2×～64× 任意整數倍率與 visual（預設自然）／crisp（清晰零假環）／detection（微目標 AOI）三種零負旁瓣模式，單次點擊即同場比對「直接分差取樣」「高斯濾波」「Lanczos-3」與「BreathFocus™ v2.5」四張無損輸出（科學線性測光限免費 Key 以防止脈衝反推）。離線編譯黑盒原生 SDK（Linux / Win64 / ARM64，核心數列與公式採營業秘密保護）歡迎合作夥伴直接來信索取評估！',
     lnk_docs: '開啟官方 Swagger 互動文件 ↗',
     btn_req_key: '✉ 洽談 v2.5 合作 / 申請免費 API Key',
-    btn_key_drawer: '🔑 選填：輸入企業 Key（解鎖 2048px ＆ 較高配額）',
-    lim1_k: '圖片解析度上限', lim2_k: '單檔大小與格式', lim3_k: '支援縮放倍率', lim4_k: '最新 v2.5 原生黑盒 SDK',
-    lim_fac_s: '雲端預覽版（v1.0.2）提供 2ⁿ 縮放；任意整數倍率 2×～64× 請洽最新 v2.5 黑盒 SDK',
+    btn_key_drawer: '🔑 選填：輸入企業 Key（解鎖 2048px・科學線性模式 ＆ 較高配額）',
+    lim1_k: '圖片解析度上限', lim2_k: '單檔大小與格式', lim3_k: '支援縮放倍率', lim4_k: '離線 v2.5 原生黑盒 SDK',
+    lim_fac_s: '雲端已升級至 v2.5 原生 C++17：免金鑰支援 visual / crisp / detection；科學線性測光需申請免費 Key',
     tab_2d: '① 2D 圖片雲端實測 ＋ 4 種壓縮方式同場對比', tab_1d: '② 1D 波形 / CSV 雲端壓縮實測',
     tab_kde: '③ 1D 非負 KDE 機率密度驗證', tab_3d: '④ 3D 體積 2× 縮減實測',
     quick_over: '快速測試：點選全彩無版權測試圖，或下方上傳您自己的圖片',
-    lbl_up: '或上傳本機圖片（免金鑰 1024px / Key 2048px）', lbl_fac: '縮放倍率（2ⁿ 多尺度金字塔）',
-    lbl_eng: '雲端預覽引擎', opt_v1: '⚡ BSeq v1.0.2 · C++17 AVX-512 原生引擎（線上預覽）',
-    lbl_mode: '極性 / 科學測光 (mode)', btn_run_2d: '▶ 雲端運算並 4 法同場對比',
+    lbl_up: '或上傳本機圖片（免金鑰 1024px / Key 2048px）', lbl_fac: '縮放倍率（v2.5 任意整數 2×～64×）',
+    lbl_eng: '雲端黑盒引擎', opt_v1: '⚡ BreathFocus™ v2.5 · 原生 C++17 黑盒引擎（線上即時）',
+    lbl_mode: '目標極性 (polarity)', btn_run_2d: '▶ 雲端運算並 4 法同場對比',
     c1_t: '1. 直接分差取樣', c1_b: '鋸齒混疊', c2_t: '2. 高斯濾波縮放', c2_b: '0% 負旁瓣但模糊',
     c3_t: '3. Lanczos-3', c3_b: '負旁瓣假環',
     lp_h3: '🔍 原圖 1:1 真實像素（絕不經瀏覽器縮放插值）× 四法同步局部檢視器',
     lp_hint: '直接點擊或拖曳左側導覽圖上的綠色方框，拿 100% 原始未縮放像素同步對照四種演算法到底有沒有漏點、糊掉或出現假黑環！',
-    ep_h3: '雲端 API 端點總表（線上預覽引擎：BSeq v1.0.2 / C++17 AVX-512）',
+    ep_h3: '雲端 API 端點總表（線上運行引擎：BreathFocus™ v2.5.0 / 原生 C++17 AVX-512）',
     ep_th1: '方法 ＆ 路徑', ep_th2: '功能說明', ep_th3: '規格上限 / 回傳',
     ep_r1: '查詢伺服器狀態、CPU 指令集與授權狀態（免金鑰）',
-    ep_r2: '2D 影像 0% 負旁瓣多尺度縮放（C++17 AVX-512）',
+    ep_r2: '2D 影像 0% 負旁瓣縮放（相容舊端點，底層已升級 v2.5 原生引擎）',
     ep_r3: '1D 時序壓縮（保尖峰、濾週期 EMI）',
     ep_r4: '1D 非負機率密度估計（嚴格 ≥ 0）',
     ep_r5: '3D 體積 8× 縮減（連呼兩次即 64×）',
-    ep_mnda: '※ 本頁雲端預覽伺服器目前運行 v1.0.2（SDK v1.2.0）供即時公開測試；最新 BreathFocus™ v2.5 編譯黑盒原生 C++17 SDK（支援 2×～64× 任意倍率與多模式輸出；核心演算法與數列公式採營業秘密保護、不對外公開）歡迎有興趣的團隊來信索取測試。',
+    ep_mnda: '※ 本頁雲端伺服器已直接運行 BreathFocus™ v2.5.0 原生 C++17 黑盒引擎（回應與標頭絕不外洩內部參數；科學線性模式需申請免費 Key 以防止脈衝反推）。核心數列與公式採營業秘密保護。',
     code_h3: '一鍵複製呼叫範例（4 種語言）', btn_copy: '複製程式碼'
   },
   en: {
-    page_title: 'Taiwan Cloud Network API & 4-Way Comparator | BreathFocus™ v2.5',
+    page_title: 'Taiwan Cloud Network API v2.5 & 4-Way Comparator | BreathFocus™',
     nav_home: '← Official Home', nav_demo: 'Offline Visual Lab ↗', nav_api: 'Cloud Network API', nav_dl: 'Sales Deck', nav_ip: 'IP & Collaboration',
-    hero_over: 'LIVE CLOUD REST API · GOOGLE CLOUD RUN (ASIA-EAST1 TAIWAN) · LIVE PREVIEW v1.0.x (C++17 AVX-512)',
-    hero_h1: 'BreathFocus™ Taiwan Cloud API Workbench (4-Way Live Compare · Native C++17 Black-Box)',
-    hero_lead: 'Connected directly to our live C++17 AVX-512 preview black-box server on Google Cloud Run Taiwan (asia-east1, currently running v1.0.2 / SDK v1.2.0). Upload your own image or pick a royalty-free sample to compare Direct Subsampling, Gaussian (0% ringing, blurred), Lanczos-3 (dark halos), and BreathFocus™ BSeq side by side. Our latest BreathFocus™ v2.5 compiled black-box C++17 SDK (4 output modes, arbitrary 2×–64× scaling, 2.16× multi-scale speedup, 60+ MS/s 1D streaming; core sequences and formulas remain strictly trade-secret) is available for partner evaluation—just reach out.',
+    hero_over: 'LIVE CLOUD REST API · GOOGLE CLOUD RUN (ASIA-EAST1 TAIWAN) · BREATHFOCUS™ v2.5.0 (C++17 AVX-512)',
+    hero_h1: 'BreathFocus™ v2.5 Taiwan Cloud API Workbench (4-Way Live Compare · Native C++17 Black-Box)',
+    hero_lead: 'Connected directly to our live BreathFocus™ v2.5.0 native C++17 AVX-512 black-box engine on Google Cloud Run Taiwan (asia-east1). Test arbitrary 2×–64× scaling and visual (default), crisp, and detection zero-halo modes keyless right in your browser (scientific linear mode requires a free evaluation Key to guard against impulse probing). Offline compiled v2.5 black-box SDKs (Linux x64 / Win64 / ARM64; core sequences and formulas remain trade-secret) are available on request.',
     lnk_docs: 'Open Swagger Interactive Docs ↗',
     btn_req_key: '✉ Request v2.5 Black-Box SDK / API Key',
-    btn_key_drawer: '🔑 Optional: Enter Enterprise Key (Unlock 2048px & Higher Quota)',
-    lim1_k: 'Max Resolution', lim2_k: 'Max File Size & Output', lim3_k: 'Supported Scale Factors', lim4_k: 'Latest v2.5 Black-Box SDK',
-    lim_fac_s: 'Live preview (v1.0.2) supports 2ⁿ scaling; for arbitrary 2×–64× & 4 output modes, request the compiled v2.5 black-box SDK',
+    btn_key_drawer: '🔑 Optional: Enter Evaluation Key (Unlock 2048px, Scientific Mode & Higher Quota)',
+    lim1_k: 'Max Resolution', lim2_k: 'Max File Size & Output', lim3_k: 'Supported Scale Factors', lim4_k: 'Offline v2.5 Black-Box SDK',
+    lim_fac_s: 'Live v2.5 native C++17 engine: keyless supports visual / crisp / detection; scientific linear mode requires free X-API-Key',
     tab_2d: '① 2D Cloud Image API + 4-Way Live Comparison', tab_1d: '② 1D Waveform / CSV Cloud Decimation',
     tab_kde: '③ 1D Non-Negative KDE Verification', tab_3d: '④ 3D Volume 2× Reduction Test',
     quick_over: 'QUICK TEST: PICK A FULL-COLOR PUBLIC DOMAIN SAMPLE OR UPLOAD YOUR OWN IMAGE BELOW',
-    lbl_up: 'Or Upload Image (Keyless 1024px / Key 2048px)', lbl_fac: 'Downscale Factor (2ⁿ Pyramid)',
-    lbl_eng: 'Live Preview Engine', opt_v1: '⚡ BSeq v1.0.2 · Native C++17 AVX-512 (Live Preview)',
-    lbl_mode: 'Polarity / Photometry (mode)', btn_run_2d: '▶ Run Cloud API & 4-Way Compare',
+    lbl_up: 'Or Upload Image (Keyless 1024px / Key 2048px)', lbl_fac: 'Downscale Factor (Arbitrary 2×–64×)',
+    lbl_eng: 'Live Black-Box Engine', opt_v1: '⚡ BreathFocus™ v2.5 · Native C++17 Black-Box Engine (Live)',
+    lbl_mode: 'Target Polarity', btn_run_2d: '▶ Run Cloud API & 4-Way Compare',
     c1_t: '1. Direct Subsampling', c1_b: 'Aliasing / Drops', c2_t: '2. Gaussian Filter', c2_b: '0% Ring · Blurred',
     c3_t: '3. Lanczos-3', c3_b: 'Negative Halos',
     lp_h3: '🔍 Untouched 1:1 Original Pixels (Zero Browser Interpolation) × 4-Method Synchronized Loupe',
     lp_hint: 'Click or drag the green box on the overview map to compare 100% untouched original pixels side by side against all 4 methods!',
-    ep_h3: 'Cloud REST API Reference (Live Preview: BSeq v1.0.2 / C++17 AVX-512)',
+    ep_h3: 'Cloud REST API Reference (Live Engine: BreathFocus™ v2.5.0 / Native C++17 AVX-512)',
     ep_th1: 'Method & Path', ep_th2: 'Description', ep_th3: 'Limits / Output',
     ep_r1: 'Check server health, CPU SIMD backend & license status (no key)',
-    ep_r2: '2D zero-ringing multi-scale downscale (C++17 AVX-512)',
+    ep_r2: '2D zero-ringing downscale (backward-compatible route, powered by v2.5)',
     ep_r3: '1D time-series decimation (spike lock + periodic EMI suppression)',
     ep_r4: '1D strictly non-negative KDE (min_density ≥ 0)',
     ep_r5: '3D volumetric 8× reduction (call twice for 64×)',
-    ep_mnda: '※ This live preview server runs v1.0.2 (SDK v1.2.0) for instant keyless web testing. Our latest BreathFocus™ v2.5 compiled black-box C++17 SDK (arbitrary 2×–64× scaling & 4 zero-halo modes; core sequences and formulas remain strictly trade-secret) is available for partner evaluation via email.',
+    ep_mnda: '※ Live server runs compiled BreathFocus™ v2.5.0 Native C++17 black-box runtime (zero internal parameters exposed in responses/headers; scientific linear mode requires a free evaluation Key). Core sequences and formulas remain strictly trade-secret.',
     code_h3: 'Copy-Paste Integration Examples (4 Languages)', btn_copy: 'Copy Code'
   }
 };
