@@ -515,27 +515,52 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
             <input type="file" id="live-file-2d" accept="image/png,image/jpeg,image/webp" onchange="onUploadApi2D(event)">
           </div>
           <div class="sim-ctrl">
-            <label data-i18n="lbl_fac">縮放倍率（2ⁿ 多尺度金字塔）</label>
-            <select id="live-2d-factor">
+            <label id="lbl-fac-dyn" data-i18n="lbl_fac">縮放倍率（2ⁿ 多尺度金字塔）</label>
+            <select id="live-2d-factor" onchange="onFactorSelectChanged()">
               <option value="2">2× (4× area cut)</option>
+              <option value="3" class="v25-only" style="display:none;">3× (9× · non-dyadic v2.5)</option>
               <option value="4" selected>4× (16× area cut)</option>
+              <option value="5" class="v25-only" style="display:none;">5× (25× · non-dyadic v2.5)</option>
+              <option value="6" class="v25-only" style="display:none;">6× (36× · non-dyadic v2.5)</option>
               <option value="8">8× (64× area cut)</option>
+              <option value="12" class="v25-only" style="display:none;">12× (144× · non-dyadic v2.5)</option>
               <option value="16">16× (256× area cut · AOI/GIS)</option>
+              <option value="custom" class="v25-only" style="display:none;">自訂整數 2～64 (v2.5)...</option>
             </select>
+          </div>
+          <div class="sim-ctrl" id="ctrl-custom-factor" style="display:none;">
+            <label>自訂倍率 (2～64)</label>
+            <input type="number" id="live-2d-custom-factor" value="7" min="2" max="64" style="width:92px;">
           </div>
           <div class="sim-ctrl">
             <label data-i18n="lbl_eng">雲端黑盒引擎</label>
             <select id="live-2d-engine">
-              <option value="v1" selected data-i18n="opt_v1">⚡ BSeq v1.0 · C++17 AVX-512 原生引擎（公開評估版）</option>
+              <option value="v1" selected id="opt-live-eng" data-i18n="opt_v1">⚡ BSeq v1.0.2 · C++17 原生引擎（線上預覽）</option>
+            </select>
+          </div>
+          <div class="sim-ctrl" id="ctrl-v25-branch" style="display:none;">
+            <label id="lbl-v25-branch">輸出模式 (v2.5 mode)</label>
+            <select id="live-2d-v25mode">
+              <option value="visual" selected>visual — 自然視覺（預設 · 0% 假環）</option>
+              <option value="crisp">crisp — 清晰零假環展示（0% 假環）</option>
+              <option value="detection">detection — 微目標 / AOI 偵測強化</option>
+              <option value="scientific">scientific — 🔭 科學線性測光（需免費 Key）</option>
             </select>
           </div>
           <div class="sim-ctrl">
-            <label data-i18n="lbl_mode">極性 / 科學測光 (mode)</label>
+            <label id="lbl-mode-dyn" data-i18n="lbl_mode">極性 / 科學測光 (mode)</label>
             <select id="live-2d-mode">
               <option value="1" selected>1 — 雙極性自動 (預設)</option>
               <option value="2">2 — 亮點優先 (星點/金屬)</option>
               <option value="3">3 — 暗紋優先 (裂縫/氣孔)</option>
-              <option value="0">0 — 🔭 科學線性通量守恆（天文測光／遠近星等不失真）</option>
+              <option value="0" id="opt-v1-linear">0 — 🔭 科學線性通量守恆（天文測光／遠近星等不失真）</option>
+            </select>
+          </div>
+          <div class="sim-ctrl" id="ctrl-v25-aa" style="display:none;">
+            <label id="lbl-v25-aa">抗混疊檔位 (anti_alias)</label>
+            <select id="live-2d-aa">
+              <option value="standard" selected>standard — 標準均衡（預設）</option>
+              <option value="deep">deep — 深度抗混疊</option>
             </select>
           </div>
           <div class="sim-ctrl" style="justify-content:center;">
@@ -546,7 +571,7 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
           <button class="btn-primary" id="btn-run-2d" type="button" onclick="callLive2DCompare()" data-i18n="btn_run_2d">▶ 雲端運算並 4 法同場對比</button>
         </div>
 
-        <div id="live-2d-status" class="api-status">已就緒 — 免輸入金鑰！按下「▶ 雲端運算並 4 法同場對比」即可呼叫台灣雲端 C++17 AVX-512 黑盒引擎（v1.0，2×–16×）並同步開啟 1:1 原圖像素放大鏡！</div>
+        <div id="live-2d-status" class="api-status">已就緒 — 免輸入金鑰！按下「▶ 雲端運算並 4 法同場對比」即可呼叫台灣雲端 C++17 原生黑盒引擎並同步開啟 1:1 原圖像素放大鏡！</div>
 
         <!-- 4-WAY API OUTPUT COMPARISON GRID -->
         <div class="cmp4-grid">
@@ -691,12 +716,13 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
     <div class="api-grid">
       <div class="v2-card">
         <div class="overline mono" style="margin-bottom:4px;">REST API REFERENCE · HTTPS + X-API-KEY</div>
-        <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:10px;" data-i18n="ep_h3">雲端 API 端點總表（線上預覽引擎：BSeq v1.0.2 / C++17 AVX-512）</h3>
+        <h3 id="ep-title-dyn" style="font-size:1.15rem;font-weight:800;margin-bottom:10px;" data-i18n="ep_h3">雲端 API 端點總表（線上預覽引擎：BSeq v1.0.2 / C++17 AVX-512）</h3>
         <div class="comp-wrap">
           <table class="comp-table">
             <thead><tr><th data-i18n="ep_th1">方法 ＆ 路徑</th><th data-i18n="ep_th2">功能說明</th><th data-i18n="ep_th3">規格上限 / 回傳</th></tr></thead>
             <tbody>
               <tr><td class="mono"><b>GET</b> /health</td><td data-i18n="ep_r1">查詢伺服器狀態、CPU 指令集與授權狀態（免金鑰）</td><td>JSON</td></tr>
+              <tr id="ep-row-v25" style="display:none;background:var(--accent-emerald-soft);"><td class="mono"><b>POST</b> /v25/pyramid/downscale</td><td id="ep-r-v25">★ v2.5 原生 2D 零假環縮放（任意整數 2×～64×；visual / crisp / detection 免 Key；scientific 限 Key）</td><td>≤ 2048px / 10MB → PNG</td></tr>
               <tr><td class="mono"><b>POST</b> /v1/pyramid/downscale</td><td data-i18n="ep_r2">2D 影像 0% 負旁瓣多尺度縮放（C++17 AVX-512）</td><td>≤ 2048px / 10MB → PNG</td></tr>
               <tr><td class="mono"><b>POST</b> /v1/stream/decimate</td><td data-i18n="ep_r3">1D 時序壓縮（保尖峰、濾週期 EMI）</td><td>≤ 2M pts → JSON</td></tr>
               <tr><td class="mono"><b>POST</b> /v1/stream/kde</td><td data-i18n="ep_r4">1D 非負機率密度估計（嚴格 ≥ 0）</td><td>≤ 500K bins → JSON</td></tr>
@@ -704,7 +730,7 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
             </tbody>
           </table>
         </div>
-        <p style="font-size:0.78rem;color:var(--ink-muted);margin-top:8px;" data-i18n="ep_mnda">※ 本頁雲端預覽伺服器目前運行 v1.0.2（SDK v1.2.0）供即時公開測試；最新 BreathFocus™ v2.5 編譯黑盒原生 C++17 SDK（支援 2×～64× 任意倍率與多模式輸出；核心演算法與數列公式採營業秘密保護、不對外公開）歡迎有興趣的團隊來信索取測試。</p>
+        <p id="ep-note-dyn" style="font-size:0.78rem;color:var(--ink-muted);margin-top:8px;" data-i18n="ep_mnda">※ 本頁雲端預覽伺服器目前運行 v1.0.2（SDK v1.2.0）供即時公開測試；最新 BreathFocus™ v2.5 編譯黑盒原生 C++17 SDK（支援 2×～64× 任意倍率與多模式輸出；核心演算法與數列公式採營業秘密保護、不對外公開）歡迎有興趣的團隊來信索取測試。</p>
       </div>
 
       <div class="v2-card">
@@ -1071,8 +1097,9 @@ function renderSyncLoupe() {
   paintSub('lp-bseq', bseqSrc);
 }
 
-let SERVER_SUPPORTS_V2 = false;
+let SERVER_SUPPORTS_V25 = false;
 let SERVER_SUPPORTS_PUBLIC = false;
+let LAST_HEALTH = null;
 let API_CURRENT_IMG = null;
 let API_CURRENT_BLOB = null;
 let API_CURRENT_NAME = 'sample_hubble.jpg';
@@ -1094,13 +1121,85 @@ function toggleKeyDrawer() {
   d.style.display = (d.style.display === 'none') ? 'flex' : 'none';
 }
 
+function onFactorSelectChanged() {
+  const sel = document.getElementById('live-2d-factor');
+  const box = document.getElementById('ctrl-custom-factor');
+  if (box) box.style.display = (sel && sel.value === 'custom') ? 'flex' : 'none';
+}
+
+function getSelectedFactor() {
+  const sel = document.getElementById('live-2d-factor');
+  if (sel.value === 'custom') {
+    const raw = parseInt(document.getElementById('live-2d-custom-factor').value, 10);
+    return Math.max(2, Math.min(64, Number.isNaN(raw) ? 4 : raw));
+  }
+  return parseInt(sel.value, 10) || 4;
+}
+
+function applyServerCapabilities(j) {
+  const isV25 = Boolean(j && j.supports_v25);
+  SERVER_SUPPORTS_V25 = isV25;
+  const en = (PAGE_LANG === 'en');
+
+  document.querySelectorAll('#live-2d-factor .v25-only').forEach(opt => {
+    opt.style.display = isV25 ? '' : 'none';
+  });
+  const branchCtrl = document.getElementById('ctrl-v25-branch');
+  const aaCtrl = document.getElementById('ctrl-v25-aa');
+  const v1LinOpt = document.getElementById('opt-v1-linear');
+  if (branchCtrl) branchCtrl.style.display = isV25 ? 'flex' : 'none';
+  if (aaCtrl) aaCtrl.style.display = isV25 ? 'flex' : 'none';
+  if (v1LinOpt) v1LinOpt.style.display = isV25 ? 'none' : '';
+  if (isV25 && document.getElementById('live-2d-mode').value === '0') {
+    document.getElementById('live-2d-mode').value = '1';
+  }
+  if (!isV25 && document.getElementById('live-2d-factor').value === 'custom') {
+    document.getElementById('live-2d-factor').value = '4';
+    onFactorSelectChanged();
+  }
+
+  const epRow = document.getElementById('ep-row-v25');
+  if (epRow) epRow.style.display = isV25 ? '' : 'none';
+
+  const engOpt = document.getElementById('opt-live-eng');
+  const lblFac = document.getElementById('lbl-fac-dyn');
+  const lblMode = document.getElementById('lbl-mode-dyn');
+  const limVal = document.getElementById('lim-fac-val');
+  const limSub = document.getElementById('lim-fac-sub');
+  const epTitle = document.getElementById('ep-title-dyn');
+  const epNote = document.getElementById('ep-note-dyn');
+  const epV25 = document.getElementById('ep-r-v25');
+
+  if (isV25) {
+    if (engOpt) engOpt.textContent = en
+      ? '⚡ BreathFocus™ v2.5 · Native C++17 Black-Box Engine (Live)'
+      : '⚡ BreathFocus™ v2.5 · 原生 C++17 黑盒引擎（線上即時）';
+    if (lblFac) lblFac.textContent = en ? 'Downscale Factor (Arbitrary 2×–64×)' : '縮放倍率（v2.5 任意整數 2×～64×）';
+    if (lblMode) lblMode.textContent = en ? 'Target Polarity' : '目標極性 (polarity)';
+    if (limVal) limVal.textContent = en ? 'Any Integer 2× – 64×' : '任意整數 2× ～ 64×';
+    if (limSub) limSub.textContent = en
+      ? 'Live v2.5 native C++17 engine: keyless supports visual / crisp / detection; scientific linear mode requires free X-API-Key'
+      : '雲端已升級至 v2.5 原生 C++17：免金鑰支援 visual / crisp / detection；科學線性測光需申請免費 Key';
+    if (epTitle) epTitle.textContent = en
+      ? 'Cloud REST API Reference (Live Engine: BreathFocus™ v2.5.0 / Native C++17)'
+      : '雲端 API 端點總表（線上運行引擎：BreathFocus™ v2.5.0 / 原生 C++17）';
+    if (epV25) epV25.textContent = en
+      ? '★ v2.5 Native 2D Zero-Halo Scaling (arbitrary 2×–64×; visual/crisp/detection keyless; scientific requires Key)'
+      : '★ v2.5 原生 2D 零假環縮放（任意整數 2×～64×；visual / crisp / detection 免 Key；scientific 限 Key）';
+    if (epNote) epNote.textContent = en
+      ? '※ Live server runs compiled BreathFocus™ v2.5.0 Native C++17 black-box runtime (zero internal parameters exposed in responses/headers; scientific linear mode requires a free evaluation Key). Core sequences and formulas remain strictly trade-secret.'
+      : '※ 本頁雲端伺服器已直接運行 BreathFocus™ v2.5.0 原生 C++17 黑盒引擎（回應與標頭絕不外洩內部參數；科學線性模式需申請免費 Key 以防止脈衝反推）。核心數列與公式採營業秘密保護。';
+  }
+  showCode(CUR_CODE_KEY);
+}
+
 function refreshAccessBanner() {
   const el = document.getElementById('access-mode-banner');
   if (apiKey()) {
     el.style.color = '#1D4ED8';
     el.textContent = (PAGE_LANG === 'en')
-      ? '✓ [Enterprise API Key Mode] (saved locally in browser) — Unlocks up to 2048×2048 px / 10 MB with dedicated enterprise rate quota'
-      : '✓ 目前為【企業金鑰模式】（已自動記住於本機瀏覽器）— 完整解鎖 2048×2048 px / 10 MB 與企業評估配額';
+      ? '✓ [Evaluation API Key Mode] (saved locally in browser) — Unlocks up to 2048×2048 px / 10 MB, scientific linear mode & higher quota'
+      : '✓ 目前為【評估金鑰模式】（已自動記住於本機瀏覽器）— 完整解鎖 2048×2048 px / 10 MB、科學線性測光與較高配額';
   } else {
     el.style.color = 'var(--accent-emerald)';
     el.textContent = (PAGE_LANG === 'en')
@@ -1128,12 +1227,19 @@ async function checkLiveHealth() {
     const r = await fetch(apiBase() + '/health');
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const j = await r.json();
-    SERVER_SUPPORTS_V2 = Boolean(j.supports_v2);
+    LAST_HEALTH = j;
     SERVER_SUPPORTS_PUBLIC = Boolean(j.supports_public_demo);
+    applyServerCapabilities(j);
     dot.className = 'live-dot';
-    txt.textContent = (PAGE_LANG === 'en')
-      ? `Taiwan Cloud API Online · ${j.active_backend || 'AVX-512'} · BSeq v1.0 C++17 · License ${j.license_days_remaining}d left`
-      : `台灣雲端 API 正常 · ${j.active_backend || 'AVX-512'} · BSeq v1.0 C++17 運行中 · 授權剩餘 ${j.license_days_remaining} 天`;
+    if (SERVER_SUPPORTS_V25) {
+      txt.textContent = (PAGE_LANG === 'en')
+        ? `Taiwan Cloud API Online · ${j.active_backend || 'Native C++17'} · BreathFocus™ v${j.version || '2.5.0'} Live`
+        : `台灣雲端 API 正常 · ${j.active_backend || '原生 C++17'} · BreathFocus™ v${j.version || '2.5.0'} 運行中`;
+    } else {
+      txt.textContent = (PAGE_LANG === 'en')
+        ? `Taiwan Cloud API Online · ${j.active_backend || 'AVX-512'} · BSeq v${j.version || '1.0.2'} C++17 · License ${j.license_days_remaining}d left`
+        : `台灣雲端 API 正常 · ${j.active_backend || 'AVX-512'} · BSeq v${j.version || '1.0.2'} C++17 運行中 · 授權剩餘 ${j.license_days_remaining} 天`;
+    }
   } catch (e) {
     dot.className = 'live-dot warn';
     txt.textContent = '雲端冷啟動中或暫無法連線（請點「重新測活 /health」）';
@@ -1179,13 +1285,13 @@ function onUploadApi2D(evt) {
     const mb = (f.size / (1024 * 1024)).toFixed(2);
     if (f.size > currentMaxBytes()) {
       st.className = 'api-status err';
-      st.textContent = `⚠ 檔案 ${mb} MB 超過線上測試上限 10 MB，請改用較小圖檔或申請離線 Win64 GUI 黑盒版。`;
+      st.textContent = `⚠ 檔案 ${mb} MB 超過目前上限 ${(currentMaxBytes()/(1024*1024)).toFixed(0)} MB，請改用較小圖檔或輸入免費評估 Key。`;
     } else if (img.naturalWidth > currentMaxDim() || img.naturalHeight > currentMaxDim()) {
       st.className = 'api-status';
       st.textContent = `已選取 ${f.name}（${img.naturalWidth}×${img.naturalHeight}，${mb} MB）— 超過 ${currentMaxDim()}px 上限，若保持勾選「自動縮至上限」系統會先於瀏覽器等比縮至 ${currentMaxDim()}px 內再上傳雲端。`;
     } else {
       st.className = 'api-status ok';
-      st.textContent = `✓ 已選取 ${f.name}（${img.naturalWidth}×${img.naturalHeight}，${mb} MB，符合 2048×2048 / 10 MB 規格）— 請按「雲端運算並 4 法同場對比」！`;
+      st.textContent = `✓ 已選取 ${f.name}（${img.naturalWidth}×${img.naturalHeight}，${mb} MB，符合 ${currentMaxDim()}×${currentMaxDim()} 規格）— 請按「雲端運算並 4 法同場對比」！`;
     }
   };
   img.src = URL.createObjectURL(f);
@@ -1195,7 +1301,7 @@ async function prepareUploadCanvasAndBlob(imgEl, rawBlob, fac) {
   let w = imgEl.naturalWidth, h = imgEl.naturalHeight;
   const autoCap = document.getElementById('live-auto-cap').checked;
   if ((w > currentMaxDim() || h > currentMaxDim()) && !autoCap) {
-    throw new Error(`圖片解析度 ${w}×${h} 超過線上上限 ${currentMaxDim()}×${currentMaxDim()} px，請勾選「超圖自動縮至上限」或改用離線 Win64 GUI 黑盒版。`);
+    throw new Error(`圖片解析度 ${w}×${h} 超過線上上限 ${currentMaxDim()}×${currentMaxDim()} px，請勾選「超圖自動縮至上限」或輸入免費評估 Key。`);
   }
   const scale = Math.min(1.0, currentMaxDim() / Math.max(w, h));
   w = Math.max(fac, Math.floor((w * scale) / fac) * fac);
@@ -1226,11 +1332,20 @@ async function callLive2DCompare() {
   const st = document.getElementById('live-2d-status');
   if (!API_CURRENT_IMG) { st.className = 'api-status err'; st.textContent = '請先選擇上方無版權測試圖或上傳本機圖片。'; return; }
 
-  const fac = parseInt(document.getElementById('live-2d-factor').value, 10);
-  const isPow2 = (fac & (fac - 1)) === 0;
+  const fac = getSelectedFactor();
   const dyadicLv = Math.max(1, Math.min(6, Math.round(Math.log2(fac))));
   const mode = document.getElementById('live-2d-mode').value;
-  const engSel = document.getElementById('live-2d-engine').value;
+  const v25Mode = document.getElementById('live-2d-v25mode') ? document.getElementById('live-2d-v25mode').value : 'visual';
+  const v25Aa = document.getElementById('live-2d-aa') ? document.getElementById('live-2d-aa').value : 'standard';
+
+  if (SERVER_SUPPORTS_V25 && v25Mode === 'scientific' && !apiKey()) {
+    st.className = 'api-status err';
+    st.textContent = (PAGE_LANG === 'en')
+      ? 'Scientific linear photometry mode requires a free evaluation X-API-Key (contact@breathfocus.net). Switch to visual / crisp / detection for instant keyless testing.'
+      : '「scientific 科學線性測光」模式需輸入免費評估 X-API-Key（防止脈衝反推，歡迎來信 contact@breathfocus.net 索取）；免金鑰請切換至 visual / crisp / detection 立即實測！';
+    return;
+  }
+
   const btn = document.getElementById('btn-run-2d');
   btn.disabled = true;
 
@@ -1267,11 +1382,21 @@ async function callLive2DCompare() {
     document.getElementById('api-st-lan-sh').textContent = mLan.peakRetPct.toFixed(1) + '%';
     document.getElementById('api-st-lan-bg').textContent = mLan.bgAliasPct.toFixed(2) + '%';
 
-    // 2. Call Live Cloud Run API — Strictly 12/14-filed BSeq v1.0 C++17 AVX-512 endpoint
+    // 2. Call Live Cloud Run API (v2.5 native if available, graceful v1.0.2 fallback otherwise)
     const fd = new FormData();
     fd.append('file', prep.blob, API_CURRENT_NAME);
-    const endpoint = `${apiBase()}/v1/pyramid/downscale?levels=${dyadicLv}&mode=${mode}`;
-    const usedVer = (mode === '0') ? (PAGE_LANG === 'en' ? 'BSeq v1.0 Linear Flux' : 'BSeq v1.0 線性通量') : 'BSeq v1.0 (C++17)';
+    let endpoint, usedVer, isScientific;
+    if (SERVER_SUPPORTS_V25) {
+      const polMap = { '1': 'dual', '2': 'bright', '3': 'dark' };
+      const pol = polMap[mode] || 'dual';
+      endpoint = `${apiBase()}/v25/pyramid/downscale?factor=${fac}&mode=${encodeURIComponent(v25Mode)}&polarity=${pol}&anti_alias=${encodeURIComponent(v25Aa)}`;
+      usedVer = `BreathFocus v2.5 (${v25Mode})`;
+      isScientific = (v25Mode === 'scientific');
+    } else {
+      endpoint = `${apiBase()}/v1/pyramid/downscale?levels=${dyadicLv}&mode=${mode}`;
+      usedVer = (mode === '0') ? (PAGE_LANG === 'en' ? 'BSeq v1.0 Linear Flux' : 'BSeq v1.0 線性通量') : 'BSeq v1.0 (C++17)';
+      isScientific = (mode === '0');
+    }
 
     const r = await fetch(endpoint, { method: 'POST', headers: buildAuthHeaders(), body: fd });
     if (!r.ok) {
@@ -1292,7 +1417,7 @@ async function callLive2DCompare() {
       const tmpObj = extractExactImageData(outImg);
       const mBf = computeQualityMetrics(prep.data, prep.w, prep.h, tmpObj, fac);
       document.getElementById('api-st-bf-over').textContent = '0% (零假環)';
-      document.getElementById('api-st-bf-sh').textContent = (mode === '0') ? `${mBf.peakRetPct.toFixed(1)}% (純通量守恆)` : `${mBf.peakRetPct.toFixed(1)}%`;
+      document.getElementById('api-st-bf-sh').textContent = isScientific ? `${mBf.peakRetPct.toFixed(1)}% (純通量守恆)` : `${mBf.peakRetPct.toFixed(1)}%`;
       document.getElementById('api-st-bf-bg').textContent = mBf.bgAliasPct.toFixed(2) + '%';
       const origCv = document.createElement('canvas');
       paintFloatToCanvas(origCv, prep);
@@ -1425,7 +1550,7 @@ function downloadLive3D() {
   a.href = URL.createObjectURL(new Blob([JSON.stringify(LIVE_3D_LAST, null, 2)], { type: 'application/json' })); a.click();
 }
 
-const CODE_SNIPPETS = {
+const CODE_SNIPPETS_V1 = {
   ps: `# 1. 檢查台灣雲端引擎狀態（免金鑰）
 Invoke-RestMethod "https://breathfocus-api-dm54qs7uxa-de.a.run.app/health"
 
@@ -1448,21 +1573,57 @@ curl -X POST "https://breathfocus-api-dm54qs7uxa-de.a.run.app/v1/pyramid/downsca
   -F "file=@sample.png" -o output_4x.png`,
   sdk: `from breathfocus_sdk import BreathFocusSDK
 sdk = BreathFocusSDK("BF-TRIAL-YOUR-KEY")
-print("Backend:", sdk.active_backend_name)  # AVX-512 / AVX2 / NEON / CUDA
+print("Backend:", sdk.active_backend_name)  # AVX-512 / AVX2 / NEON
 out_2d = sdk.pyramid_downscale(img_f32, levels=3, mode=1)`
 };
+
+const CODE_SNIPPETS_V25 = {
+  ps: `# 1. 檢查台灣雲端 v2.5 引擎狀態（免金鑰）
+Invoke-RestMethod "https://breathfocus-api-dm54qs7uxa-de.a.run.app/health"
+
+# 2. 上傳圖片執行 v2.5 任意倍率（例：6x）零假環縮放（mode: visual / crisp / detection / scientific）
+curl.exe -X POST "https://breathfocus-api-dm54qs7uxa-de.a.run.app/v25/pyramid/downscale?factor=6&mode=visual" ^
+  -H "X-API-Key: <YOUR_TRIAL_API_KEY>" ^
+  -F "file=@sample.png" --output out_6x_visual.png`,
+  py: `import requests
+API = "https://breathfocus-api-dm54qs7uxa-de.a.run.app"
+HDR = {"X-API-Key": "<YOUR_TRIAL_API_KEY>"}
+
+# factor: 2..64 (arbitrary integer), mode: visual | crisp | detection | scientific
+with open("sample.png", "rb") as f:
+    r = requests.post(
+        f"{API}/v25/pyramid/downscale?factor=6&mode=visual&polarity=dual&anti_alias=standard",
+        headers=HDR, files={"file": f}
+    )
+open("breathfocus_v25_6x.png", "wb").write(r.content)
+print("Engine:", r.headers.get("X-BreathFocus-Engine"), "| Compute ms:", r.headers.get("X-BreathFocus-Compute-Ms"))`,
+  curl: `curl -s https://breathfocus-api-dm54qs7uxa-de.a.run.app/health
+
+curl -X POST "https://breathfocus-api-dm54qs7uxa-de.a.run.app/v25/pyramid/downscale?factor=6&mode=visual" \\
+  -H "X-API-Key: <YOUR_TRIAL_API_KEY>" \\
+  -F "file=@sample.png" -o output_v25_6x.png`,
+  sdk: `# BreathFocus v2.5 Native C++17 Black-Box SDK (Linux x64 / Win64 / ARM64)
+# Request evaluation binary at contact@breathfocus.net
+from breathfocus_v25_runtime import BreathFocusV25Runtime
+eng = BreathFocusV25Runtime()
+out_2d = eng.downscale_2d(img_f32, factor=6, mode="visual", polarity="dual")`
+};
+
+function currentSnippets() {
+  return SERVER_SUPPORTS_V25 ? CODE_SNIPPETS_V25 : CODE_SNIPPETS_V1;
+}
 
 let CUR_CODE_KEY = 'ps';
 function showCode(k, btn) {
   CUR_CODE_KEY = k;
-  document.getElementById('code-display').textContent = CODE_SNIPPETS[k];
+  document.getElementById('code-display').textContent = currentSnippets()[k];
   if (btn) {
     btn.parentElement.querySelectorAll('.v2-tab').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
   }
 }
 function copyCurrentCode(btn) {
-  navigator.clipboard.writeText(CODE_SNIPPETS[CUR_CODE_KEY]);
+  navigator.clipboard.writeText(currentSnippets()[CUR_CODE_KEY]);
   const old = btn.textContent; btn.textContent = '已複製！';
   setTimeout(() => btn.textContent = old, 1400);
 }
@@ -1556,6 +1717,7 @@ function setPageLang(lang) {
     if (d[k]) el.textContent = d[k];
   });
   refreshAccessBanner();
+  if (LAST_HEALTH) applyServerCapabilities(LAST_HEALTH);
   checkLiveHealth();
 }
 
