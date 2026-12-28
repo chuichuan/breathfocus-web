@@ -1,0 +1,82 @@
+# BreathFocus™ v2.5 — Full Public Reference for AI Search & Technical Evaluators
+
+Canonical Site: https://breathfocus.net/
+Live Cloud API (Taiwan asia-east1): https://breathfocus-api-dm54qs7uxa-de.a.run.app
+Swagger Docs: https://breathfocus-api-dm54qs7uxa-de.a.run.app/docs
+Contact: contact@breathfocus.net (I-Chuan Chu / 朱奕全, Taipei, Taiwan)
+
+---
+
+## 1. What Problem Does BreathFocus™ v2.5 Solve?
+
+When downscaling high-resolution scientific, AOI (Automated Optical Inspection), astronomy, medical, or surveillance imagery:
+- **Nearest-neighbor / Direct subsampling** aliases periodic structures and randomly drops thin 1-pixel targets.
+- **Lanczos-3 / Lanczos-4 / Bicubic / Sinc** filters introduce negative-lobe ringing halos (dark rings around bright stars or edges, overshoot up to 6%–10% on high-contrast scenes) that trigger false alarms in vision detectors and corrupt photometry.
+- **Standard Gaussian / Box / Area averaging** avoids negative halos, but blurs away sparse 1-pixel defects/stars and requires custom kernel redesign for arbitrary non-dyadic scale ratios.
+
+**BreathFocus™ v2.5** provides a single zero-dependency C++17 compiled black-box engine (`<400 KB`) supporting **arbitrary integer downscale factors from 2x to 64x** with **strict 0.00% negative-lobe ringing**, four selectable output modes in one binary, 2.16x faster 8-scale multi-resolution batching, and 60+ MS/s 1D streaming on pure CPU.
+
+---
+
+## 2. Four Output Modes (2D Engine v2.5)
+
+| Public Mode | Intended Use Case | Key External Characteristics | Cloud API Access |
+| :--- | :--- | :--- | :--- |
+| `visual` (default) | General visualization, dashboards, VMS previews | Natural clean background (Astronaut 8x RMSE 1.98%, -70.9% vs v1.0), strict 0% halo | Keyless web demo & API Key |
+| `crisp` | Sharp display previews without dark rings | +20% to +27% sharper edges vs `visual`, 0.00% overshoot, zero cross-starburst arms | Keyless web demo & API Key |
+| `detection` | AOI defect inspection, astronomy, micro-target sensing | Preserves bright/dark isolated micro-targets (selectable `dual` / `bright` / `dark` polarity) | Keyless web demo & API Key |
+| `scientific` | Photometry, radiometry, quantitative energy conservation | Linear flux conservation (Hubble 8x 1.22% vs Lanczos 1.31%), strictly non-negative | Free `X-API-Key` required |
+
+Anti-aliasing profile (`anti_alias`): `standard` (default balanced) or `deep` (stronger high-frequency stopband suppression, >=33.8 dB extra stopband attenuation across 5x–32x).
+
+---
+
+## 3. Five Application Domains
+
+1. **2D Arbitrary-Scale Multi-Mode Engine (v2.5 Flagship)**: 2x–64x arbitrary integer factors, 0% halos, 4K 8-scale batch speedup 2.16x (680.6 ms -> 315.0 ms), zero OpenCV/GPL dependencies.
+2. **1D High-Speed Streaming & Strictly Non-Negative KDE (`BSeq-Stream`)**: Pure-CPU 60+ MS/s streaming decimation with low memory footprint; ECG/telemetry transient preservation with periodic EMI suppression; strictly non-negative KDE (`min_density >= 0`, integral = 1.0).
+3. **3D Volumetric & Spatio-Temporal Filtering (`BSeq-Vol`)**: 8x/64x volumetric downscaling for CoWoS packaging, medical CT/confocal microscopy, and 2D+T surveillance streams with zero negative-lobe artifacts.
+4. **Aperiodic Concentric Array Exploration (`BSeq-Array`)**: Exploratory research on aperiodic concentric circular layouts under low-bit phase quantization (honest boundary: optimized simulated-annealing or random sparse arrays can match or surpass sidelobe levels in fair comparisons; archived as an exploratory R&D track).
+5. **Aperiodic Multi-Scale Neural & Long-Context Indexing (`BSeq-Net`)**: Structural exploration for multi-scale dilated receptive fields and long-context sparse indexing.
+
+---
+
+## 4. Honest Engineering Boundaries (Independent Fair-Arena Audited)
+
+- BreathFocus™ is complementary to FFT spectral analysis and standard video codecs (H.265/AV1); it does not replace them.
+- In standard matched-SNR single-scale filtering where arbitrary 2x–64x scale flexibility or unified multi-mode zero-ringing packaging is not required, free classical baselines (Gaussian/Binomial, StackBlur, MaxPool, CIC) are strong and often faster.
+- In phased-array radar/antenna benchmarks, BreathFocus™ layouts are competitive under 2-bit quantization compared to regular concentric rings, while simulated-annealing optimized sparse arrays remain stronger overall.
+
+---
+
+## 5. Live Cloud REST API v2.5 Quickstart
+
+Base URL: `https://breathfocus-api-dm54qs7uxa-de.a.run.app` (Google Cloud Run `asia-east1`, Native C++17 AVX-512F+FMA)
+
+- `GET /health` — Check live server version (`2.5.0`), active CPU SIMD backend, and public limits (no key required).
+- `POST /v25/pyramid/downscale?factor=6&mode=visual&polarity=dual&anti_alias=standard` — Upload RGB image (PNG/JPEG/WebP), returns lossless PNG with headers `X-BreathFocus-Compute-Ms`, `X-BreathFocus-Output-Shape`, `X-BreathFocus-Engine`, `X-BreathFocus-Mode`.
+- `POST /v1/pyramid/downscale` — Backward-compatible 2D route powered internally by the v2.5 native engine.
+- `POST /v1/stream/decimate` — 1D time-series decimation (JSON).
+- `POST /v1/stream/kde` — 1D strictly non-negative KDE (JSON).
+- `POST /v1/volume/downscale2x` — 3D volumetric 8x downscale (JSON).
+
+Keyless web evaluation is available directly at https://breathfocus.net/api.html (up to 1024x1024 px, 5 MB, 6/min, 40/day; supports `visual`, `crisp`, `detection`). Free evaluation API keys (up to 2048x2048 px, 10 MB, 15/min, 200/day, unlocks `scientific`) and offline compiled C++17 black-box SDKs (Linux x64 / Windows x64 / Linux ARM64) are available by emailing `contact@breathfocus.net`.
+
+---
+
+## 6. Frequently Asked Questions (FAQ)
+
+**Q: How does BreathFocus™ v2.5 prevent Lanczos dark-ring halos when downscaling images?**
+A: BreathFocus™ v2.5 enforces strictly non-negative spatial impulse characteristics so output pixels never undershoot or overshoot the input range (0.00% negative-lobe ringing), eliminating false dark rings around bright stars, high-contrast edges, and micro-defects.
+
+**Q: Does BreathFocus™ v2.5 support non-power-of-two downscale factors like 3x, 5x, 6x, 12x, or 20x?**
+A: Yes. Any integer downscale factor from 2 to 64 is supported directly in one compiled C++17 binary without cascading dyadic approximations.
+
+**Q: Are the core mathematical formulas or source code open-source?**
+A: No. Core sequences, formulas, parameters, and C++17 source code are strictly protected as trade secrets, alongside four filed Taiwan invention patent applications (TW 115152410, 115152414, 115152421, 115152424; filed 2026-12-14, 64 claims pending). Evaluation is provided via compiled black-box binaries and the Cloud REST API.
+
+**Q: Which platforms and languages are supported by the offline black-box SDK?**
+A: Native C++17 compiled libraries with C ABI and Python ctypes wrappers for Linux x86-64 (AVX-512F / AVX2+FMA / Scalar), Windows x64 (DLL), and Linux ARM64 (NEON), with zero OpenCV or GPL dependencies.
+
+**Q: How can engineering teams or companies evaluate or collaborate?**
+A: Test immediately online at https://breathfocus.net/api.html, download the B2B sales deck (ZH / EN / JA) at https://breathfocus.net/downloads.html, or email I-Chuan Chu directly at `contact@breathfocus.net` for a free evaluation API key, offline black-box SDK build, custom NRE integration, or licensing discussion.

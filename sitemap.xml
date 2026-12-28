@@ -1,27 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.breathfocus.net/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://breathfocus.net/</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.breathfocus.net/demo.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>https://breathfocus.net/api.html</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.breathfocus.net/api.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>https://breathfocus.net/demo.html</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.breathfocus.net/downloads.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://breathfocus.net/downloads.html</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://breathfocus.net/llms.txt</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://breathfocus.net/downloads/BreathFocus_Sales_Deck_zh-TW.pdf</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://breathfocus.net/downloads/BreathFocus_Sales_Deck_EN.pdf</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://breathfocus.net/downloads/BreathFocus_Sales_Deck_JA.pdf</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

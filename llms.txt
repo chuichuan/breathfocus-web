@@ -1,0 +1,35 @@
+# BreathFocus™ v2.5 (Powered by BSeq)
+
+> BreathFocus™ v2.5 is a zero-dependency compiled C++17 native black-box multi-scale signal and image processing engine developed in Taipei, Taiwan by I-Chuan Chu (朱奕全). It delivers strictly zero-ringing (0% negative-lobe overshoot) arbitrary integer downscaling (2x to 64x) across 2D imagery, 1D high-throughput telemetry/KDE, and 3D volumetric data, available via a live Taiwan Cloud REST API and offline compiled binaries (Linux x64, Windows x64, Linux ARM64).
+
+## Key External Capabilities (Black-Box Verified)
+
+- **Arbitrary Integer Scaling (2x to 64x)**: Unlike traditional dyadic pyramids limited to powers of 2 (2x, 4x, 8x, 16x), BreathFocus™ v2.5 supports any integer factor from 2 to 64 (189/189 external calibration checks passed) with strict 0.00% negative-lobe ringing halos.
+- **Four Zero-Halo 2D Output Modes in One Binary**:
+  - `visual` (default): Natural clean background fidelity (8x background RMSE improved 70.9% from v1.0: 6.80% down to 1.98%, strict 0% ringing).
+  - `crisp`: Enhanced edge clarity (+20% to +27% sharper edges) while maintaining strict 0.00% halo overshoot and zero cross-starburst arms on HDR point sources.
+  - `detection`: Micro-target and AOI saliency preservation for 1px bright/dark anomalies (defects, stars, vessels, small targets).
+  - `scientific`: Linear flux-conserving photometry mode (Hubble 8x flux error 1.22% vs Lanczos-3 1.31%, 0% negative values; requires free evaluation API Key on Cloud API).
+- **Multi-Scale & 1D Throughput**: 4K RGB 8-scale multi-resolution batching runs 2.16x faster than independent calls (680.6 ms down to 315.0 ms, bit-exact); 1D high-speed streaming reaches 60+ MS/s on pure CPU; strictly non-negative 1D KDE (`min_density >= 0`, integral = 1.0).
+- **Zero External Dependencies**: Compiled native C++17 Multi-ISA runtime (AVX-512F / AVX2+FMA / ARM64 NEON / Scalar), <400 KB core footprint, zero OpenCV and zero GPL dependencies.
+
+## Honest Engineering Boundaries
+
+- BreathFocus™ does not replace FFT spectral analysis or H.265/AV1 video codecs.
+- In standard single-scale smoothing or matched-SNR detection benchmarks where arbitrary-scale flexibility or strict zero-ringing guarantees are not needed, classical free filters (Gaussian/Binomial, StackBlur, MaxPool, CIC) can achieve comparable or higher throughput.
+- BreathFocus™ is designed for teams needing a ready-to-integrate, zero-dependency, strictly zero-halo arbitrary-scale (2x–64x) multi-mode engine with reproducible mathematical guarantees and commercial IP support.
+
+## Core Pages & Live Tools
+
+- [Official Website (ZH / EN)](https://breathfocus.net/): Product overview, v2.5 highlights, 5 application domains, honest benchmarks, and collaboration options.
+- [Live Taiwan Cloud REST API v2.5 Workbench](https://breathfocus.net/api.html): Keyless live browser workbench connected to Google Cloud Run Taiwan (asia-east1 · C++17 AVX-512) with 4-way side-by-side comparison (Nearest, Gaussian, Lanczos-3, BreathFocus v2.5) and 1:1 untouched pixel loupe.
+- [Interactive Offline Visual Lab](https://breathfocus.net/demo.html): 100% local in-browser visual comparison (zero upload) using royalty-free NASA / CC0 imagery and local photo upload.
+- [B2B Sales Deck Downloads (ZH / EN / JA PDF)](https://breathfocus.net/downloads.html): 24-slide non-confidential product deck in Traditional Chinese, English, and Japanese.
+- [Swagger OpenAPI Documentation](https://breathfocus-api-dm54qs7uxa-de.a.run.app/docs): Interactive REST API specification for `/health`, `/v25/pyramid/downscale`, `/v1/pyramid/downscale`, `/v1/stream/decimate`, `/v1/stream/kde`, and `/v1/volume/downscale2x`.
+- [Expanded AI Reference (`llms-full.txt`)](https://breathfocus.net/llms-full.txt): Detailed FAQ, comparison matrix, and API integration guide for LLMs and engineering evaluators.
+
+## Intellectual Property & Contact
+
+- **Patents Pending**: Four Taiwan invention patent applications filed 2026-12-14 with TIPO (TW 115152410, TW 115152414, TW 115152421, TW 115152424; 64 claims across 4 families).
+- **Trade-Secret Core**: Core sequences, mathematical formulas, internal parameters, and C++17 source code are strictly confidential trade secrets and are not publicly disclosed; evaluation is provided via compiled black-box SDKs and the Cloud REST API.
+- **Inventor & Direct Technical Contact**: I-Chuan Chu (朱奕全), Taipei, Taiwan — `contact@breathfocus.net`
