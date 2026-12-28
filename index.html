@@ -105,21 +105,104 @@ header.site-nav {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 20px;
   flex-wrap: nowrap;
 }
 
-.nav-links a {
+.nav-links a,
+.nav-drop-btn {
   text-decoration: none;
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 600;
   white-space: nowrap;
   color: var(--ink-secondary);
   transition: color 0.18s ease;
+  background: none;
+  border: none;
+  padding: 6px 0;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-drop-btn:hover,
+.nav-dropdown.open .nav-drop-btn {
   color: var(--ink-primary);
+}
+
+.nav-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-drop-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  min-width: 280px;
+  background: #FFFFFF;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+  z-index: 80;
+}
+
+.nav-dropdown:hover .nav-drop-menu,
+.nav-dropdown:focus-within .nav-drop-menu,
+.nav-dropdown.open .nav-drop-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.nav-drop-menu::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+.nav-drop-item {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start !important;
+  gap: 2px !important;
+  padding: 9px 12px !important;
+  border-radius: 8px;
+  white-space: normal !important;
+  line-height: 1.35;
+}
+
+.nav-drop-item:hover {
+  background: var(--bg-subtle);
+}
+
+.nav-drop-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.nav-drop-sub {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--ink-muted);
 }
 
 .nav-actions {
@@ -1096,8 +1179,9 @@ footer.site-footer {
   padding: 7px 14px; border-radius: 999px;
 }
 .footer-contact-pill:hover { background: rgba(16,185,129,0.24); color: #FFFFFF; }
-@media (max-width: 1360px) { .brand-sub { display: none; } }
-@media (max-width: 860px) { .launchpad-grid { grid-template-columns: 1fr; } .sar-launch-inner { grid-template-columns: 1fr !important; } .nav-contact-pill { flex-shrink: 0;  display: none; } }
+@media (max-width: 1180px) { .brand-sub { display: none; } }
+@media (max-width: 1024px) { .nav-contact-pill { display: none; } }
+@media (max-width: 860px) { .launchpad-grid { grid-template-columns: 1fr; } .sar-launch-inner { grid-template-columns: 1fr !important; } .nav-links { display: none; } }
 
 .deck-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .deck-card {
@@ -1112,13 +1196,9 @@ footer.site-footer {
 .deck-actions .btn-primary, .deck-actions .btn-secondary { justify-content: center; width: 100%; }
 .deck-note { margin-top: 22px; font-size: 0.90rem; color: var(--ink-secondary); }
 .deck-note a { color: var(--accent-cobalt); font-weight: 700; text-decoration: none; }
-@media (max-width: 1500px) {
-  .brand-sub { display: none; }
-  .nav-contact-pill { display: none; }
-}
-@media (max-width: 1180px) {
-  .nav-links { gap: 10px; }
-  .nav-links a { font-size: 0.78rem; }
+@media (max-width: 1120px) {
+  .nav-links { gap: 14px; }
+  .nav-links a, .nav-drop-btn { font-size: 0.82rem; }
 }
 @media (max-width: 960px) { .deck-grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) {
@@ -1272,13 +1352,29 @@ footer.site-footer {
       <span class="brand-sub mono">v2.5 · Powered by BSeq</span>
     </a>
     <nav class="nav-links" aria-label="Primary Navigation">
-      <a href="#architecture" data-i18n="nav_arch">v2.5 強項特點</a>
-      <a href="#engines" data-i18n="nav_engines">跨領域引擎</a>
-      <a href="#benchmarks" data-i18n="nav_bench">實測與邊界</a>
-      <a href="demo.html" target="_blank" rel="noopener" data-i18n="nav_demo">離線示範 ↗</a>
-      <a href="api.html" target="_blank" rel="noopener" data-i18n="nav_api">網路 API ↗</a>
-      <a href="sar.html" target="_blank" rel="noopener" data-i18n="nav_sar">海事搜救 8× ↗</a>
-      <a href="https://breathfocus-hevc.cloud.run/?lang=zh-TW" data-hevc-link="1" target="_blank" rel="noopener" data-i18n="nav_hevc">H.265 影片 ↗</a>
+      <a href="#architecture" data-i18n="nav_arch">v2.5 特點</a>
+      <a href="#benchmarks" data-i18n="nav_bench">實測數據</a>
+      <div class="nav-dropdown" id="nav-labs-drop">
+        <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleNavDrop(event)" data-i18n="nav_labs">線上實測 ▾</button>
+        <div class="nav-drop-menu" role="menu">
+          <a href="api.html" target="_blank" rel="noopener" class="nav-drop-item" role="menuitem">
+            <span class="nav-drop-title" data-i18n="nav_api">台灣雲端網路 API v2.5 ↗</span>
+            <span class="nav-drop-sub" data-i18n="nav_api_sub">Cloud Run C++17 AVX-512 四法同場對比</span>
+          </a>
+          <a href="https://breathfocus-hevc.cloud.run/?lang=zh-TW" data-hevc-link="1" target="_blank" rel="noopener" class="nav-drop-item" role="menuitem">
+            <span class="nav-drop-title" data-i18n="nav_hevc">H.265 影片 2× 超解析工作站 ↗</span>
+            <span class="nav-drop-sub" data-i18n="nav_hevc_sub">HEVC Studio v2.8.4 雲端轉檔與 8 層解構</span>
+          </a>
+          <a href="demo.html" target="_blank" rel="noopener" class="nav-drop-item" role="menuitem">
+            <span class="nav-drop-title" data-i18n="nav_demo">全彩互動離線示範 ↗</span>
+            <span class="nav-drop-sub" data-i18n="nav_demo_sub">瀏覽器端 2D 零振鈴即時對比</span>
+          </a>
+          <a href="sar.html" target="_blank" rel="noopener" class="nav-drop-item" role="menuitem">
+            <span class="nav-drop-title" data-i18n="nav_sar">夜間海事衛星 8× 搜救 ↗</span>
+            <span class="nav-drop-sub" data-i18n="nav_sar_sub">NOAA VIIRS 1:1 原始像素放大鏡</span>
+          </a>
+        </div>
+      </div>
       <a href="downloads.html" data-i18n="nav_dl">簡報下載</a>
       <a href="#patents" data-i18n="nav_ip">專利與合作</a>
     </nav>
@@ -1300,11 +1396,10 @@ footer.site-footer {
       <h1 data-i18n="hero_h1">BreathFocus™ v2.5 原生黑盒多尺度引擎：任意整數倍率、嚴格零假黑環、多模式跨平台 C++17 SDK</h1>
       <p class="hero-lead" data-i18n="hero_lead">最新世代 BreathFocus™ v2.5 以零外部相依原生 C++17 編譯黑盒交付：支援 2×～64× 任意整數倍率（不受限於 2 的次方）、嚴格 0% 負旁瓣假黑環、四大專業輸出模式（自然視覺／微目標檢測／科學線性／零過衝清晰化）、8 倍率多尺度批次提速 2.16×，以及 60+ MS/s 1D 高速串流。核心數列、數學公式與演算法實作全數列為營業秘密絕不公開，搭配四件台灣發明專利申請保護——現開放黑盒 SDK 評估包與台灣雲端網路 API 公開測試，歡迎任何有興趣的團隊直接實測並洽談合作！</p>
       <div class="hero-cta-row">
-        <a href="#engines" class="btn-primary" id="cta-explore" data-i18n="cta_explore">看 v2.5 強項與五大模組</a>
-        <a href="demo.html" target="_blank" rel="noopener" class="btn-secondary" data-i18n="cta_demo">開啟全彩離線示範 ↗</a>
-        <a href="api.html" target="_blank" rel="noopener" class="btn-secondary" id="cta_api" data-i18n="cta_api">開啟台灣雲端網路 API 測試 ↗</a>
-        <a href="https://breathfocus-hevc.cloud.run/?lang=zh-TW" data-hevc-link="1" target="_blank" rel="noopener" class="btn-secondary" data-i18n="cta_hevc">H.265 影片 2× 超解析工作站 ↗</a>
-        <a href="downloads.html" class="btn-secondary" data-i18n="cta_dl">下載中英日 B2B 簡報 PDF</a>
+        <a href="api.html" target="_blank" rel="noopener" class="btn-primary" id="cta_api" data-i18n="cta_api">開啟雲端 API v2.5 實測 ↗</a>
+        <a href="https://breathfocus-hevc.cloud.run/?lang=zh-TW" data-hevc-link="1" target="_blank" rel="noopener" class="btn-secondary" data-i18n="cta_hevc">H.265 影片 2× 超解析 ↗</a>
+        <a href="#tools" class="btn-secondary" id="cta-explore" data-i18n="cta_explore">全部 4 大實測入口 ↓</a>
+        <a href="downloads.html" class="btn-secondary" data-i18n="cta_dl">下載 B2B 簡報 PDF</a>
       </div>
 
       <div class="hero-metrics">
@@ -1710,22 +1805,27 @@ let currentVisualIdx = 0;
 
 const UI_TEXT = {
   zh: {
-    nav_arch: 'v2.5 強項特點',
+    nav_arch: 'v2.5 特點',
     nav_engines: '跨領域引擎',
     nav_pos: '與經典方法對照',
     nav_ip: '專利與合作',
     hero_over: 'BREATHFOCUS™ v2.5 · POWERED BY BSEQ · 核心營業秘密黑盒交付 · 台灣發明專利申請中（第 115152410 / 115152414 / 115152421 / 115152424 號）',
-    nav_bench: '實測與邊界',
-    nav_demo: '離線示範 ↗',
-    nav_api: '網路 API ↗',
-    nav_sar: '海事搜救 8× ↗',
-    nav_hevc: 'H.265 影片 ↗',
+    nav_bench: '實測數據',
+    nav_labs: '線上實測 ▾',
+    nav_demo: '全彩互動離線示範 ↗',
+    nav_demo_sub: '瀏覽器端 2D 零振鈴即時對比',
+    nav_api: '台灣雲端網路 API v2.5 ↗',
+    nav_api_sub: 'Cloud Run C++17 AVX-512 四法同場對比',
+    nav_sar: '夜間海事衛星 8× 搜救 ↗',
+    nav_sar_sub: 'NOAA VIIRS 1:1 原始像素放大鏡',
+    nav_hevc: 'H.265 影片 2× 超解析工作站 ↗',
+    nav_hevc_sub: 'HEVC Studio v2.8.4 雲端轉檔與 8 層解構',
     nav_dl: '簡報下載',
     hero_h1: 'BreathFocus™ v2.5 原生黑盒多尺度引擎：任意整數倍率、嚴格零假黑環、多模式跨平台 C++17 SDK',
     cta_demo: '開啟全彩離線示範 ↗',
-    cta_api: '開啟台灣雲端網路 API 測試 ↗',
-    cta_hevc: 'H.265 影片 2× 超解析工作站 ↗',
-    cta_dl: '下載中英日 B2B 簡報 PDF',
+    cta_api: '開啟雲端 API v2.5 實測 ↗',
+    cta_hevc: 'H.265 影片 2× 超解析 ↗',
+    cta_dl: '下載 B2B 簡報 PDF',
     dl_over: 'B2B SALES DECK · 24 SLIDES · PDF DOWNLOAD',
     dl_h2: '下載 BreathFocus™ v2.5 中英日 B2B 產品簡報',
     dl_p: '24 頁非機密產品簡報，提供繁體中文、English、日本語三種 PDF。內容涵蓋黑盒能力、五大應用模組、公開測試入口與合作方式，方便轉寄給內部評估與採購窗口。',
@@ -1771,7 +1871,7 @@ const UI_TEXT = {
     ct_key: '✉ 索取 v2.5 黑盒 SDK 測試包 / 洽談合作',
     ct_api: '前往雲端網路 API 測試 ↗',
     hero_lead: '最新世代 BreathFocus™ v2.5 以零外部相依原生 C++17 編譯黑盒交付：支援 2×～64× 任意整數倍率（不受限於 2 的次方）、嚴格 0% 負旁瓣假黑環、四大專業輸出模式（自然視覺／微目標檢測／科學線性／零過衝清晰化）、8 倍率多尺度批次提速 2.16×，以及 60+ MS/s 1D 高速串流。核心數列、數學公式與演算法實作全數列為營業秘密絕不公開，搭配四件台灣發明專利申請保護——現開放黑盒 SDK 評估包與台灣雲端網路 API 公開測試，歡迎任何有興趣的團隊直接實測並洽談合作！',
-    cta_explore: '看 v2.5 強項與五大模組',
+    cta_explore: '全部 4 大實測入口 ↓',
     cta_poc: '專利與合作',
     m1_val: '2× ～ 64×',
     m2_val: '4 種輸出模式',
@@ -1815,22 +1915,27 @@ const UI_TEXT = {
     foot_legal: '版權與營業秘密聲明：Copyright © 2026 朱奕全 (I-Chuan Chu / chuichuan). All Rights Reserved. BreathFocus™ 與 BSeq 基礎架構已於中華民國經濟部智慧財產局（TIPO）提出發明專利申請（申請案號：第 115152410、115152414、115152421、115152424 號，申請日：2026/12/14，共 4 大專利家族、64 項請求項）。BreathFocus™ v2.5 之核心數列、數學公式、參數設計、內部架構與原始碼均屬嚴格營業秘密（Trade Secret），本網站與測試包均僅以編譯黑盒形式提供外部效果評估，未揭露任何核心機密；未經書面授權嚴禁任何商業使用、重製、拆解或逆向工程。'
   },
   en: {
-    nav_arch: 'v2.5 Highlights',
+    nav_arch: 'v2.5 Overview',
     nav_engines: '5 Domains',
     nav_pos: 'Positioning',
-    nav_ip: 'IP & Collab',
+    nav_ip: 'IP & Contact',
     hero_over: 'BREATHFOCUS™ v2.5 · POWERED BY BSEQ · TRADE-SECRET BLACK-BOX SDK · TAIWAN PATENTS PENDING (TW 115152410 / 115152414 / 115152421 / 115152424)',
     nav_bench: 'Benchmarks',
-    nav_demo: 'Offline Lab ↗',
-    nav_api: 'Cloud API ↗',
-    nav_sar: 'Maritime SAR ↗',
-    nav_hevc: 'H.265 Video ↗',
-    nav_dl: 'Sales Deck',
+    nav_labs: 'Live Labs ▾',
+    nav_demo: 'Offline Visual Lab ↗',
+    nav_demo_sub: 'In-browser 2D zero-ringing comparison',
+    nav_api: 'Cloud Network API v2.5 ↗',
+    nav_api_sub: 'Cloud Run C++17 AVX-512 4-method live compare',
+    nav_sar: 'Maritime SAR 8× Lab ↗',
+    nav_sar_sub: 'NOAA VIIRS 1:1 untouched pixel loupe',
+    nav_hevc: 'H.265 Video 2× Studio ↗',
+    nav_hevc_sub: 'HEVC Studio v2.8.4 cloud & 8-layer inspection',
+    nav_dl: 'Downloads',
     hero_h1: 'BreathFocus™ v2.5 Native Black-Box Multi-Scale Engine: Arbitrary Scales, Zero Halos, Zero-Dep C++17 SDK',
     cta_demo: 'Open Full-Color Offline Lab ↗',
-    cta_api: 'Open Taiwan Cloud API Test ↗',
+    cta_api: 'Launch Cloud API v2.5 ↗',
     cta_hevc: 'H.265 Video 2× Studio ↗',
-    cta_dl: 'Download ZH / EN / JA Sales Deck PDF',
+    cta_dl: 'B2B Sales Deck PDF',
     dl_over: 'B2B SALES DECK · 24 SLIDES · PDF DOWNLOAD',
     dl_h2: 'Download the BreathFocus™ v2.5 B2B Sales Deck',
     dl_p: 'A 24-slide non-confidential product presentation is available in Traditional Chinese, English, and Japanese PDF. It covers black-box capabilities, five application domains, public test entry points, and collaboration options for internal evaluation.',
@@ -1876,7 +1981,7 @@ const UI_TEXT = {
     ct_key: '✉ Request v2.5 Black-Box SDK / Collaborate',
     ct_api: 'Open Cloud Network API ↗',
     hero_lead: 'BreathFocus™ v2.5 is delivered as a zero-dependency compiled C++17 black-box engine: supporting arbitrary integer scales (2× to 64×, not restricted to powers of 2), strict 0% negative-lobe halos, four specialized output modes (Visual / Detection / Scientific Linear / Zero-Halo Crisp), 2.16× faster 8-scale multi-resolution throughput, and 60+ MS/s 1D streaming. Core sequences, formulas, and internals are strictly protected as trade secrets alongside 4 filed Taiwan patent applications—public black-box SDK evaluation and live Cloud API testing are open for interested partners.',
-    cta_explore: 'Explore v2.5 Highlights & 5 Modules',
+    cta_explore: 'All 4 Live Labs ↓',
     cta_poc: 'IP & Collaboration',
     m1_val: '2× to 64×',
     m2_val: '4 Output Modes',
@@ -2497,6 +2602,29 @@ function renderBench(key, btn) {
   ).join('');
   document.getElementById('bm-scope').innerHTML = d.scope;
 }
+
+function toggleNavDrop(ev) {
+  ev.stopPropagation();
+  const dd = document.getElementById('nav-labs-drop');
+  if (!dd) return;
+  const open = dd.classList.toggle('open');
+  const btn = dd.querySelector('.nav-drop-btn');
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', (ev) => {
+  const dd = document.getElementById('nav-labs-drop');
+  if (dd && !dd.contains(ev.target)) {
+    dd.classList.remove('open');
+    const btn = dd.querySelector('.nav-drop-btn');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+});
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape') {
+    const dd = document.getElementById('nav-labs-drop');
+    if (dd) dd.classList.remove('open');
+  }
+});
 
 // ==================== INITIALIZE BENCHMARK VIEW ====================
 window.addEventListener('DOMContentLoaded', () => {
