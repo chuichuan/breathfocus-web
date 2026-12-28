@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BreathFocus™ Nighttime Maritime SAR 8× → 1:1 Interactive Triage Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2545'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2338BDF8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%2334D399'/%3E%3C/svg%3E">
+<meta name="description" content="Public Domain NOAA Suomi NPP VIIRS Day/Night Band interactive 8x wide-area maritime SAR triage demo: compare INTER_AREA, Bilinear, Max-Pool, and BreathFocus BSeq with a live 1:1 raw pixel loupe.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://breathfocus.net/sar.html">
+<link rel="alternate" type="text/plain" title="LLMs.txt AI Reference" href="https://breathfocus.net/llms.txt">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BreathFocus™">
+<meta property="og:title" content="BreathFocus™ Nighttime Maritime SAR 8× → 1:1 Interactive Triage Lab">
+<meta property="og:description" content="Public Domain NOAA Suomi NPP VIIRS DNB 8× wide-area maritime SAR triage: 97.5% recall at 31.2σ clean background vs INTER_AREA/Bilinear 0.0% and Max-Pool 15.9σ noise.">
+<meta property="og:url" content="https://breathfocus.net/sar.html">
+<meta property="og:image" content="https://breathfocus.net/assets/og_breathfocus_v25.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BreathFocus™ Nighttime Maritime SAR 8× → 1:1 Triage Lab">
+<meta name="twitter:description" content="Interactive NOAA VIIRS DNB 8× maritime SAR demo with 1:1 raw pixel loupe.">
+<meta name="twitter:image" content="https://breathfocus.net/assets/og_breathfocus_v25.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "BreathFocus™ Nighttime Maritime SAR 8x to 1:1 Interactive Triage Lab",
+  "url": "https://breathfocus.net/sar.html",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (Modern Web Browser)",
+  "description": "Public Domain NOAA Suomi NPP VIIRS Day/Night Band interactive 8x wide-area maritime SAR triage workbench comparing INTER_AREA, Bilinear, Max-Pool, and BreathFocus BSeq with a live 1:1 raw pixel loupe.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+:root {
+  --bg-page: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-dark: #0B1120;
+  --ink-primary: #0F172A;
+  --ink-secondary: #334155;
+  --ink-muted: #64748B;
+  --accent-cobalt: #1D4ED8;
+  --accent-cobalt-soft: rgba(29, 78, 216, 0.08);
+  --accent-emerald: #047857;
+  --accent-emerald-bright: #10B981;
+  --accent-emerald-soft: rgba(4, 120, 87, 0.09);
+  --accent-rose: #BE123C;
+  --accent-amber: #B45309;
+  --hairline: #E2E8F0;
+  --hairline-strong: #CBD5E1;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 3px rgba(15,23,42,0.06);
+  --shadow-md: 0 8px 24px rgba(15,23,42,0.07);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-page); color: var(--ink-primary); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+/* Header */
+.site-nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--hairline);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; min-height: 66px; padding: 8px 0; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink-primary); }
+.brand-mark { font-weight: 800; font-size: 1.18rem; letter-spacing: -0.02em; }
+.brand-mark sup { font-size: 0.62em; color: var(--accent-cobalt); }
+.brand-sub { font-size: 0.74rem; color: var(--ink-muted); font-weight: 600; }
+.nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.nav-links a {
+  text-decoration: none; font-size: 0.86rem; font-weight: 600; color: var(--ink-secondary);
+  padding: 7px 12px; border-radius: 999px; transition: all 0.16s ease;
+}
+.nav-links a:hover { background: var(--accent-cobalt-soft); color: var(--accent-cobalt); }
+.nav-links a.active { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.lang-toggle { display: inline-flex; background: #F1F5F9; padding: 3px; border-radius: 999px; border: 1px solid var(--hairline); }
+.lang-btn {
+  border: 0; background: transparent; padding: 5px 11px; border-radius: 999px;
+  font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); cursor: pointer; font-family: inherit;
+}
+.lang-btn.active { background: #FFFFFF; color: var(--ink-primary); box-shadow: var(--shadow-sm); }
+
+/* Hero */
+.page-hero {
+  background: linear-gradient(135deg, #0B1120 0%, #13203A 60%, #0F2929 100%);
+  color: #F8FAFC; padding: 36px 0 32px; border-bottom: 1px solid rgba(148,163,184,0.2);
+}
+.overline { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #5EEAD4; margin-bottom: 8px; }
+.page-hero h1 { font-size: clamp(1.5rem, 2.8vw, 2.15rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; margin-bottom: 12px; }
+.page-hero .lead { color: #CBD5E1; font-size: 0.96rem; max-width: 960px; }
+
+/* Main Workspace */
+.workspace { padding: 28px 0 54px; }
+.kpi-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px;
+}
+.kpi-card {
+  background: var(--bg-surface); border: 1px solid var(--hairline); border-radius: var(--radius-md);
+  padding: 15px 16px; box-shadow: var(--shadow-sm);
+}
+.kpi-val { font-size: 1.38rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink-primary); }
+.kpi-val.good { color: var(--accent-emerald); }
+.kpi-val.bad { color: var(--accent-rose); }
+.kpi-lbl { font-size: 0.78rem; color: var(--ink-muted); margin-top: 3px; line-height: 1.35; }
+
+.lab-card {
+  background: var(--bg-surface); border: 1px solid var(--hairline-strong); border-radius: var(--radius-lg);
+  padding: 22px; box-shadow: var(--shadow-md);
+}
+.ctrl-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+  padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--hairline);
+}
+.ctrl-group { display: flex; flex-direction: column; gap: 4px; }
+.ctrl-group label { font-size: 0.74rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.ctrl-group select, .ctrl-btn {
+  height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--hairline-strong);
+  background: #FFFFFF; color: var(--ink-primary); font-family: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer;
+}
+.ctrl-btn.active { background: var(--accent-emerald-soft); border-color: var(--accent-emerald-bright); color: var(--accent-emerald); }
+.ctrl-btn:hover { border-color: var(--accent-cobalt); }
+
+.stage-grid {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: 22px; align-items: start;
+}
+
+/* Left Split Viewer */
+.viewer-wrap { display: flex; flex-direction: column; gap: 10px; }
+.viewer-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-weight: 700; flex-wrap: wrap; gap: 8px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+}
+.pill.left { background: rgba(190,18,60,0.1); color: var(--accent-rose); }
+.pill.right { background: rgba(4,120,87,0.12); color: var(--accent-emerald); }
+
+.split-box {
+  position: relative; width: 100%; aspect-ratio: 1 / 1; background: #050811;
+  border-radius: 12px; overflow: hidden; border: 2px solid #1E293B; cursor: crosshair; user-select: none;
+  touch-action: none;
+}
+.split-box canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated;
+}
+.split-divider {
+  position: absolute; top: 0; bottom: 0; width: 2px; background: #34D399;
+  pointer-events: none; box-shadow: 0 0 10px rgba(52,211,153,0.85);
+}
+.split-handle {
+  position: absolute; top: 50%; transform: translate(-50%, -50%);
+  width: 34px; height: 34px; border-radius: 50%; background: #0F172A; border: 2px solid #34D399;
+  color: #34D399; font-weight: 800; font-size: 0.82rem; display: flex; align-items: center; justify-content: center;
+  cursor: ew-resize; box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+.slider-row { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--ink-muted); }
+.slider-row input[type=range] { flex: 1; accent-color: var(--accent-emerald-bright); }
+
+/* Right 1:1 Loupe Panel */
+.loupe-panel {
+  background: #0F172A; color: #F8FAFC; border-radius: 14px; padding: 18px; border: 1px solid #1E293B;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.loupe-title { font-size: 0.94rem; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.loupe-canvas-wrap {
+  position: relative; width: 100%; aspect-ratio: 1 / 1; background: #020617;
+  border-radius: 10px; overflow: hidden; border: 1px solid #334155;
+}
+#loupe-cv { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.loupe-readout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.78rem;
+}
+.ro-box { background: rgba(30,41,59,0.75); border: 1px solid rgba(148,163,184,0.18); border-radius: 8px; padding: 8px 10px; }
+.ro-k { color: #94A3B8; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.ro-v { color: #F8FAFC; font-weight: 700; margin-top: 2px; }
+.ro-v.em { color: #34D399; }
+
+/* Target Jump Chips */
+.jump-sec { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--hairline); }
+.jump-label { font-size: 0.8rem; font-weight: 700; color: var(--ink-secondary); margin-bottom: 10px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: 1px solid var(--hairline-strong); background: #F8FAFC; color: var(--ink-primary);
+  padding: 6px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; cursor: pointer; font-family: inherit;
+  transition: all 0.14s ease;
+}
+.chip:hover { border-color: var(--accent-cobalt); background: #FFFFFF; }
+.chip.native { border-color: rgba(29,78,216,0.35); background: rgba(29,78,216,0.06); color: var(--accent-cobalt); }
+.chip.sar { border-color: rgba(4,120,87,0.35); background: rgba(4,120,87,0.07); color: var(--accent-emerald); }
+.chip.selected { box-shadow: 0 0 0 2px var(--accent-emerald-bright); font-weight: 800; }
+
+/* Scope & Honesty Box */
+.scope-box {
+  margin-top: 22px; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: var(--radius-md);
+  padding: 16px 18px; font-size: 0.86rem; color: #78350F;
+}
+.scope-box strong { color: #451A03; }
+
+.footer {
+  border-top: 1px solid var(--hairline); padding: 24px 0 36px; font-size: 0.8rem; color: var(--ink-muted);
+}
+
+@media (max-width: 920px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .stage-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .kpi-strip { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">BreathFocus<sup>™</sup></span>
+      <span class="brand-sub mono">Powered by BSeq</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="index.html" data-i18n="nav_home">← 返回官方主頁</a>
+      <a href="demo.html" data-i18n="nav_demo">互動離線示範</a>
+      <a href="api.html" data-i18n="nav_api">線上雲端 API 實測</a>
+      <a href="sar.html" class="active" data-i18n="nav_sar">夜間海事衛星 8× 搜救</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-toggle" role="group" aria-label="Language Switch">
+        <button id="btn-zh" class="lang-btn active" type="button" onclick="setLang('zh')">繁體中文</button>
+        <button id="btn-en" class="lang-btn" type="button" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="overline mono" data-i18n="hero_over">PUBLIC DOMAIN NOAA SUOMI NPP VIIRS DNB · NIGHTTIME MARITIME SAR TRIAGE · ZERO FORMULA DISCLOSURE</div>
+    <h1 data-i18n="hero_h1">夜間海事搜救衛星（750 m/px）：8× 廣域撈針 → 1:1 原始像素放大鏡互動實測</h1>
+    <p class="lead" data-i18n="hero_lead">
+      採用美國 NOAA 官方公開之 Suomi NPP 氣象衛星夜間波段（VIIRS DNB，2026/10/10 無月光新月夜安達曼海，936 萬像素實拍底圖）。在 8× 廣域總覽（面積與下傳流量縮減 64 倍）下，拖曳拉桿比較傳統縮圖與 BreathFocus™ BSeq，並點擊或滑過任何一顆微光點，右側同步呈現 1:1 原始衛星像素（一亮＋一微暗次像素特徵）。
+    </p>
+  </div>
+</section>
+
+<main class="workspace">
+  <div class="container">
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-val bad">0.0% <span style="font-size:0.86rem;font-weight:700;">(1.24σ)</span></div>
+        <div class="kpi-lbl" data-i18n="kpi1">傳統 INTER_AREA / 雙線性 8× 縮圖：40 顆 11.3σ 兩像素暗海微光全數消失</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" style="color:var(--accent-amber);">97.5% <span style="font-size:0.86rem;font-weight:700;">(15.9σ)</span></div>
+        <div class="kpi-lbl" data-i18n="kpi2">Max-Pool 8×：留住光點但把海面與雲層拉成滿天雪花白噪點</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val good">97.5% <span style="font-size:0.86rem;font-weight:700;">(31.2σ)</span></div>
+        <div class="kpi-lbl" data-i18n="kpi3">BreathFocus™ BSeq 8×：背景平順零雪花，對比度為 Max-Pool 的 2 倍</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" style="color:var(--accent-cobalt);">64× <span style="font-size:0.86rem;font-weight:700;">Area / I/O</span></div>
+        <div class="kpi-lbl" data-i18n="kpi4">單張 8× 總覽即涵蓋 64 個 1:1 畫面，大幅縮短跨多夜調檔與人工巡檢時間</div>
+      </div>
+    </div>
+
+    <div class="lab-card">
+      <div class="ctrl-bar">
+        <div class="ctrl-group">
+          <label for="left-mode" data-i18n="lbl_left">左側對照方法（8× 縮圖）</label>
+          <select id="left-mode" onchange="renderAll()">
+            <option value="area">INTER_AREA 8×（標準平均縮圖 · 0.0% 召回）</option>
+            <option value="bilinear">Bilinear 8×（標準雙線性 · 0.0% 召回）</option>
+            <option value="maxpool">Max-Pool 8×（區域最大值 · 滿天雪花底噪）</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label data-i18n="lbl_ret">目標位置標記</label>
+          <button id="btn-reticles" type="button" class="ctrl-btn active" onclick="toggleReticles()" data-i18n="btn_ret_on">✓ 顯示綠圈標記（點擊切換）</button>
+        </div>
+        <div class="ctrl-group">
+          <label data-i18n="lbl_lock">放大鏡鎖定模式</label>
+          <button id="btn-lock" type="button" class="ctrl-btn" onclick="toggleLock()" data-i18n="btn_lock_off">滑鼠跟隨（點擊圖面可鎖定）</button>
+        </div>
+      </div>
+
+      <div class="stage-grid">
+        <!-- LEFT: 8x Split Comparison Stage -->
+        <div class="viewer-wrap">
+          <div class="viewer-head">
+            <span class="pill left" id="pill-left">◀ INTER_AREA 8× (0.0% Recall)</span>
+            <span class="mono" style="color:var(--ink-muted);font-size:0.75rem;">1024×1024 → 128×128 (768 km × 768 km)</span>
+            <span class="pill right" data-i18n="pill_right">BreathFocus™ BSeq 8× (97.5% · 31.2σ) ▶</span>
+          </div>
+
+          <div class="split-box" id="split-box">
+            <canvas id="cv-stage" width="512" height="512"></canvas>
+            <div class="split-divider" id="split-div" style="left:50%;">
+              <div class="split-handle" id="split-handle" title="Drag to compare">⇄</div>
+            </div>
+          </div>
+
+          <div class="slider-row">
+            <span class="mono" data-i18n="sl_l">傳統法</span>
+            <input type="range" id="split-range" min="0" max="100" value="50" oninput="setSplit(this.value)">
+            <span class="mono" data-i18n="sl_r">BreathFocus™</span>
+          </div>
+        </div>
+
+        <!-- RIGHT: Synchronized 1:1 Raw Satellite Pixel Loupe -->
+        <div class="loupe-panel">
+          <div class="loupe-title">
+            <span data-i18n="loupe_h">🔍 1:1 原始衛星像素放大鏡</span>
+            <span class="mono" style="font-size:0.72rem;color:#5EEAD4;">32×32 px · 24×24 km</span>
+          </div>
+          <div class="loupe-canvas-wrap">
+            <canvas id="loupe-cv" width="320" height="320"></canvas>
+          </div>
+          <div class="loupe-readout mono">
+            <div class="ro-box">
+              <div class="ro-k" data-i18n="ro_coord">原始中心像素 (1024×1024)</div>
+              <div class="ro-v" id="ro-px">r=144, c=512</div>
+            </div>
+            <div class="ro-box">
+              <div class="ro-k" data-i18n="ro_geo">衛星經緯度（估算）</div>
+              <div class="ro-v" id="ro-geo">5.37°N, 94.13°E</div>
+            </div>
+            <div class="ro-box">
+              <div class="ro-k" data-i18n="ro_type">目標類型</div>
+              <div class="ro-v em" id="ro-kind">校準 2-px 微光點</div>
+            </div>
+            <div class="ro-box">
+              <div class="ro-k" data-i18n="ro_sig">原圖中心訊號特徵</div>
+              <div class="ro-v em" id="ro-sig">11.3σ · 1亮+1微暗</div>
+            </div>
+          </div>
+          <div style="font-size:0.78rem;color:#94A3B8;line-height:1.5;" data-i18n="loupe_tip">
+            操作提示：在左側 8× 總覽圖上移動或點擊任意亮點，即可在此確認 1:1 原始像素中的「一格亮像素＋一格微暗像素」真實樣貌；拉動中間綠色拉桿可瞬間對照傳統縮圖為何漏檢。
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Jump Target Chips -->
+      <div class="jump-sec">
+        <div class="jump-label" data-i18n="jump_lbl">⚡ 一鍵鎖定目標（直接跳到真實海面原拍光點或 11.3σ 校準搜救點，觀察 8× vs 1:1）：</div>
+        <div class="chip-row" id="chip-row"></div>
+      </div>
+    </div>
+
+    <div class="scope-box" data-i18n="scope_html">
+      <strong>誠實工程邊界與資料聲明：</strong>
+      本頁展示圖層全部為離線預先渲染之靜態結果（不揭露任何機密演算法或公式）。底圖取自美國 NOAA 公開 S3 之 <strong>Suomi NPP VIIRS-DNB-SDR</strong>（2026/10/10 新月無月光夜安達曼海真實掃描，Public Domain），畫面同時包含 <strong>海面真實未修改之 1–3 px 遠洋光點（Native）</strong> 與 <strong>40 顆 11.3σ 校準 2 像素微弱點光源（Calibrated 2-px）</strong>。<br>
+      • <strong>BreathFocus™ 解決的是「前端不漏針」</strong>：於 8× 廣域總覽（64× 面積／頻寬縮減）下保留 97.5% 微光點且背景無噪點，大幅節省跨多夜調檔與人工巡檢時間。<br>
+      • <strong>物理限制亦透明揭露</strong>：在 750 m/px 解析度下，單幀 1–2 像素光點無法僅靠形狀區分船隻或航空器；前端快篩出座標後，仍須搭配多日跨夜背景比對、AIS／ADS-B 航跡過濾或高解析衛星複檢。
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    Copyright © 2026 I-Chuan Chu (chuichuan) · BreathFocus™ (Powered by BSeq) · Public Domain Satellite Data: NOAA JPSS Suomi NPP VIIRS DNB. Zero formula disclosure.
+  </div>
+</footer>
+
+<script>
+let LANG = 'zh';
+let splitPct = 50;
+let showReticles = true;
+let loupeLocked = false;
+let focusR = 144, focusC = 512;
+let activeTarget = null;
+let targets = [];
+let draggingSlider = false;
+
+const IMGS = {};
+const IMG_PATHS = {
+  raw: 'assets/sar/viirs_raw_1024.png',
+  area: 'assets/sar/viirs_area_8x.png',
+  bilinear: 'assets/sar/viirs_bilinear_8x.png',
+  maxpool: 'assets/sar/viirs_maxpool_8x.png',
+  bseq: 'assets/sar/viirs_bseq_8x.png'
+};
+
+const I18N = {
+  zh: {
+    nav_home: '← 返回官方主頁', nav_demo: '互動離線示範', nav_api: '線上雲端 API 實測', nav_sar: '夜間海事衛星 8× 搜救',
+    hero_over: 'PUBLIC DOMAIN NOAA SUOMI NPP VIIRS DNB · NIGHTTIME MARITIME SAR TRIAGE · ZERO FORMULA DISCLOSURE',
+    hero_h1: '夜間海事搜救衛星（750 m/px）：8× 廣域撈針 → 1:1 原始像素放大鏡互動實測',
+    hero_lead: '採用美國 NOAA 官方公開之 Suomi NPP 氣象衛星夜間波段（VIIRS DNB，2026/10/10 無月光新月夜安達曼海，936 萬像素實拍底圖）。在 8× 廣域總覽（面積與下傳流量縮減 64 倍）下，拖曳拉桿比較傳統縮圖與 BreathFocus™ BSeq，並點擊或滑過任何一顆微光點，右側同步呈現 1:1 原始衛星像素（一亮＋一微暗次像素特徵）。',
+    kpi1: '傳統 INTER_AREA / 雙線性 8× 縮圖：40 顆 11.3σ 兩像素暗海微光全數消失',
+    kpi2: 'Max-Pool 8×：留住光點但把海面與雲層拉成滿天雪花白噪點',
+    kpi3: 'BreathFocus™ BSeq 8×：背景平順零雪花，對比度為 Max-Pool 的 2 倍',
+    kpi4: '單張 8× 總覽即涵蓋 64 個 1:1 畫面，大幅縮短跨多夜調檔與人工巡檢時間',
+    lbl_left: '左側對照方法（8× 縮圖）', lbl_ret: '目標位置標記', lbl_lock: '放大鏡鎖定模式',
+    btn_ret_on: '✓ 顯示綠圈標記（點擊切換）', btn_ret_off: '○ 已隱藏標記（點擊開啟）',
+    btn_lock_off: '滑鼠跟隨（點擊圖面可鎖定）', btn_lock_on: '🔒 已鎖定座標（點此解除）',
+    pill_right: 'BreathFocus™ BSeq 8× (97.5% · 31.2σ) ▶',
+    sl_l: '傳統法', sl_r: 'BreathFocus™',
+    loupe_h: '🔍 1:1 原始衛星像素放大鏡',
+    ro_coord: '原始中心像素 (1024×1024)', ro_geo: '衛星經緯度（區域對照）',
+    ro_type: '目標類型', ro_sig: '原圖中心訊號特徵',
+    loupe_tip: '操作提示：在左側 8× 總覽圖上移動或點擊任意亮點，即可在此確認 1:1 原始像素中的「一格亮像素＋一格微暗像素」真實樣貌；拉動中間綠色拉桿可瞬間對照傳統縮圖為何漏檢。',
+    jump_lbl: '⚡ 一鍵鎖定目標（直接跳到真實海面原拍光點或 11.3σ 校準搜救點，觀察 8× vs 1:1）：',
+    scope_html: '<strong>誠實工程邊界與資料聲明：</strong>本頁展示圖層全部為離線預先渲染之靜態結果（不揭露任何機密演算法或公式）。底圖取自美國 NOAA 公開 S3 之 <strong>Suomi NPP VIIRS-DNB-SDR</strong>（2026/10/10 新月無月光夜安達曼海真實掃描，Public Domain），畫面同時包含 <strong>海面真實未修改之 1–3 px 遠洋光點（Native）</strong> 與 <strong>40 顆 11.3σ 校準 2 像素微弱點光源（Calibrated 2-px）</strong>。<br>• <strong>BreathFocus™ 解決的是「前端不漏針」</strong>：於 8× 廣域總覽（64× 面積／頻寬縮減）下保留 97.5% 微光點且背景無噪點，大幅節省跨多夜調檔與人工巡檢時間。<br>• <strong>物理限制亦透明揭露</strong>：在 750 m/px 解析度下，單幀 1–2 像素光點無法僅靠形狀區分船隻或航空器；前端快篩出座標後，仍須搭配多日跨夜背景比對、AIS／ADS-B 航跡過濾或高解析衛星複檢。',
+    left_labels: {
+      area: '◀ INTER_AREA 8× (0.0% 召回 · 1.24σ)',
+      bilinear: '◀ Bilinear 8× (0.0% 召回 · 1.13σ)',
+      maxpool: '◀ Max-Pool 8× (97.5% · 15.9σ 雪花底噪)'
+    },
+    kind_native: '真實未修改海面光點',
+    kind_cal: '11.3σ 校準 2-px 微光點',
+    kind_free: '自由巡檢海面座標'
+  },
+  en: {
+    nav_home: '← Official Home', nav_demo: 'Offline Lab', nav_api: 'Cloud API', nav_sar: 'Maritime SAR 8× Lab',
+    hero_over: 'PUBLIC DOMAIN NOAA SUOMI NPP VIIRS DNB · NIGHTTIME MARITIME SAR TRIAGE · ZERO FORMULA DISCLOSURE',
+    hero_h1: 'Nighttime Maritime SAR Satellite (750 m/px): 8× Wide-Area Triage → 1:1 Raw Pixel Loupe',
+    hero_lead: 'Built on Public Domain NOAA Suomi NPP VIIRS Day/Night Band imagery (2026-10-10 moonless new-moon Andaman Sea pass, 9.36M-pixel swath). Drag the split slider at 8× overview (64× area & downlink cut) to compare standard downscalers vs. BreathFocus™ BSeq, and hover/click any faint light to inspect its exact 1:1 raw satellite pixels (1 bright + 1 dimmer sub-pixel pair).',
+    kpi1: 'Standard INTER_AREA / Bilinear 8×: all 40 calibrated 11.3σ 2-px ocean lights vanish completely',
+    kpi2: 'Max-Pool 8×: keeps targets but turns calm ocean & clouds into bright salt-and-pepper noise',
+    kpi3: 'BreathFocus™ BSeq 8×: silky clean background with 2× higher target SNR than Max-Pool',
+    kpi4: 'One 8× screen covers 64 full-res tiles — slashing multi-night I/O & analyst triage time',
+    lbl_left: 'Left Baseline (8× Overview)', lbl_ret: 'Target Reticles', lbl_lock: 'Loupe Lock Mode',
+    btn_ret_on: '✓ Show Reticles (Click to Toggle)', btn_ret_off: '○ Reticles Hidden (Click to Show)',
+    btn_lock_off: 'Follow Pointer (Click Map to Lock)', btn_lock_on: '🔒 Position Locked (Click to Unlock)',
+    pill_right: 'BreathFocus™ BSeq 8× (97.5% · 31.2σ) ▶',
+    sl_l: 'Baseline', sl_r: 'BreathFocus™',
+    loupe_h: '🔍 1:1 Raw Satellite Pixel Loupe',
+    ro_coord: 'Raw Center Pixel (1024×1024)', ro_geo: 'Approx. Geo Coords',
+    ro_type: 'Target Class', ro_sig: 'Raw Center Signal',
+    loupe_tip: 'Tip: Hover or click any faint dot on the 8× overview to inspect the exact 1:1 raw satellite pixels (1 bright + 1 dimmer adjacent pixel). Drag the green divider to see why standard 8× previews miss it.',
+    jump_lbl: '⚡ Quick-Jump Targets (Jump straight to real native ocean lights or calibrated 11.3σ 2-px SAR points):',
+    scope_html: '<strong>Honest Engineering Scope & Data Notice:</strong> All layers on this page are pre-rendered static images (zero formula or code disclosure). Base imagery is Public Domain NOAA <strong>Suomi NPP VIIRS-DNB-SDR</strong> (2026-10-10 moonless Andaman Sea pass), containing both <strong>real unedited 1–3 px ocean lights (Native)</strong> and <strong>40 calibrated 11.3σ 2-px faint point targets</strong>.<br>• <strong>What BreathFocus™ solves (Front-End Triage)</strong>: Retains 97.5% of faint 2-px ocean lights at 8× (64× area/bandwidth cut) on a clean, noise-free background.<br>• <strong>Physical Limit Disclosed Transparently</strong>: At 750 m/px, a single-frame 1–2 px light cannot distinguish vessel vs. aircraft by shape alone; downstream multi-night differencing, AIS/ADS-B filtering, or high-res tasking remains necessary.',
+    left_labels: {
+      area: '◀ INTER_AREA 8× (0.0% Recall · 1.24σ)',
+      bilinear: '◀ Bilinear 8× (0.0% Recall · 1.13σ)',
+      maxpool: '◀ Max-Pool 8× (97.5% · 15.9σ Noisy BG)'
+    },
+    kind_native: 'Real Native Ocean Light (Unedited)',
+    kind_cal: 'Calibrated 11.3σ 2-px SAR Point',
+    kind_free: 'Free Ocean Cursor Inspection'
+  }
+};
+
+function setLang(l) {
+  LANG = l;
+  document.getElementById('btn-zh').classList.toggle('active', l === 'zh');
+  document.getElementById('btn-en').classList.toggle('active', l === 'en');
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (!I18N[l][k]) return;
+    if (k === 'scope_html') el.innerHTML = I18N[l][k];
+    else el.textContent = I18N[l][k];
+  });
+  updateButtons();
+  renderAll();
+}
+
+function updateButtons() {
+  const bRet = document.getElementById('btn-reticles');
+  bRet.classList.toggle('active', showReticles);
+  bRet.textContent = showReticles ? I18N[LANG].btn_ret_on : I18N[LANG].btn_ret_off;
+  const bLock = document.getElementById('btn-lock');
+  bLock.classList.toggle('active', loupeLocked);
+  bLock.textContent = loupeLocked ? I18N[LANG].btn_lock_on : I18N[LANG].btn_lock_off;
+}
+
+function toggleReticles() { showReticles = !showReticles; updateButtons(); renderAll(); }
+function toggleLock() { loupeLocked = !loupeLocked; updateButtons(); }
+
+function setSplit(val) {
+  splitPct = Math.max(0, Math.min(100, Number(val)));
+  document.getElementById('split-range').value = splitPct;
+  document.getElementById('split-div').style.left = splitPct + '%';
+  renderStage();
+}
+
+function renderStage() {
+  const cv = document.getElementById('cv-stage');
+  const ctx = cv.getContext('2d');
+  const mode = document.getElementById('left-mode').value;
+  document.getElementById('pill-left').textContent = I18N[LANG].left_labels[mode];
+
+  if (!IMGS[mode] || !IMGS.bseq) return;
+  const W = cv.width, H = cv.height;
+  const cutX = Math.round((splitPct / 100) * W);
+
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, W, H);
+
+  // Left half: baseline
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, cutX, H);
+  ctx.clip();
+  ctx.drawImage(IMGS[mode], 0, 0, W, H);
+  ctx.restore();
+
+  // Right half: BreathFocus BSeq 8x
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(cutX, 0, W - cutX, H);
+  ctx.clip();
+  ctx.drawImage(IMGS.bseq, 0, 0, W, H);
+  ctx.restore();
+
+  // Target reticles
+  if (showReticles && targets.length) {
+    targets.forEach(t => {
+      const px = ((Math.floor(t.c / 8) + 0.5) / 128) * W;
+      const py = ((Math.floor(t.r / 8) + 0.5) / 128) * H;
+      ctx.beginPath();
+      ctx.arc(px, py, t.kind === 'native_ocean' ? 9 : 7, 0, Math.PI * 2);
+      ctx.strokeStyle = t.kind === 'native_ocean' ? 'rgba(96, 165, 250, 0.9)' : 'rgba(52, 211, 153, 0.65)';
+      ctx.lineWidth = (activeTarget && activeTarget.id === t.id) ? 2.5 : 1.1;
+      ctx.stroke();
+    });
+  }
+
+  // Active loupe box footprint (32x32 raw px = 4x4 downscaled cells -> 16x16 on 512px canvas)
+  const fx = (focusC / 1024) * W;
+  const fy = (focusR / 1024) * H;
+  ctx.strokeStyle = '#FACC15';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(fx - 8, fy - 8, 16, 16);
+}
+
+function renderLoupe() {
+  const cv = document.getElementById('loupe-cv');
+  const ctx = cv.getContext('2d');
+  if (!IMGS.raw) return;
+
+  const win = 32; // 32x32 raw pixels (24 km x 24 km)
+  const half = win / 2;
+  const sx = Math.max(0, Math.min(1024 - win, Math.round(focusC - half)));
+  const sy = Math.max(0, Math.min(1024 - win, Math.round(focusR - half)));
+
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.drawImage(IMGS.raw, sx, sy, win, win, 0, 0, cv.width, cv.height);
+
+  // Subtle 1:1 pixel grid
+  const step = cv.width / win;
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let i = 1; i < win; i++) {
+    const p = Math.round(i * step) + 0.5;
+    ctx.moveTo(p, 0); ctx.lineTo(p, cv.height);
+    ctx.moveTo(0, p); ctx.lineTo(cv.width, p);
+  }
+  ctx.stroke();
+
+  // Center crosshair around exact target pixel
+  const cx = (focusC - sx + 0.5) * step;
+  const cy = (focusR - sy + 0.5) * step;
+  ctx.strokeStyle = 'rgba(52, 211, 153, 0.9)';
+  ctx.lineWidth = 1.6;
+  ctx.strokeRect(cx - step * 1.4, cy - step * 1.4, step * 2.8, step * 2.8);
+
+  // Update readouts
+  document.getElementById('ro-px').textContent = `r=${Math.round(focusR)}, c=${Math.round(focusC)}`;
+  if (activeTarget) {
+    document.getElementById('ro-geo').textContent = `${activeTarget.lat.toFixed(3)}°N, ${activeTarget.lon.toFixed(3)}°E`;
+    document.getElementById('ro-kind').textContent = activeTarget.kind === 'native_ocean' ? I18N[LANG].kind_native : I18N[LANG].kind_cal;
+    document.getElementById('ro-sig').textContent = `${activeTarget.snr}σ · ${activeTarget.rad_peak} / ${activeTarget.rad_adj} nW`;
+  } else {
+    const approxLat = (9.27 - (focusR / 1024) * (9.27 - 1.49)).toFixed(2);
+    const approxLon = (89.97 + (focusC / 1024) * (98.39 - 89.97)).toFixed(2);
+    document.getElementById('ro-geo').textContent = `${approxLat}°N, ${approxLon}°E`;
+    document.getElementById('ro-kind').textContent = I18N[LANG].kind_free;
+    document.getElementById('ro-sig').textContent = '1:1 Raw VIIRS DNB (750 m/px)';
+  }
+}
+
+function renderAll() {
+  renderStage();
+  renderLoupe();
+}
+
+function jumpToTarget(t, chipEl) {
+  activeTarget = t;
+  focusR = t.r;
+  focusC = t.c;
+  loupeLocked = true;
+  updateButtons();
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+  if (chipEl) chipEl.classList.add('selected');
+  // Position slider near the target so both sides are easy to inspect
+  const pct = Math.max(15, Math.min(85, Math.round((t.c / 1024) * 100) - 8));
+  setSplit(pct);
+  renderAll();
+}
+
+function buildChips() {
+  const row = document.getElementById('chip-row');
+  row.innerHTML = '';
+  const natives = targets.filter(t => t.kind === 'native_ocean');
+  const cals = targets.filter(t => t.kind === 'calibrated_2px').slice(0, 6);
+
+  natives.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip native';
+    b.textContent = `🌊 Native #${i + 1} (${t.snr}σ)`;
+    b.onclick = () => jumpToTarget(t, b);
+    row.appendChild(b);
+  });
+  cals.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip sar';
+    b.textContent = `✦ SAR 2-px #${i + 1} (${t.snr}σ)`;
+    b.onclick = () => jumpToTarget(t, b);
+    row.appendChild(b);
+    if (i === 0) {
+      // Initial selection
+      setTimeout(() => jumpToTarget(t, b), 60);
+    }
+  });
+}
+
+// Pointer interactions on split-box
+const splitBox = document.getElementById('split-box');
+const handle = document.getElementById('split-handle');
+handle.addEventListener('pointerdown', e => { draggingSlider = true; e.stopPropagation(); });
+window.addEventListener('pointerup', () => { draggingSlider = false; });
+
+function coordsFromEvent(e) {
+  const rect = splitBox.getBoundingClientRect();
+  const x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  const y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+  return { x, y };
+}
+
+splitBox.addEventListener('pointermove', e => {
+  const { x, y } = coordsFromEvent(e);
+  if (draggingSlider) {
+    setSplit(x * 100);
+    return;
+  }
+  if (!loupeLocked) {
+    focusC = Math.round(x * 1023);
+    focusR = Math.round(y * 1023);
+    // Snap to nearby target if within 16 raw px
+    activeTarget = targets.find(t => Math.hypot(t.r - focusR, t.c - focusC) < 16) || null;
+    if (activeTarget) { focusR = activeTarget.r; focusC = activeTarget.c; }
+    renderAll();
+  }
+});
+
+splitBox.addEventListener('click', e => {
+  if (draggingSlider) return;
+  const { x, y } = coordsFromEvent(e);
+  focusC = Math.round(x * 1023);
+  focusR = Math.round(y * 1023);
+  activeTarget = targets.find(t => Math.hypot(t.r - focusR, t.c - focusC) < 20) || null;
+  if (activeTarget) { focusR = activeTarget.r; focusC = activeTarget.c; }
+  loupeLocked = true;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+  updateButtons();
+  renderAll();
+});
+
+// Load all pre-rendered images & target metadata
+async function init() {
+  const entries = Object.entries(IMG_PATHS);
+  await Promise.all(entries.map(([k, src]) => new Promise(res => {
+    const im = new Image();
+    im.onload = () => { IMGS[k] = im; res(); };
+    im.onerror = () => res();
+    im.src = src;
+  })));
+  try {
+    const resp = await fetch('assets/sar/targets.json');
+    targets = await resp.json();
+  } catch (_) { targets = []; }
+  buildChips();
+  renderAll();
+}
+init();
+</script>
+</body>
+</html>

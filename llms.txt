@@ -24,6 +24,7 @@
 - [Official Website (ZH / EN)](https://breathfocus.net/): Product overview, v2.5 highlights, 5 application domains, honest benchmarks, and collaboration options.
 - [Live Taiwan Cloud REST API v2.5 Workbench](https://breathfocus.net/api.html): Keyless live browser workbench connected to Google Cloud Run Taiwan (asia-east1 · C++17 AVX-512) with 4-way side-by-side comparison (Nearest, Gaussian, Lanczos-3, BreathFocus v2.5) and 1:1 untouched pixel loupe.
 - [Interactive Offline Visual Lab](https://breathfocus.net/demo.html): 100% local in-browser visual comparison (zero upload) using royalty-free NASA / CC0 imagery and local photo upload.
+- [Nighttime Maritime SAR 8x Triage Lab](https://breathfocus.net/sar.html): Public Domain NOAA Suomi NPP VIIRS Day/Night Band interactive 8x-to-1:1 maritime triage demo (97.5% recall at 31.2σ clean background vs INTER_AREA/Bilinear 0.0% and Max-Pool 15.9σ).
 - [B2B Sales Deck Downloads (ZH / EN / JA PDF)](https://breathfocus.net/downloads.html): 24-slide non-confidential product deck in Traditional Chinese, English, and Japanese.
 - [Swagger OpenAPI Documentation](https://breathfocus-api-dm54qs7uxa-de.a.run.app/docs): Interactive REST API specification for `/health`, `/v25/pyramid/downscale`, `/v1/pyramid/downscale`, `/v1/stream/decimate`, `/v1/stream/kde`, and `/v1/volume/downscale2x`.
 - [Expanded AI Reference (`llms-full.txt`)](https://breathfocus.net/llms-full.txt): Detailed FAQ, comparison matrix, and API integration guide for LLMs and engineering evaluators.

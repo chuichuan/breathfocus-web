@@ -90,10 +90,10 @@ header.site-nav {
 .brand-mark { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; }
 .brand-mark sup { font-size: 0.62rem; font-weight: 700; color: var(--accent-cobalt); margin-left: 1px; }
 .brand-sub { font-size: 0.76rem; font-weight: 600; color: var(--ink-muted); letter-spacing: 0.04em; text-transform: uppercase; }
-.nav-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
 .nav-links a {
-  text-decoration: none; font-size: 0.88rem; font-weight: 600; color: var(--ink-secondary);
-  padding: 6px 10px; border-radius: 8px; transition: all 0.16s ease;
+  text-decoration: none; font-size: 0.83rem; font-weight: 600; color: var(--ink-secondary);
+  padding: 6px 8px; border-radius: 8px; white-space: nowrap; transition: all 0.16s ease;
 }
 .nav-links a:hover { color: var(--ink-primary); background: rgba(20, 26, 36, 0.05); }
 .nav-links a.active { color: var(--accent-cobalt); background: var(--accent-cobalt-soft); }
@@ -104,6 +104,7 @@ header.site-nav {
   padding: 7px 13px; border-radius: 999px; transition: all 0.16s ease;
 }
 .nav-contact:hover { border-color: var(--accent-cobalt); color: var(--accent-cobalt); }
+@media (max-width: 1360px) { .brand-sub { display: none; } }
 
 /* Page Header — FULL WIDTH ALIGNED */
 .page-hero {
@@ -189,7 +190,7 @@ section.band.alt { background: var(--bg-surface); }
 
 /* Preset Full-Color Image Strip */
 .sample-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px;
 }
 .sample-card {
   display: flex; align-items: center; gap: 11px; padding: 9px 11px;
@@ -432,6 +433,7 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
       <a href="index.html" data-i18n="nav_home">← 返回官方主頁</a>
       <a href="demo.html" data-i18n="nav_demo">互動離線示範 ↗</a>
       <a href="api.html" class="active" data-i18n="nav_api">線上雲端 API 實測</a>
+      <a href="sar.html" data-i18n="nav_sar">海事衛星搜救 8× ↗</a>
       <a href="downloads.html" data-i18n="nav_dl">簡報下載</a>
       <a href="index.html#patents" data-i18n="nav_ip">專利與授權</a>
     </nav>
@@ -537,6 +539,10 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
           <button type="button" class="sample-card" onclick="loadApiPreset('assets/samples/sample_astronaut.jpg', 'sample_astronaut.jpg', this)">
             <img src="assets/samples/sample_astronaut.jpg" alt="Astronaut">
             <div><div class="stitle">NASA 太空人高對比</div><div class="ssub">512×512 · Public Domain</div></div>
+          </button>
+          <button type="button" class="sample-card" onclick="loadApiPreset('assets/samples/sample_viirs_maritime.png', 'sample_viirs_maritime.png', this)">
+            <img src="assets/samples/sample_viirs_maritime.png" alt="NOAA VIIRS Nighttime Ocean">
+            <div><div class="stitle">NOAA 夜間海事衛星</div><div class="ssub">768×768 · Public Domain</div></div>
           </button>
         </div>
 
@@ -1673,7 +1679,7 @@ let PAGE_LANG = (() => {
 const API_I18N = {
   zh: {
     page_title: '台灣雲端網路 API v2.5 實測與四法對比平台 | BreathFocus™',
-    nav_home: '← 返回官方主頁', nav_demo: '互動離線示範 ↗', nav_api: '線上網路 API 測試', nav_dl: '簡報下載', nav_ip: '專利與合作',
+    nav_home: '← 返回官方主頁', nav_demo: '互動離線示範 ↗', nav_api: '線上網路 API 測試', nav_sar: '海事衛星搜救 8× ↗', nav_dl: '簡報下載', nav_ip: '專利與合作',
     hero_over: 'LIVE CLOUD REST API · GOOGLE CLOUD RUN (ASIA-EAST1 TAIWAN) · BREATHFOCUS™ v2.5.0 (C++17 AVX-512)',
     hero_h1: 'BreathFocus™ v2.5 台灣雲端 API 實機上傳工作台（四法同場對比・C++17 原生黑盒）',
     hero_lead: '直接連線至部署於 Google Cloud Run 台灣機房（asia-east1 · 原生 C++17 AVX-512）的最新 BreathFocus™ v2.5.0 黑盒引擎！免金鑰即可實測 2×～64× 任意整數倍率與 visual（預設自然）／crisp（清晰零假環）／detection（微目標 AOI）三種零負旁瓣模式，單次點擊即同場比對「直接分差取樣」「高斯濾波」「Lanczos-3」與「BreathFocus™ v2.5」四張無損輸出（科學線性測光限免費 Key 以防止脈衝反推）。離線編譯黑盒原生 SDK（Linux / Win64 / ARM64，核心數列與公式採營業秘密保護）歡迎合作夥伴直接來信索取評估！',
@@ -1704,7 +1710,7 @@ const API_I18N = {
   },
   en: {
     page_title: 'Taiwan Cloud Network API v2.5 & 4-Way Comparator | BreathFocus™',
-    nav_home: '← Official Home', nav_demo: 'Offline Visual Lab ↗', nav_api: 'Cloud Network API', nav_dl: 'Sales Deck', nav_ip: 'IP & Collaboration',
+    nav_home: '← Official Home', nav_demo: 'Offline Visual Lab ↗', nav_api: 'Cloud Network API', nav_sar: 'Maritime SAR 8× ↗', nav_dl: 'Sales Deck', nav_ip: 'IP & Collaboration',
     hero_over: 'LIVE CLOUD REST API · GOOGLE CLOUD RUN (ASIA-EAST1 TAIWAN) · BREATHFOCUS™ v2.5.0 (C++17 AVX-512)',
     hero_h1: 'BreathFocus™ v2.5 Taiwan Cloud API Workbench (4-Way Live Compare · Native C++17 Black-Box)',
     hero_lead: 'Connected directly to our live BreathFocus™ v2.5.0 native C++17 AVX-512 black-box engine on Google Cloud Run Taiwan (asia-east1). Test arbitrary 2×–64× scaling and visual (default), crisp, and detection zero-halo modes keyless right in your browser (scientific linear mode requires a free evaluation Key to guard against impulse probing). Offline compiled v2.5 black-box SDKs (Linux x64 / Win64 / ARM64; core sequences and formulas remain trade-secret) are available on request.',

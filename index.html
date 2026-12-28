@@ -1096,7 +1096,8 @@ footer.site-footer {
   padding: 7px 14px; border-radius: 999px;
 }
 .footer-contact-pill:hover { background: rgba(16,185,129,0.24); color: #FFFFFF; }
-@media (max-width: 860px) { .launchpad-grid { grid-template-columns: 1fr; } .nav-contact-pill { flex-shrink: 0;  display: none; } }
+@media (max-width: 1360px) { .brand-sub { display: none; } }
+@media (max-width: 860px) { .launchpad-grid { grid-template-columns: 1fr; } .sar-launch-inner { grid-template-columns: 1fr !important; } .nav-contact-pill { flex-shrink: 0;  display: none; } }
 
 .deck-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .deck-card {
@@ -1264,6 +1265,7 @@ footer.site-footer {
       <a href="#benchmarks" data-i18n="nav_bench">實測與邊界</a>
       <a href="demo.html" target="_blank" rel="noopener" data-i18n="nav_demo">離線示範 ↗</a>
       <a href="api.html" target="_blank" rel="noopener" data-i18n="nav_api">網路 API 測試 ↗</a>
+      <a href="sar.html" target="_blank" rel="noopener" data-i18n="nav_sar">海事衛星搜救 8× ↗</a>
       <a href="downloads.html" data-i18n="nav_dl">簡報下載</a>
       <a href="#patents" data-i18n="nav_ip">專利與合作</a>
     </nav>
@@ -1516,6 +1518,24 @@ footer.site-footer {
           </div>
         </div>
       </div>
+
+      <div class="launch-card dark" style="margin-top:24px;background:linear-gradient(135deg,#0B1120 0%,#0F2929 100%);border-color:rgba(52,211,153,0.34);">
+        <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;" class="sar-launch-inner">
+          <div>
+            <div class="overline mono" style="color:#5EEAD4;margin-bottom:6px;">TESTBENCH 03 · PUBLIC DOMAIN NOAA SUOMI NPP VIIRS DNB · 8× → 1:1 LOUPE</div>
+            <h3 style="font-size:1.32rem;font-weight:800;margin-bottom:10px;color:#FFFFFF;" data-i18n="lc3_h3">夜間海事衛星 8× 廣域搜救實驗室（附 1:1 原始像素放大鏡）</h3>
+            <p style="font-size:0.92rem;color:#CBD5E1;margin-bottom:14px;" data-i18n="lc3_p">
+              採用美國 NOAA 公開 Suomi NPP VIIRS 夜間波段（750 m/px、新月夜安達曼海實拍底圖），實測 8× 廣域總覽（64 倍面積與流量縮減）下 1–2 像素極微弱暗海光點：傳統 INTER_AREA／雙線性召回率直接歸零（0.0%），Max-Pool 背景炸滿雪花噪點（15.9σ），BreathFocus™ BSeq 在純淨無噪背景下保留 97.5%（31.2σ）並可一鍵切回 1:1 原始像素複檢。
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="sar.html" target="_blank" rel="noopener" class="btn-primary" style="background:#34D399;color:#052E16;font-weight:800;" data-i18n="lc3_btn">開啟夜間海事衛星 8× 互動實驗室 ↗</a>
+            </div>
+          </div>
+          <div>
+            <img src="assets/pyr_viirs_sar.webp" alt="NOAA Suomi NPP VIIRS Nighttime Maritime SAR 8x Triage Comparison" style="width:100%;border-radius:10px;border:1px solid rgba(148,163,184,0.28);display:block;">
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1629,7 +1649,7 @@ footer.site-footer {
 </footer>
 
 <script>
-const IMG_SRCS = {"v25_bench": "assets/v25_blackbox_bench.webp", "array_mimo": "assets/array_mimo.webp", "array_multi": "assets/array_multi.webp", "net_128k": "assets/net_128k.webp", "pyr_hubble": "assets/pyr_hubble.webp", "pyr_sat": "assets/pyr_sat.webp", "pyr_sem": "assets/pyr_sem.webp", "stream_tsdb": "assets/stream_tsdb.webp", "stream_rf": "assets/stream_rf.webp", "stream_ecg": "assets/stream_ecg.webp", "power_ndt": "assets/power_ndt.webp", "vol_3d": "assets/vol_3d.webp", "vol_cells": "assets/vol_cells.webp", "fourier_zh": "assets/fourier_zh.webp", "fourier_en": "assets/fourier_en.webp"};
+const IMG_SRCS = {"v25_bench": "assets/v25_blackbox_bench.webp", "array_mimo": "assets/array_mimo.webp", "array_multi": "assets/array_multi.webp", "net_128k": "assets/net_128k.webp", "pyr_hubble": "assets/pyr_hubble.webp", "pyr_sat": "assets/pyr_sat.webp", "pyr_sem": "assets/pyr_sem.webp", "pyr_viirs_sar": "assets/pyr_viirs_sar.webp", "stream_tsdb": "assets/stream_tsdb.webp", "stream_rf": "assets/stream_rf.webp", "stream_ecg": "assets/stream_ecg.webp", "power_ndt": "assets/power_ndt.webp", "vol_3d": "assets/vol_3d.webp", "vol_cells": "assets/vol_cells.webp", "fourier_zh": "assets/fourier_zh.webp", "fourier_en": "assets/fourier_en.webp"};
 
 let currentLang = (() => {
   try {
@@ -1654,6 +1674,7 @@ const UI_TEXT = {
     nav_bench: '實測與邊界',
     nav_demo: '離線示範 ↗',
     nav_api: '網路 API 測試 ↗',
+    nav_sar: '海事衛星搜救 8× ↗',
     nav_dl: '簡報下載',
     hero_h1: 'BreathFocus™ v2.5 原生黑盒多尺度引擎：任意整數倍率、嚴格零假黑環、多模式跨平台 C++17 SDK',
     cta_demo: '開啟全彩離線示範 ↗',
@@ -1675,8 +1696,8 @@ const UI_TEXT = {
     bmt_3d: '家族 D · 3D 體積與時空濾波',
     bmt_llm: '家族 A · 128K 稀疏索引結構',
     bmt_rf: '家族 A · 非週期同心圓陣列（附邊界）',
-    tools_h2: '公開黑盒測試入口：本機離線示範、台灣雲端網路 API ＆ v2.5 黑盒 SDK',
-    tools_p: '核心演算法與公式全面保密，但效果歡迎直接實測！線上提供「瀏覽器離線示範」與「Google Cloud Run 台灣機房 BreathFocus™ v2.5 雲端網路 API（原生 C++17 AVX-512，免金鑰直測任意 2×～64× 與零假環多輸出模式）」；若想本機部署離線「BreathFocus™ v2.5 編譯黑盒原生 SDK（Linux x64 / Windows x64 / ARM64，不含原始碼）」，歡迎直接來信免費索取評估包！',
+    tools_h2: '公開黑盒測試入口：本機離線示範、台灣雲端網路 API ＆ 夜間海事衛星 8× 搜救',
+    tools_p: '核心演算法與公式全面保密，但效果歡迎直接實測！線上提供「瀏覽器離線示範」、「Google Cloud Run 台灣機房 BreathFocus™ v2.5 雲端網路 API（原生 C++17 AVX-512，免金鑰直測任意 2×～64× 與零假環多輸出模式）」與「NOAA 夜間海事衛星 8× 廣域搜救實驗室」；若想本機部署離線黑盒 SDK，歡迎直接來信免費索取評估包！',
     lc1_h3: '互動離線示範實驗室（全彩無版權影像）',
     lc1_p: '內建 4 張 NASA Public Domain／CC0 全彩真實影像（哈伯深空星場、眼底微血管、火箭發射架、太空人），並支援上傳您自己的全彩照片（僅於本機瀏覽器運算，不上傳伺服器），即時並排檢視不同縮放演算法的振鈴、細節與背景取捨，外加 1D、3D 切片與陣列方向圖互動模擬。',
     lc1_btn: '開啟互動離線示範實驗室 ↗',
@@ -1688,6 +1709,9 @@ const UI_TEXT = {
     tag4: 'Linux / Win64 / ARM64 零相依',
     lc2_btn: '開啟台灣雲端網路 API 測試 ↗',
     lc2_docs: 'Swagger API 文件 ↗',
+    lc3_h3: '夜間海事衛星 8× 廣域搜救實驗室（附 1:1 原始像素放大鏡）',
+    lc3_p: '採用美國 NOAA 公開 Suomi NPP VIIRS 夜間波段（750 m/px、新月夜安達曼海實拍底圖），實測 8× 廣域總覽（64 倍面積與流量縮減）下 1–2 像素極微弱暗海光點：傳統 INTER_AREA／雙線性召回率直接歸零（0.0%），Max-Pool 背景炸滿雪花噪點（15.9σ），BreathFocus™ BSeq 在純淨無噪背景下保留 97.5%（31.2σ）並可一鍵切回 1:1 原始像素複檢。',
+    lc3_btn: '開啟夜間海事衛星 8× 互動實驗室 ↗',
     ct_h3: '有興趣合作？歡迎直接索取 v2.5 黑盒 SDK 測試包或預約技術交流',
     ct_p: '發明人直接技術對接（朱奕全 / I-Chuan Chu，台灣台北）｜核心全程黑盒保護，願意合作的團隊都歡迎聊聊',
     ct_key: '✉ 索取 v2.5 黑盒 SDK 測試包 / 洽談合作',
@@ -1745,6 +1769,7 @@ const UI_TEXT = {
     nav_bench: 'Benchmarks',
     nav_demo: 'Offline Lab ↗',
     nav_api: 'Cloud API ↗',
+    nav_sar: 'Maritime SAR 8× ↗',
     nav_dl: 'Sales Deck',
     hero_h1: 'BreathFocus™ v2.5 Native Black-Box Multi-Scale Engine: Arbitrary Scales, Zero Halos, Zero-Dep C++17 SDK',
     cta_demo: 'Open Full-Color Offline Lab ↗',
@@ -1766,8 +1791,8 @@ const UI_TEXT = {
     bmt_3d: 'Family D · 3D Volumetric & 2D+T',
     bmt_llm: 'Family A · 128K Sparse Indexing',
     bmt_rf: 'Family A · Aperiodic Concentric Arrays',
-    tools_h2: 'Public Black-Box Evaluation: Offline Lab, Taiwan Cloud API & Compiled v2.5 SDK',
-    tools_p: 'Core sequences and formulas remain strictly trade-secret, while measurable outputs are open for testing! Try our in-browser Offline Lab and live Taiwan Cloud API v2.5 (native C++17 AVX-512, arbitrary 2×–64× & zero-halo output modes), or email us for offline compiled v2.5 black-box SDK evaluation packages (Linux x64 / Win64 / ARM64).',
+    tools_h2: 'Public Black-Box Evaluation: Offline Lab, Taiwan Cloud API & Maritime SAR 8×',
+    tools_p: 'Core sequences and formulas remain strictly trade-secret, while measurable outputs are open for testing! Try our in-browser Offline Lab, live Taiwan Cloud API v2.5 (native C++17 AVX-512, arbitrary 2×–64× & zero-halo modes), and Public Domain NOAA Suomi NPP Nighttime Maritime SAR 8× Triage Lab, or email us for offline compiled v2.5 black-box SDKs.',
     lc1_h3: 'Interactive Offline Visual Lab (Full-Color Public Domain)',
     lc1_p: 'Includes 4 royalty-free NASA / CC0 full-color images plus local photo upload (100% in-browser compute, zero upload). Compare ringing, detail retention, and background trade-offs with a 1:1 pixel loupe, plus 1D, 3D slice, and array-factor visualizers.',
     lc1_btn: 'Launch Offline Visual Lab ↗',
@@ -1779,6 +1804,9 @@ const UI_TEXT = {
     tag4: 'Linux / Win64 / ARM64 Zero-Dep',
     lc2_btn: 'Launch Cloud Network API ↗',
     lc2_docs: 'Swagger API Docs ↗',
+    lc3_h3: 'Nighttime Maritime SAR 8× Triage Lab (with 1:1 Raw Pixel Loupe)',
+    lc3_p: 'Built on Public Domain NOAA Suomi NPP VIIRS Day/Night Band imagery (750 m/px moonless Andaman Sea). At 8× wide-area overview (64× area & bandwidth cut), INTER_AREA/Bilinear erase 100% of 11.3σ 2-px lights (0.0% recall), Max-Pool floods clouds with noise (15.9σ), while BreathFocus™ BSeq retains 97.5% at 31.2σ SNR with instant 1:1 pixel verification.',
+    lc3_btn: 'Launch Maritime SAR 8× Triage Lab ↗',
     ct_h3: 'Interested in Collaborating? Request the v2.5 Black-Box SDK or Cloud Trial',
     ct_p: 'Direct technical contact with the inventor (I-Chuan Chu, Taipei, Taiwan) | Core strictly black-box protected; open to practical partnerships',
     ct_key: '✉ Request v2.5 Black-Box SDK / Collaborate',
@@ -1839,7 +1867,8 @@ const ENGINES = {
         '四大零假環輸出模式（一庫通吃多場景）：自然視覺模式將太空人 8× 背景誤差較初代 v1.0 大降 70.9%（6.80% → 1.98%）；科學線性模式嚴格通量守恆（哈伯 8× 1.22% 優於 Lanczos 1.31%）；微目標檢測模式保留亮暗孤立細節；選配清晰化模式讓邊緣銳利度提升 +20%～27% 且維持嚴格 0.00% 假黑環、無十字星芒臂。',
         '任意整數倍率精確一致（2× ～ 64×）：不再受限於傳統 2×/4×/8×，189/189 組外部驗證全數達標且嚴格 0.00% 負旁瓣；針對高頻細密紋理另提供深抗混疊模式（5×～32× 高頻阻帶額外加深 ≥33.83 dB，5×～64× ≥26.96 dB）。',
         '多尺度批次提速 2.16× ＋ 極速分析選項：一次輸出 8 組解析度金字塔（4K RGB）耗時由 680.6 ms 降至 315.0 ms 且與逐一計算位元精確一致；針對高速感測與機器分析另提供極速分析模式（4K 161.9 ms，非人眼攝影顯示用）。',
-        '零外部相依原生黑盒 SDK：無 OpenCV、無 GPL 授權風險，支援 Linux x64 / Windows x64 / ARM64，可直接整合進邊緣監控（如原圖 RoI 預篩＋1:1 裁切）、AOI 檢測與跨倍率量測管線。'
+        '零外部相依原生黑盒 SDK：無 OpenCV、無 GPL 授權風險，支援 Linux x64 / Windows x64 / ARM64，可直接整合進邊緣監控（如原圖 RoI 預篩＋1:1 裁切）、AOI 檢測與跨倍率量測管線。',
+        '夜間海事搜救氣象衛星（NOAA Suomi NPP VIIRS DNB 750 m/px，縮 8 倍＝64 倍面積與流量縮減）：40 顆 11.3σ 兩像素暗海微光點保留率 97.5%（31.2σ，比 Max-Pool 乾淨 2 倍），傳統 INTER_AREA 與雙線性召回率則歸零（0.0%）。'
       ],
       scope: '誠實工程邊界：在同等誤報率單點偵測上，與免費「高斯／二項式＋顯著混合、StackBlur、MaxPool」表現打平或互有勝負；4K 單趟純速度 OpenCV Lanczos4（152.9 ms）仍略快於極速分析模式（161.9 ms）；直接接在未重訓 COCO YOLO 前面不會提升 mAP（建議用於原圖 RoI 觸發＋1:1 裁切送入 YOLO）；極速分析模式僅供感測分析，不作人眼攝影顯示。',
       kpis: [
@@ -1849,6 +1878,7 @@ const ENGINES = {
       ],
       visuals: [
         { key: 'v25_bench', label: '★ v2.5 原生黑盒實測成績總覽（2D / 多模式 / 1D / 邊界）', cap: 'BreathFocus™ v2.5 外部可驗證實測總覽：8 倍率 4K 吞吐與 Lanczos4 公平對照、視覺與清晰化模式 0% 假環實測、2×～64× 任意倍率驗證，以及黑盒 SDK 規格與誠實邊界（無任何核心公式揭露）。' },
+        { key: 'pyr_viirs_sar', label: '夜間海事搜救 VIIRS 8×', cap: 'NOAA Suomi NPP VIIRS 夜間波段新月夜安達曼海實測（8×＝64 倍面積與頻寬縮減）：傳統 INTER_AREA／雙線性讓 11.3σ 兩像素暗海光點完全消失（0.0%），Max-Pool 背景炸滿雪花（15.9σ），BreathFocus™ BSeq 在純淨無噪背景下保留 97.5%（31.2σ）。' },
         { key: 'pyr_hubble', label: 'NASA 哈伯深空星圖 8× 對照', cap: 'NASA 哈伯深空 8× 縮圖對照（vs. 純線性高斯與帶負旁瓣之 Lanczos-3）：展現零負旁瓣下之暗星保留特性。' },
         { key: 'pyr_sem', label: '180nm 晶圓 SEM / DeepPCB 對照', cap: '180 nm SEM 與 DeepPCB 縮圖對照（vs. 純線性基準）：呈現微粒保留與無假黑環特性。' },
         { key: 'pyr_sat', label: '衛星道路與 SAR 16× 對照', cap: '衛星光學道路與海面 SAR 16× 縮圖對照（vs. 純線性縮圖基準）。' }
@@ -1862,7 +1892,8 @@ const ENGINES = {
         '4 Zero-Halo Output Modes in One Binary: Natural Visual cuts Astronaut 8× background RMSE by 70.9% vs v1.0 (6.80% → 1.98%); Scientific Linear preserves exact flux (Hubble 8× 1.22% vs Lanczos 1.31%); Detection/AOI locks bright & dark micro-targets; optional Crisp mode boosts edge sharpness +20–27% with strict 0.00% halo overshoot and zero starburst arms.',
         'Arbitrary Integer Scales (2× to 64×): Not restricted to powers of 2—189/189 external test configs verified with strict 0.00% negative halos; optional deep anti-aliasing mode adds ≥33.83 dB high-frequency attenuation across 5×–32× (≥26.96 dB across 5×–64×).',
         '2.16× Multi-Scale Speedup + Fast Analysis Mode: 8-scale 4K RGB pyramid drops from 680.6 ms to 315.0 ms with bit-exact equivalence; a dedicated Fast Analysis Mode hits 161.9 ms at 4K for machine sensing/analysis (not human display).',
-        'Zero-Dependency Compiled Black-Box SDK: No OpenCV or GPL; runs natively on Linux x64 / Windows x64 / ARM64 for edge surveillance RoI triggers, AOI inspection, and multi-scale metrology.'
+        'Zero-Dependency Compiled Black-Box SDK: No OpenCV or GPL; runs natively on Linux x64 / Windows x64 / ARM64 for edge surveillance RoI triggers, AOI inspection, and multi-scale metrology.',
+        'Nighttime Maritime SAR (NOAA Suomi NPP VIIRS DNB 750 m/px @ 8× = 64× area/bandwidth cut): 97.5% recall at 31.2σ SNR (2× cleaner than Max-Pool) on 11.3σ 2-px faint ocean lights where INTER_AREA & Bilinear drop to 0.0%.'
       ],
       scope: 'Honest Engineering Scope: Raw equal-FA point recall ties free Gaussian/Binomial + saliency, StackBlur, and MaxPool; single-pass 4K OpenCV Lanczos4 (152.9 ms) remains slightly faster than Fast Analysis Mode (161.9 ms); do not feed downscales ahead of untrained COCO YOLO (use for original-res RoI triggering + 1:1 crop instead); Fast Analysis Mode is for sensing/analysis, not human visual display.',
       kpis: [
@@ -1872,6 +1903,7 @@ const ENGINES = {
       ],
       visuals: [
         { key: 'v25_bench', label: '★ v2.5 Black-Box External Benchmarks (2D / Modes / 1D / Scope)', cap: 'Audited external summary of BreathFocus™ v2.5 black-box SDK: 8-scale 4K throughput vs Lanczos4, 0% halo Crisp mode, 2×–64× verification, and candid scope boundaries (zero internal mechanism disclosed).' },
+        { key: 'pyr_viirs_sar', label: 'Nighttime Maritime SAR 8×', cap: 'Public Domain NOAA Suomi NPP VIIRS DNB Andaman Sea (8× = 64× area/bandwidth cut): INTER_AREA & Bilinear drop to 0.0% recall on 11.3σ 2-px ocean lights, Max-Pool floods clouds with noise (15.9σ), while BreathFocus™ BSeq retains 97.5% at 31.2σ on a clean background.' },
         { key: 'pyr_hubble', label: 'NASA Hubble Deep Field 8×', cap: 'NASA Hubble 8× comparison vs. pure linear Gaussian and negative-lobe Lanczos-3.' },
         { key: 'pyr_sem', label: '180 nm SEM / DeepPCB Comparison', cap: '180 nm SEM & DeepPCB 8×–16× downscaling comparison vs. pure linear baselines.' },
         { key: 'pyr_sat', label: 'Satellite Roads & SAR 16×', cap: 'Satellite optical roads & maritime SAR 16× comparison vs. linear baselines.' }
