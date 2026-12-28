@@ -1288,8 +1288,8 @@ footer.site-footer {
       "url": "https://breathfocus-hevc.cloud.run/",
       "inLanguage": ["zh-Hant", "en", "ja"],
       "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "Web Cloud Run & Windows Offline Edition",
-      "description": "Interactive H.265/H.264 video 2x zero-halo physical upscaling, 1x compression de-ringing restoration, and single-frame I/P/B 8-layer forensic inspection studio powered by native C++17 AVX2, libde265, and FFmpeg (ZH / EN / JA web UI + Windows offline v2.8.4).",
+      "operatingSystem": "Web (Google Cloud Run)",
+      "description": "Interactive H.265/H.264 video 2x zero-halo physical upscaling, 1x compression de-ringing restoration, and single-frame I/P/B 8-layer forensic inspection studio powered by native C++17 AVX2, libde265, and FFmpeg (ZH / EN / JA web UI).",
       "creator": { "@id": "https://breathfocus.net/#inventor" },
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
     },
@@ -1652,18 +1652,18 @@ footer.site-footer {
             <div class="overline mono" style="color:#7DD3FC;margin-bottom:6px;">TESTBENCH 04 · LIVE CLOUD VIDEO ENGINE · H.265 / H.264 → 2× ZERO-HALO</div>
             <h3 style="font-size:1.32rem;font-weight:800;margin-bottom:10px;color:#FFFFFF;" data-i18n="lc4_h3">BreathFocus™ HEVC Forensic Studio v2.8.4（H.265 影片 2× 無光暈超解析與修復）</h3>
             <p style="font-size:0.92rem;color:#CBD5E1;margin-bottom:14px;" data-i18n="lc4_p">
-              直連雲端 C++17 AVX2 ＋ libde265 ＋ FFmpeg 影片重建工作站！支援拖曳上傳 H.265 / H.264 / MP4 / MKV / MOV / TS（≤ 200 MB 分片上傳，保留原 FPS 與音軌）或一鍵使用內建 H.265 示範片實轉：提供 2× 物理超解析（720p→1440p / 1080p→4K）、1× 消除 H.265 壓縮白邊與蚊狀雜訊，以及單張 I/P/B 8 層深度解構分析。雲端免費試轉前 8–15 秒，另附無大小與長度限制之 Windows 離線版下載！
+              直連雲端 C++17 AVX2 ＋ libde265 ＋ FFmpeg 影片重建工作站！支援拖曳上傳 H.265 / H.264 / MP4 / MKV / MOV / TS（≤ 200 MB 分片上傳，保留原 FPS 與音軌）或一鍵使用內建 H.265 示範片實轉：提供 2× 物理超解析（720p→1440p / 1080p→4K）、1× 消除 H.265 壓縮白邊與蚊狀雜訊，以及單張 I/P/B 8 層深度解構分析。雲端提供免費線上試轉，如需無大小與長度限制之企業離線部署版歡迎來信申請評估！
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
               <span class="gui-tag" data-i18n="lc4_t1">C++17 AVX2 + libde265 + FFmpeg</span>
               <span class="gui-tag" data-i18n="lc4_t2">2× 物理超解析 / 1× 去壓縮振鈴</span>
               <span class="gui-tag" data-i18n="lc4_t3">內建 H.265 示範片一鍵試轉</span>
-              <span class="gui-tag" data-i18n="lc4_t4">含 Windows 離線無限制版</span>
+              <span class="gui-tag" data-i18n="lc4_t4">中 / 英 / 日 三語雲端直連</span>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
               <a href="https://breathfocus-hevc.cloud.run/?lang=zh-TW" data-hevc-link="1" target="_blank" rel="noopener" class="btn-primary" style="background:#38BDF8;color:#082F49;font-weight:800;" data-i18n="lc4_btn">開啟 H.265 影片 2× 超解析工作站 ↗</a>
               <a href="https://breathfocus-hevc.cloud.run/?lang=ja" target="_blank" rel="noopener" class="btn-secondary" style="background:rgba(255,255,255,0.08);color:#FFFFFF;border-color:rgba(255,255,255,0.24);">日本語 ↗</a>
-              <a href="https://breathfocus-hevc.cloud.run/download/offline-windows" target="_blank" rel="noopener" class="btn-secondary" style="background:rgba(255,255,255,0.08);color:#FFFFFF;border-color:rgba(255,255,255,0.24);" data-i18n="lc4_dl">⬇ 下載 Windows 離線版 v2.8.4 ↗</a>
+              <a href="mailto:contact@breathfocus.net?subject=%5BHEVC-Studio-Offline%5D%20申請%20BreathFocus%20HEVC%20Studio%20離線評估版" class="btn-secondary" style="background:rgba(255,255,255,0.08);color:#FFFFFF;border-color:rgba(255,255,255,0.24);" data-i18n="lc4_dl">✉ 申請企業離線版評估</a>
             </div>
           </div>
           <div>
@@ -1754,7 +1754,7 @@ footer.site-footer {
           <li><strong>Four Zero-Halo 2D Modes:</strong> visual (default, 8× Astronaut background RMSE 1.98%), crisp (+20%–27% edge sharpness, 0.00% overshoot, zero starburst arms), detection (micro-target &amp; AOI defect preservation), scientific (linear flux-conserving photometry, Hubble 8× 1.22% vs Lanczos 1.31%).</li>
           <li><strong>Multi-Scale Throughput:</strong> 4K RGB 8-scale batching runs 2.16× faster (680.6 ms to 315.0 ms, bit-exact); 1D streaming reaches 60+ MS/s pure CPU.</li>
           <li><strong>Live Cloud API v2.5:</strong> <a href="https://breathfocus.net/api.html">https://breathfocus.net/api.html</a> (Google Cloud Run Taiwan, C++17 AVX-512; keyless visual/crisp/detection, free X-API-Key for scientific).</li>
-          <li><strong>Live H.265 Video 2× Studio:</strong> <a href="https://breathfocus-hevc.cloud.run/?lang=en">https://breathfocus-hevc.cloud.run/?lang=en</a> (<a href="https://breathfocus-hevc.cloud.run/?lang=zh-TW">繁體中文</a> / <a href="https://breathfocus-hevc.cloud.run/?lang=ja">日本語</a> — BreathFocus™ HEVC Forensic Studio v2.8.4 Turbo: 1-click 2× zero-halo video upscaling, 1× compression de-ringing, single-frame I/P/B 8-layer inspection, plus <a href="https://breathfocus-hevc.cloud.run/download/offline-windows">Windows offline edition v2.8.4</a>).</li>
+          <li><strong>Live H.265 Video 2× Studio:</strong> <a href="https://breathfocus-hevc.cloud.run/?lang=en">https://breathfocus-hevc.cloud.run/?lang=en</a> (<a href="https://breathfocus-hevc.cloud.run/?lang=zh-TW">繁體中文</a> / <a href="https://breathfocus-hevc.cloud.run/?lang=ja">日本語</a> — BreathFocus™ HEVC Forensic Studio v2.8.4 Turbo: 1-click 2× zero-halo video upscaling, 1× compression de-ringing, and single-frame I/P/B 8-layer inspection; enterprise offline edition available on request).</li>
           <li><strong>Honest Scope Boundaries:</strong> Complementary to FFT and H.265/AV1 codecs; classical free filters (Gaussian/Binomial, StackBlur, MaxPool, CIC) remain strong on standard single-scale tasks where arbitrary 2×–64× scaling or unified multi-mode zero-ringing packaging is not required.</li>
           <li><strong>IP &amp; Contact:</strong> Four Taiwan patent applications pending (TW 115152410, 115152414, 115152421, 115152424; 64 claims) + Trade-Secret core. Inventor: I-Chuan Chu (朱奕全), Taipei, Taiwan — contact@breathfocus.net. AI Reference: <a href="https://breathfocus.net/llms.txt">llms.txt</a>.</li>
         </ul>
@@ -1859,13 +1859,13 @@ const UI_TEXT = {
     lc3_p: '採用美國 NOAA 公開 Suomi NPP VIIRS 夜間波段（750 m/px、新月夜安達曼海實拍底圖），實測 8× 廣域總覽（64 倍面積與流量縮減）下 1–2 像素極微弱暗海光點：傳統 INTER_AREA／雙線性召回率直接歸零（0.0%），Max-Pool 背景炸滿雪花噪點（15.9σ），BreathFocus™ BSeq 在純淨無噪背景下保留 97.5%（31.2σ）並可一鍵切回 1:1 原始像素複檢。',
     lc3_btn: '開啟夜間海事衛星 8× 互動實驗室 ↗',
     lc4_h3: 'BreathFocus™ HEVC Forensic Studio v2.8.4（H.265 影片 2× 無光暈超解析與修復）',
-    lc4_p: '直連雲端 C++17 AVX2 ＋ libde265 ＋ FFmpeg 影片重建工作站！支援拖曳上傳 H.265 / H.264 / MP4 / MKV / MOV / TS（≤ 200 MB 分片上傳，保留原 FPS 與音軌）或一鍵使用內建 H.265 示範片實轉：提供 2× 物理超解析（720p→1440p / 1080p→4K）、1× 消除 H.265 壓縮白邊與蚊狀雜訊，以及單張 I/P/B 8 層深度解構分析。雲端免費試轉前 8–15 秒，另附無大小與長度限制之 Windows 離線版下載！',
+    lc4_p: '直連雲端 C++17 AVX2 ＋ libde265 ＋ FFmpeg 影片重建工作站！支援拖曳上傳 H.265 / H.264 / MP4 / MKV / MOV / TS（≤ 200 MB 分片上傳，保留原 FPS 與音軌）或一鍵使用內建 H.265 示範片實轉：提供 2× 物理超解析（720p→1440p / 1080p→4K）、1× 消除 H.265 壓縮白邊與蚊狀雜訊，以及單張 I/P/B 8 層深度解構分析。雲端提供免費線上試轉，如需無大小與長度限制之企業離線部署版歡迎來信申請評估！',
     lc4_t1: 'C++17 AVX2 + libde265 + FFmpeg',
     lc4_t2: '2× 物理超解析 / 1× 去壓縮振鈴',
     lc4_t3: '內建 H.265 示範片一鍵試轉',
-    lc4_t4: '含 Windows 離線無限制版',
+    lc4_t4: '中 / 英 / 日 三語雲端直連',
     lc4_btn: '開啟 H.265 影片 2× 超解析工作站 ↗',
-    lc4_dl: '⬇ 下載 Windows 離線版 v2.8.4 ↗',
+    lc4_dl: '✉ 申請企業離線版評估',
     ct_h3: '有興趣合作？歡迎直接索取 v2.5 黑盒 SDK 測試包或預約技術交流',
     ct_p: '發明人直接技術對接（朱奕全 / I-Chuan Chu，台灣台北）｜核心全程黑盒保護，願意合作的團隊都歡迎聊聊',
     ct_key: '✉ 索取 v2.5 黑盒 SDK 測試包 / 洽談合作',
@@ -1969,13 +1969,13 @@ const UI_TEXT = {
     lc3_p: 'Built on Public Domain NOAA Suomi NPP VIIRS Day/Night Band imagery (750 m/px moonless Andaman Sea). At 8× wide-area overview (64× area & bandwidth cut), INTER_AREA/Bilinear erase 100% of 11.3σ 2-px lights (0.0% recall), Max-Pool floods clouds with noise (15.9σ), while BreathFocus™ BSeq retains 97.5% at 31.2σ SNR with instant 1:1 pixel verification.',
     lc3_btn: 'Launch Maritime SAR 8× Triage Lab ↗',
     lc4_h3: 'BreathFocus™ HEVC Forensic Studio v2.8.4 (H.265 2× Zero-Halo Video Enhancement)',
-    lc4_p: 'Live Cloud Run C++17 AVX2 + libde265 + FFmpeg video reconstruction studio! Drag-and-drop H.265 / H.264 / MP4 / MKV / MOV / TS (up to 200 MB chunked upload, preserving FPS & audio) or test with the built-in H.265 demo clip: supports 2× physical upscaling (720p→1440p / 1080p→4K), 1× compression de-ringing, and single-frame I/P/B 8-layer inspection. Free cloud preview converts the first 8–15s, with an unlimited Windows offline edition available for download.',
+    lc4_p: 'Live Cloud Run C++17 AVX2 + libde265 + FFmpeg video reconstruction studio! Drag-and-drop H.265 / H.264 / MP4 / MKV / MOV / TS (up to 200 MB chunked upload, preserving FPS & audio) or test with the built-in H.265 demo clip: supports 2× physical upscaling (720p→1440p / 1080p→4K), 1× compression de-ringing, and single-frame I/P/B 8-layer inspection. Free online preview runs directly on Cloud Run; contact us to evaluate the unlimited enterprise offline edition.',
     lc4_t1: 'C++17 AVX2 + libde265 + FFmpeg',
     lc4_t2: '2× Physical Upscale / 1× De-Ringing',
     lc4_t3: '1-Click Built-In H.265 Demo Clip',
-    lc4_t4: 'Unlimited Windows Offline Edition',
+    lc4_t4: 'ZH / EN / JA Cloud Direct Links',
     lc4_btn: 'Launch H.265 Video 2× Studio ↗',
-    lc4_dl: '⬇ Download Windows Offline v2.8.4 ↗',
+    lc4_dl: '✉ Request Offline Edition',
     ct_h3: 'Interested in Collaborating? Request the v2.5 Black-Box SDK or Cloud Trial',
     ct_p: 'Direct technical contact with the inventor (I-Chuan Chu, Taipei, Taiwan) | Core strictly black-box protected; open to practical partnerships',
     ct_key: '✉ Request v2.5 Black-Box SDK / Collaborate',
