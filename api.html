@@ -434,7 +434,7 @@ footer.site-footer { background: var(--bg-ink); color: #D1D5DB; padding: 42px 0 
       <a href="demo.html" data-i18n="nav_demo">互動離線示範 ↗</a>
       <a href="api.html" class="active" data-i18n="nav_api">線上雲端 API 實測</a>
       <a href="sar.html" data-i18n="nav_sar">海事衛星搜救 8× ↗</a>
-      <a href="https://breathfocus-hevc.cloud.run/" target="_blank" rel="noopener" data-i18n="nav_hevc">H.265 影片超解析 ↗</a>
+      <a href="https://breathfocus-hevc.cloud.run/?lang=zh-TW" data-hevc-link="1" target="_blank" rel="noopener" data-i18n="nav_hevc">H.265 影片超解析 ↗</a>
       <a href="downloads.html" data-i18n="nav_dl">簡報下載</a>
       <a href="index.html#patents" data-i18n="nav_ip">專利與授權</a>
     </nav>
@@ -1754,6 +1754,10 @@ function setPageLang(lang) {
     const k = el.getAttribute('data-i18n');
     if (d[k]) el.textContent = d[k];
   });
+  const hevcUrl = PAGE_LANG === 'en'
+    ? 'https://breathfocus-hevc.cloud.run/?lang=en'
+    : 'https://breathfocus-hevc.cloud.run/?lang=zh-TW';
+  document.querySelectorAll('[data-hevc-link]').forEach(a => { a.href = hevcUrl; });
   refreshAccessBanner();
   if (LAST_HEALTH) applyServerCapabilities(LAST_HEALTH);
   checkLiveHealth();

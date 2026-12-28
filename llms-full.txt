@@ -2,7 +2,7 @@
 
 Canonical Site: https://breathfocus.net/
 Live Cloud API (Taiwan asia-east1): https://breathfocus-api-dm54qs7uxa-de.a.run.app
-Live H.265 Video 2x Studio: https://breathfocus-hevc.cloud.run/
+Live H.265 Video 2x Studio v2.8.4: https://breathfocus-hevc.cloud.run/?lang=en (ZH: ?lang=zh-TW | JA: ?lang=ja | Windows Offline: https://breathfocus-hevc.cloud.run/download/offline-windows)
 Swagger Docs: https://breathfocus-api-dm54qs7uxa-de.a.run.app/docs
 Contact: contact@breathfocus.net (I-Chuan Chu / 朱奕全, Taipei, Taiwan)
 
